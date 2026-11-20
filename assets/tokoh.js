@@ -6,7 +6,7 @@
     nasi: { nama: 'Si Nasi', peran: 'Penjelajah', warna: '#fffdf7', muka: [50, 66], fakta: 'Aku sebutir nasi yang ingin tahu ke mana makanan pergi setelah ditelan.' },
     gigo: { nama: 'Gigo', peran: 'Penjaga Pos 1 · Mulut', warna: '#ffffff', muka: [50, 46], fakta: 'Aku Gigo si gigi. Tugasku memotong dan menghaluskan makanan.' },
     kero: { nama: 'Kero', peran: 'Penjaga Pos 2 · Kerongkongan', warna: '#f6a184', muka: [50, 52], fakta: 'Aku Kero. Ototku meremas bergantian untuk mendorong makanan ke lambung.' },
-    lambu: { nama: 'Lambu', peran: 'Penjaga Pos 3 · Lambung', warna: '#f47a9d', muka: [57, 56], fakta: 'Aku Lambu. Aku mengaduk makanan jadi bubur dan asamku membunuh kuman.' },
+    lambu: { nama: 'Lambu', peran: 'Penjaga Pos 3 · Lambung', warna: '#f47a9d', muka: [57, 56], fakta: 'Aku Lambu. Aku mengaduk makanan jadi bubur dan asamku membantu membunuh kuman.' },
     hali: { nama: 'Hali', peran: 'Penjaga Pos 4 · Usus Halus', warna: '#ffa9be', muka: [50, 60], fakta: 'Aku Hali. Jonjot di dindingku menyerap sari makanan ke dalam darah.' },
     kolo: { nama: 'Kolo', peran: 'Penjaga Pos 5 · Usus Besar', warna: '#f09a4f', muka: [50, 60], fakta: 'Aku Kolo. Aku menyerap air dari sisa makanan. Jangan lupa minum, ya!' },
     tiha: { nama: 'Tiha', peran: 'Penjaga Pos 6 · Si Hati', warna: '#c05672', muka: [44, 56], fakta: 'Aku Tiha si hati. Makanan tidak lewat aku, tetapi aku membuat cairan empedu.' },

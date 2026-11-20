@@ -93,7 +93,7 @@ Ada dua rekaman yang bisa dipilih:
 | Gadis | `audio/gadis/` dan `audio/asesmen/gadis/` | edge-tts `id-ID-GadisNeural` |
 
 Pilihan rekaman ada di panel suara media 3D dan di panel musik (Suara pembaca dan Si Nasi) halaman lain.
-Bila sebuah kalimat belum punya rekaman Vey, manifest menunjuk ke rekaman Gadis. Bila tidak ada rekaman sama sekali,
+Bila sebuah kalimat belum punya rekaman Vey, manifest menunjuk ke rekaman Gadis. Sebaliknya, kalimat yang teksnya sudah diperbarui tetapi belum punya rekaman Gadis baru memakai rekaman Vey. Bila tidak ada rekaman sama sekali,
 media memakai suara bahasa Indonesia bawaan peramban.
 
 Teks narasi ada di `narasi.json`, teks asesmen disusun dari `assets/soal.js` (`node tools/suara_asesmen.js`).

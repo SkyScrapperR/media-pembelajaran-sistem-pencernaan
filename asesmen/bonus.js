@@ -52,7 +52,7 @@
         el('h2', { text: nyawa > 0 ? 'Lambung aman!' : 'Kumannya terlalu banyak!' }),
         el('p', { 'class': 'angka-besar', style: 'font-size:64px', text: String(skor) }),
         el('p', { text: basmi + ' kuman dibasmi.' + (rekor && skor > 0 ? ' Rekor baru!' : d.bonus ? ' Rekormu ' + d.bonus + '.' : '') }),
-        el('p', { 'class': 'small muted', text: 'Ingat: asam lambung membunuh kuman yang ikut masuk bersama makanan. Cuci tangan sebelum makan supaya kumannya tidak ikut masuk.' }),
+        el('p', { 'class': 'small muted', text: 'Ingat: asam lambung membantu membunuh kuman yang ikut masuk bersama makanan. Cuci tangan sebelum makan supaya kumannya tidak ikut masuk.' }),
         el('div', { 'class': 'row', style: 'justify-content:center' }, [el('button', { 'class': 'btn primary', type: 'button', text: 'Main lagi', onclick: main }), el('a', { 'class': 'btn', href: './', text: 'Peta petualangan' })])
       ])));
     }

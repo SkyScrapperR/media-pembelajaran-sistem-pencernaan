@@ -681,7 +681,7 @@
     next();
   }
   function speak(text, btn, onDone) {
-    var rec = recPilihan(), file = rec ? (rec.files[CLIPS[text]] || (rec === AUD ? AUD.gadis.files[CLIPS[text]] : null)) : null;
+    var rec = recPilihan(), file = rec ? (rec.files[CLIPS[text]] || (rec === AUD ? AUD.gadis.files[CLIPS[text]] : AUD.files[CLIPS[text]])) : null;
     if (!file && !canDevice()) { if (!onDone) { openVoicePanel(true); } if (onDone) { onDone(); } return; }
     stopSpeak();
     var cur = { text: text, parts: text.match(/[^.!?]+[.!?]*/g) || [text], i: 0, onDone: onDone || null, finished: false };

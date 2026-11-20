@@ -137,7 +137,7 @@
         daftar.textContent = '';
         urut.forEach(function (_, k) { daftar.appendChild(el('li', { 'class': 'slot' + (isi[k] ? ' fill' : k === isi.length ? ' next' : '') }, [el('span', { 'class': 'n', text: String(k + 1) }), isi[k] || (k === isi.length ? 'Organ berikutnya?' : '')])); });
       }
-      arena.textContent = ''; arena.appendChild(info); arena.appendChild(daftar); arena.appendChild(pesan); arena.appendChild(el('div', { 'class': 'chips' }, tb)); segar();
+      arena.textContent = ''; arena.appendChild(info); arena.appendChild(el('p', { 'class': 'small muted', text: 'Di pos ini rektum dan anus dihitung terpisah, jadi ada 7 tempat. Di materi Perjalanan Nasi keduanya digabung menjadi satu tahap.' })); arena.appendChild(daftar); arena.appendChild(pesan); arena.appendChild(el('div', { 'class': 'chips' }, tb)); segar();
     },
     /* Teka-teki dengan petunjuk bertahap */
     tebak: function () {

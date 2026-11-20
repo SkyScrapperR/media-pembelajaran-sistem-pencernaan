@@ -1,12 +1,12 @@
-/* Dorong Peristaltik: permainan ritme. Otot kiri dan kanan kerongkongan meremas bergantian mengikuti irama. */
+/* Dorong Peristaltik: permainan ritme. Gelombang remasan otot kerongkongan mendorong makanan turun mengikuti irama. */
 (function () {
   'use strict';
   var DUR = 45, JALAN = 1.6, SEMPURNA = 0.075, BAGUS = 0.15;
   var BEKAL = ['🍚', '🍌', '🥚', '🍞', '🥦', '🐟', '🌽', '🍎'];
   JP_ARENA.daftar('peristaltik', {
     lagu: 'tenang',
-    sapa: [JP.el('b', { text: 'Aku Kero si kerongkongan! ' }), 'Ototku meremas bergantian, kiri lalu kanan, untuk mendorong makanan ke lambung. Bantu aku mengikuti iramanya!'],
-    cara: ['Cincin otot turun di dinding kiri dan kanan kerongkongan.', 'Ketuk sisi kiri atau kanan layar tepat saat cincin menyentuh garis lingkaran. Di laptop pakai tombol panah kiri dan kanan.', 'Tepat waktu mendorong makanan turun. Bawa makanan sampai lambung sebanyak mungkin dalam 45 detik!'],
+    sapa: [JP.el('b', { text: 'Aku Kero si kerongkongan! ' }), 'Ototku meremas bergantian dari atas ke bawah, seperti memeras pasta gigi, untuk mendorong makanan ke lambung. Bantu aku menjaga iramanya!'],
+    cara: ['Cincin otot turun di dinding kerongkongan, tepat di belakang makanan. Tombol kiri dan kanan hanya cara mengetuk, bukan arah gerak otot.', 'Ketuk sisi kiri atau kanan layar tepat saat cincin menyentuh garis lingkaran. Di laptop pakai tombol panah kiri dan kanan.', 'Tepat waktu mendorong makanan turun. Bawa makanan sampai lambung sebanyak mungkin dalam 45 detik!'],
     main: function (api) {
       var el = api.el, wadah = el('div', { 'class': 'wadah-kanvas' }), K;
       var tSkor = el('b', { text: '0' }), tKombo = el('b', { text: '0' }), tWaktu = el('b', { text: String(DUR) });
