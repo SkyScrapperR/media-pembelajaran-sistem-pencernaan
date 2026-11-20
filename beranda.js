@@ -43,9 +43,10 @@
     tOffline.disabled = true; JP.bunyi.ketuk();
     var daftar = ['./', 'belajar/', 'asesmen/', 'kamus/', 'asesmen/cek-bekal.html', 'asesmen/pos.html', 'asesmen/ujian.html', 'asesmen/bonus.html', 'asesmen/guru.html', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'];
     function ambil(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
-    Promise.all([ambil('audio/manifest.json'), ambil('audio/asesmen/manifest.json')]).then(function (m) {
-      if (m[0] && m[0].files) { Object.keys(m[0].files).forEach(function (k) { daftar.push('audio/' + m[0].files[k]); }); }
-      if (m[1] && m[1].files) { Object.keys(m[1].files).forEach(function (k) { daftar.push('audio/asesmen/' + m[1].files[k]); }); }
+    var folder = ['audio/', 'audio/asesmen/', 'audio/gadis/', 'audio/asesmen/gadis/'];
+    Promise.all(folder.map(function (f) { return ambil(f + 'manifest.json'); })).then(function (m) {
+      var ada = {};
+      m.forEach(function (isi, i) { if (isi && isi.files) { Object.keys(isi.files).forEach(function (k) { var u = folder[i] + isi.files[k]; if (!ada[u]) { ada[u] = 1; daftar.push(u); } }); } });
       var selesai = 0, gagal = 0;
       /* cukup diminta: pekerja layanan yang menyimpan setiap berkas yang lewat */
       var antre = daftar.slice();

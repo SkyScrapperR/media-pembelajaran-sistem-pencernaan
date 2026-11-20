@@ -544,7 +544,9 @@
   Object.keys(NARASI).forEach(function (k) { CLIPS[NARASI[k]] = 'organ-' + k; });
   STAGE_NARR.forEach(function (t, i) { CLIPS[t] = 'tahap-' + (i + 1); });
   CLIPS[FINISH_NARR] = 'selesai'; CLIPS[TEST_NARR] = 'coba';
-  var AUD = { ok: false, label: 'Gadis', files: {} };
+  /* Rekaman utama (ElevenLabs) menjadi bawaan; rekaman Gadis (edge-tts) tetap bisa dipilih. */
+  var REC_G = '__rekaman_gadis__';
+  var AUD = { ok: false, label: 'Vey', files: {}, gadis: { ok: false, label: 'Gadis', files: {} } };
   var VOICE = { list: [], v: null, pref: '', auto: true, rate: 1, seq: 0, btn: null };
   try {
     VOICE.pref = localStorage.getItem('cerna-voice') || '';
@@ -552,11 +554,25 @@
     var rt0 = parseFloat(localStorage.getItem('cerna-rate')); if (rt0) { VOICE.rate = rt0; }
   } catch (e) { /* abaikan */ }
   function store(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* abaikan */ } }
-  function useRec() { return AUD.ok && (VOICE.pref === '' || VOICE.pref === REC || !VOICE.list.some(function (v) { return v.name === VOICE.pref; })); }
+  function recPilihan() {
+    if (VOICE.pref === REC_G && AUD.gadis.ok) { return AUD.gadis; }
+    if (VOICE.pref === REC_G && !AUD.gadis.ok && AUD.ok) { return AUD; }
+    if (AUD.ok && (VOICE.pref === '' || VOICE.pref === REC || !VOICE.list.some(function (v) { return v.name === VOICE.pref; }))) { return AUD; }
+    if (!AUD.ok && AUD.gadis.ok && (VOICE.pref === '' || VOICE.pref === REC || !VOICE.list.some(function (v) { return v.name === VOICE.pref; }))) { return AUD.gadis; }
+    return null;
+  }
+  function useRec() { return !!recPilihan(); }
   try {
     fetch('../audio/manifest.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
       if (m && m.files) { AUD.ok = true; AUD.files = m.files; AUD.label = m.label || AUD.label; renderVoicePanel(); }
     }).catch(function () { /* tanpa rekaman */ });
+    fetch('../audio/gadis/manifest.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
+      if (m && m.files) {
+        AUD.gadis.ok = true; AUD.gadis.label = m.label || 'Gadis';
+        Object.keys(m.files).forEach(function (k) { AUD.gadis.files[k] = 'gadis/' + m.files[k]; });
+        renderVoicePanel();
+      }
+    }).catch(function () { /* tanpa rekaman Gadis */ });
   } catch (e) { /* tanpa rekaman */ }
   function voiceScore(v) {
     if (!v) { return 0; }
@@ -571,11 +587,18 @@
   function prettyName(v) { return v.name.replace(/^Microsoft\s+/i, '').replace(/\s*-\s*Indonesian.*$/i, '').replace(/\s*\(Indonesia\)/i, '').trim(); }
   function renderVoicePanel() {
     var selEl = $('vSel'); selEl.textContent = '';
+    var pakai = recPilihan();
     if (AUD.ok) {
       var r0 = document.createElement('option'); r0.value = REC;
       r0.textContent = 'Rekaman ' + AUD.label + ' · paling alami';
-      if (useRec()) { r0.selected = true; }
+      if (pakai === AUD) { r0.selected = true; }
       selEl.appendChild(r0);
+    }
+    if (AUD.gadis.ok) {
+      var r1 = document.createElement('option'); r1.value = REC_G;
+      r1.textContent = 'Rekaman ' + AUD.gadis.label;
+      if (pakai === AUD.gadis) { r1.selected = true; }
+      selEl.appendChild(r1);
     }
     VOICE.list.forEach(function (v) {
       var o = document.createElement('option'); o.value = v.name;
@@ -583,7 +606,7 @@
       if (v === VOICE.v && !useRec()) { o.selected = true; }
       selEl.appendChild(o);
     });
-    var has = VOICE.list.length > 0 || AUD.ok;
+    var has = VOICE.list.length > 0 || AUD.ok || AUD.gadis.ok;
     $('vHas').hidden = !has; $('vNone').hidden = has;
     $('vNatural').hidden = !has || useRec() || voiceScore(VOICE.v) >= 50;
     $('vAuto').checked = VOICE.auto;
@@ -658,7 +681,7 @@
     next();
   }
   function speak(text, btn, onDone) {
-    var file = useRec() ? AUD.files[CLIPS[text]] : null;
+    var rec = recPilihan(), file = rec ? (rec.files[CLIPS[text]] || (rec === AUD ? AUD.gadis.files[CLIPS[text]] : null)) : null;
     if (!file && !canDevice()) { if (!onDone) { openVoicePanel(true); } if (onDone) { onDone(); } return; }
     stopSpeak();
     var cur = { text: text, parts: text.match(/[^.!?]+[.!?]*/g) || [text], i: 0, onDone: onDone || null, finished: false };
@@ -694,7 +717,7 @@
   $('vAuto').addEventListener('change', function () { VOICE.auto = this.checked; store('cerna-auto', VOICE.auto ? 'on' : 'off'); if (!VOICE.auto) { stopSpeak(); } });
   $('vSel').addEventListener('change', function () {
     var nm = this.value; stopSpeak();
-    if (nm !== REC) { VOICE.v = VOICE.list.filter(function (v) { return v.name === nm; })[0] || VOICE.v; }
+    if (nm !== REC && nm !== REC_G) { VOICE.v = VOICE.list.filter(function (v) { return v.name === nm; })[0] || VOICE.v; }
     VOICE.pref = nm; store('cerna-voice', nm);
     $('vNatural').hidden = useRec() || voiceScore(VOICE.v) >= 50;
   });

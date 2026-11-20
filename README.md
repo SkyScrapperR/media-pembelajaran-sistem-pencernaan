@@ -84,22 +84,32 @@ lalu buka `http://localhost:8000`. Untuk mencoba akun siswa dan dasbor guru di l
 
 ## Rekaman narasi
 
-Narasi memakai rekaman MP3 di folder `audio/` bila tersedia, sehingga suaranya sama di semua peramban.
-Bila rekaman tidak ada, media memakai suara bahasa Indonesia bawaan peramban.
-Teks narasi ada di `narasi.json`. Rekaman dibuat dengan [edge-tts](https://github.com/rany2/edge-tts):
+Semua suara memakai rekaman MP3 di folder `audio/`, sehingga suaranya sama di semua peramban.
+Ada dua rekaman yang bisa dipilih:
 
-```
-pip install edge-tts
-python tools/gen_audio.py narasi.json audio
-```
+| Rekaman | Folder | Keterangan |
+|---|---|---|
+| Vey (bawaan) | `audio/` dan `audio/asesmen/` | ElevenLabs eleven_v4. Narator: Vey; Si Nasi: Bombolong |
+| Gadis | `audio/gadis/` dan `audio/asesmen/gadis/` | edge-tts `id-ID-GadisNeural` |
 
-Suara dapat diganti lewat variabel `NARASI_VOICE` (bawaan `id-ID-GadisNeural`).
+Pilihan rekaman ada di panel suara media 3D dan di panel musik (Suara pembaca dan Si Nasi) halaman lain.
+Bila sebuah kalimat belum punya rekaman Vey, manifest menunjuk ke rekaman Gadis. Bila tidak ada rekaman sama sekali,
+media memakai suara bahasa Indonesia bawaan peramban.
 
-Rekaman asesmen (pembaca soal dan suara Si Nasi) disusun dari `assets/soal.js`:
+Teks narasi ada di `narasi.json`, teks asesmen disusun dari `assets/soal.js` (`node tools/suara_asesmen.js`).
+Setelah rekaman baru ditaruh di folder, susun ulang manifest:
 
 ```
 node tools/suara_asesmen.js > asesmen.json
-TANPA_CONTOH=1 python tools/gen_audio.py asesmen.json audio/asesmen
+python tools/susun_rekaman.py narasi.json asesmen.json
+```
+
+Rekaman Gadis dapat dibuat ulang dengan [edge-tts](https://github.com/rany2/edge-tts):
+
+```
+pip install edge-tts
+python tools/gen_audio.py narasi.json audio/gadis
+TANPA_CONTOH=1 python tools/gen_audio.py asesmen.json audio/asesmen/gadis
 ```
 
 ## Musik dan efek bunyi

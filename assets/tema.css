@@ -371,3 +371,5 @@ td.tengah, th.tengah { text-align: center; } td .mini { display: inline-flex; ga
 .nilai-piring li.cukup { border-left-color: var(--sun); } .nilai-piring li.kurang { border-left-color: var(--bad); }
 .nilai-piring .ikon { font-size: 28px; text-align: center; } .nilai-piring .poin { font-family: var(--font-display); font-weight: 700; color: var(--sun); }
 @media (prefers-reduced-motion: reduce) { .kartu-game, .kartu-memori, .ban-sabuk { animation: none; } .kartu-memori .isi { transition: none; } }
+.popsuara select { width: 100%; padding: 9px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--edge); }
+.popsuara select option { background: #14222c; }

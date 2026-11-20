@@ -182,8 +182,19 @@
   function simpanPosisi() { try { sessionStorage.setItem('jp-musik', JSON.stringify({ id: MUS.lagu ? MUS.lagu.id : null, langkah: MUS.langkah, main: MUS.jalan })); } catch (e) { /* abaikan */ } }
 
   /* ---------- suara Si Nasi dan pembaca soal (rekaman MP3 bila ada, cadangan suara peramban) ---------- */
-  var VOK = { files: null, el: null, tombol: null };
-  try { fetch(dasar + 'audio/asesmen/manifest.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (m) { VOK.files = m && m.files || {}; }).catch(function () { VOK.files = {}; }); } catch (e) { VOK.files = {}; }
+  /* Rekaman utama (ElevenLabs) menjadi bawaan; pemain bisa memilih rekaman Gadis di panel suara. */
+  var VOK = { files: null, gadis: {}, label: 'Vey', labelGadis: 'Gadis', el: null, tombol: null };
+  function muatManifest(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  try {
+    muatManifest(dasar + 'audio/asesmen/manifest.json').then(function (m) { VOK.files = m && m.files || {}; if (m && m.label) { VOK.label = m.label; } });
+    muatManifest(dasar + 'audio/asesmen/gadis/manifest.json').then(function (m) {
+      if (m && m.files) { Object.keys(m.files).forEach(function (k) { VOK.gadis[k] = 'gadis/' + m.files[k]; }); if (m.label) { VOK.labelGadis = m.label; } }
+    });
+  } catch (e) { VOK.files = {}; }
+  function fileVokal(kunci) {
+    if (data.rekaman === 'gadis' && VOK.gadis[kunci]) { return VOK.gadis[kunci]; }
+    return (VOK.files && VOK.files[kunci]) || VOK.gadis[kunci] || null;
+  }
   function hentiVokal() {
     if (VOK.el) { try { VOK.el.pause(); } catch (e) { /* abaikan */ } VOK.el = null; }
     try { if (window.speechSynthesis) { speechSynthesis.cancel(); } } catch (e) { /* abaikan */ }
@@ -193,7 +204,7 @@
   function suaraPeramban() { try { return (speechSynthesis.getVoices() || []).filter(function (v) { return /^id/i.test(v.lang); })[0] || null; } catch (e) { return null; } }
   function putarVokal(kunci, teks, tombol, nada) {
     hentiVokal();
-    var file = VOK.files && VOK.files[kunci];
+    var file = fileVokal(kunci);
     var selesai = function () { if (VOK.tombol === tombol) { hentiVokal(); } else { redam(false); } };
     if (tombol) { VOK.tombol = tombol; tombol.classList.add('aktif'); tombol.setAttribute('aria-pressed', 'true'); }
     redam(true);
@@ -264,7 +275,8 @@
       daftar,
       el('label', { 'class': 'stack', style: 'gap:4px' }, [el('span', { 'class': 'small muted', text: 'Volume' }), vol]),
       saklar('Efek bunyi', data.suara, function (v) { data.suara = v; JP.simpan(); if (v) { JP.bunyi.benar(); } }),
-      saklar('Suara Si Nasi', data.vokal, function (v) { data.vokal = v; JP.simpan(); if (v) { nasiBicara('halo'); } })
+      saklar('Suara Si Nasi', data.vokal, function (v) { data.vokal = v; JP.simpan(); if (v) { nasiBicara('halo'); } }),
+      pilihRekaman()
     ]);
     document.body.appendChild(panel);
     var r = pemicu.getBoundingClientRect();
@@ -272,6 +284,14 @@
     panel.style.right = Math.max(12, Math.round(innerWidth - r.right)) + 'px';
     setTimeout(function () { document.addEventListener('pointerdown', luar); document.addEventListener('keydown', esc); }, 0);
     panel.querySelector('input').focus();
+  }
+  function pilihRekaman() {
+    var sel = el('select', { 'aria-label': 'Suara pembaca soal' });
+    [['baru', VOK.label + ' (paling alami)'], ['gadis', VOK.labelGadis]].forEach(function (o) {
+      var op = el('option', { value: o[0], text: o[1] }); if ((data.rekaman || 'baru') === o[0]) { op.selected = true; } sel.appendChild(op);
+    });
+    sel.addEventListener('change', function () { data.rekaman = sel.value; JP.simpan(); hentiVokal(); nasiBicara('halo'); });
+    return el('label', { 'class': 'stack', style: 'gap:4px' }, [el('span', { 'class': 'small muted', text: 'Suara pembaca dan Si Nasi' }), sel]);
   }
   function luar(e) { if (panel && !panel.contains(e.target) && !e.target.closest('.tsuara')) { tutupPanel(); } }
   function esc(e) { if (e.key === 'Escape') { tutupPanel(); } }
