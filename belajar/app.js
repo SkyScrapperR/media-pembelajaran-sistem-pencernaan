@@ -1081,7 +1081,7 @@
   var last = performance.now(), clock = 0, v3 = new THREE.Vector3(), shellOp = 1, boneOp = 1;
   function frame(now) {
     requestAnimationFrame(frame);
-    var dt = Math.min(0.05, (now - last) / 1000); last = now; clock += dt;
+    var dtNyata = Math.min(0.5, (now - last) / 1000), dt = Math.min(0.05, dtNyata); last = now; clock += dt;
     var k = 1 - Math.exp(-8 * dt);
 
     if (home && mode === 'explore' && !reduce && !nPts) { gTheta += dt * 0.22; }
@@ -1109,7 +1109,7 @@
 
       if (mode === 'journey') {
         if (J.playing && !J.anim) {
-          J.p += dt / J.dur;
+          J.p += dtNyata / J.dur;
           if (J.p >= 1) { J.p = 1; J.anim = true; stageCard(); checkDone(); }
         }
         if (bolus.visible) {

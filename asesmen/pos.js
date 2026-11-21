@@ -14,7 +14,7 @@
   }
   function judul() {
     return el('header', { 'class': 'stack', style: 'gap:4px' + (JP.embed ? ';padding-right:52px' : '') }, [
-      el('p', { 'class': 'kicker', text: 'Pos ' + pos.no + ' · ' + pos.organ + ' · Asesmen formatif' }),
+      el('p', { 'class': 'kicker', text: 'Pos ' + pos.no + ' di ' + pos.organ + ' · Asesmen formatif' }),
       el('h1', { style: 'font-size:clamp(26px,5vw,36px)', text: pos.judul })
     ]);
   }

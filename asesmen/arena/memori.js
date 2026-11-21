@@ -21,7 +21,7 @@
       var kisi = el('div', { 'class': 'kisi-memori' }, kartu.map(function (c, n) {
         var p = PASANGAN[c.k];
         var muka = c.jenis === 'organ' ? el('span', { 'class': 'muka' }, [JP.tokoh(p[0], 58, 'senang'), el('b', { text: p[1] })]) : el('span', { 'class': 'muka tugas' }, el('span', { text: p[2] }));
-        c.el = el('button', { 'class': 'kartu-memori', type: 'button', 'aria-label': 'Kartu ' + (n + 1) + ', tertutup', style: 'animation-delay:' + (n * 0.04) + 's', onclick: function () { pilih(c); } }, el('span', { 'class': 'isi' }, [el('span', { 'class': 'punggung' }, JP.nasi(40)), muka]));
+        c.el = el('button', { 'class': 'kartu-memori', type: 'button', 'aria-label': 'Kartu ' + (n + 1) + ', tertutup', style: 'animation-delay:' + (n * 0.04) + 's', onclick: function () { pilih(c); } }, el('span', { 'class': 'isi', 'aria-hidden': 'true' }, [el('span', { 'class': 'punggung' }, JP.nasi(40)), muka]));
         return c.el;
       }));
       api.bingkai([el('div', { 'class': 'hud' }, [el('span', {}, ['Pasangan ', tPas]), el('span', {}, ['Langkah ', tLangkah]), el('span', {}, ['Waktu ', tWaktu, ' dtk'])]), kisi]);

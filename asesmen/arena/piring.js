@@ -43,6 +43,12 @@
         var hasil = [];
         SLOT.forEach(function (s) {
           var bagus = JP.acak(MAKANAN.filter(function (m) { return m[2] === s[0] && m[3] === 2; })), lain = JP.acak(MAKANAN.filter(function (m) { return m[2] === s[0] && m[3] < 2; }));
+          if (s[0] === 'minum') {
+            /* air putih selalu tersedia; minuman kedua diacak dari sisanya */
+            var air = MAKANAN.filter(function (m) { return m[0] === 'Air putih'; })[0];
+            hasil.push(air); hasil.push(JP.acak(MAKANAN.filter(function (m) { return m[2] === 'minum' && m !== air; }))[0]);
+            return;
+          }
           hasil.push(bagus[0]); hasil.push(lain.length ? lain[0] : bagus[1]);
         });
         return JP.acak(hasil);

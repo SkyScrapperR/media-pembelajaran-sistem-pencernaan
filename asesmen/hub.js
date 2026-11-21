@@ -12,7 +12,7 @@
     /* simpul peta: Cek Bekal, 6 pos, Ujian Akhir */
     var simpul = [{ tk: 'nasi', bul: 'B', jenis: 'Diagnostik · sebelum belajar', judul: 'Cek Bekal', ket: 'Enam pertanyaan pembuka, tanpa nilai. Jawab lalu pilih seberapa yakin kamu.', href: 'cek-bekal.html', done: !!d.diag,
       status: d.diag ? Object.keys(S.KATEGORI).map(function (k) { var n = d.diag.items.filter(function (i) { return i.kat === k; }).length; return n ? el('span', { 'class': 'badge ' + S.KATEGORI[k].warna, text: S.KATEGORI[k].n + ': ' + n }) : null; }) : null }];
-    S.POS.forEach(function (p) { var r = d.pos[p.no]; simpul.push({ tk: JP.TOKOH_POS[p.no - 1], bul: String(p.no), jenis: 'Formatif · Pos ' + p.no + ' · ' + p.organ, judul: p.judul, ket: p.bentuk, href: 'pos.html?pos=' + p.no, done: !!(r && r.bintang > 0), status: [JP.bintang(r ? r.bintang : 0)] }); });
+    S.POS.forEach(function (p) { var r = d.pos[p.no]; simpul.push({ tk: JP.TOKOH_POS[p.no - 1], bul: String(p.no), jenis: 'Formatif · Pos ' + p.no + ' di ' + p.organ, judul: p.judul, ket: p.bentuk, href: 'pos.html?pos=' + p.no, done: !!(r && r.bintang > 0), status: [JP.bintang(r ? r.bintang : 0)] }); });
     simpul.push({ tk: 'nasi', mood: 'bangga', bul: '★', jenis: 'Sumatif · setelah belajar', judul: 'Ujian Akhir Penjelajah', ket: 'Lima belas soal, nilai 0 sampai 100. Raih ' + S.KKTP + ' ke atas untuk mendapat sertifikat.', href: 'ujian.html', done: !!d.ujian, bos: true,
       status: d.ujian ? [el('span', { 'class': 'badge ' + (tuntas ? 'good' : 'sun'), text: 'Nilai terbaik ' + d.ujian.nilai + ' · ' + S.predikat(d.ujian.nilai) })] : null });
     var berikut = -1; simpul.some(function (s, i) { if (!s.done) { berikut = i; return true; } return false; });
