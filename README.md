@@ -14,14 +14,27 @@ untuk IPAS kelas V SD (Fase C). Dibuat untuk mata kuliah Teknologi Baru dalam Pe
 | `/asesmen/pos.html?pos=1..6` | Asesmen formatif: 6 permainan dengan umpan balik langsung |
 | `/asesmen/ujian.html` | Asesmen sumatif: 15 soal, nilai 0 sampai 100, pembahasan, sertifikat |
 | `/asesmen/guru.html` | Dasbor kelas dari database, kisi-kisi, kunci jawaban, pedoman penskoran |
-| `/asesmen/bonus.html` | Arena bonus Basmi Kuman (tidak dinilai) |
+| `/asesmen/arena.html` | Arena Si Nasi: tujuh permainan bonus dengan rekor dan medali (tidak dinilai) |
+| `/asesmen/bonus.html` | Basmi Kuman, salah satu permainan arena |
 | `/kamus/` | Kamus Pencernaan: 33 istilah, bisa dicari dan didengarkan |
 
-## Tokoh dan arena bonus
+## Tokoh dan Arena Si Nasi
 
 Si Nasi sang penjelajah ditemani enam penjaga pos (Gigo, Kero, Lambu, Hali, Kolo, Tiha) dan Si Kuman.
-Semua tokoh digambar dengan SVG di `assets/tokoh.js`. Arena bonus Basmi Kuman ada di `/asesmen/bonus.html`
-dan tidak dinilai.
+Semua tokoh digambar dengan SVG di `assets/tokoh.js`.
+
+Arena Si Nasi (`asesmen/arena.html`) berisi tujuh permainan bonus. Setiap permainan punya rekor dan medali
+perunggu, perak, dan emas, yang ikut tersimpan di database kelas. Berkas permainan dimuat hanya saat dibuka.
+
+| Permainan | Berkas | Materi |
+|---|---|---|
+| Nasi Berlari | `asesmen/arena/lari.js` | Urutan saluran pencernaan (TP 3) |
+| Dorong Peristaltik | `asesmen/arena/peristaltik.js` | Gerak peristaltik kerongkongan (TP 3) |
+| Pabrik Pencernaan | `asesmen/arena/pabrik.js` | Pencernaan mekanik dan kimiawi (TP 4) |
+| Piring Sehat | `asesmen/arena/piring.js` | Menjaga kesehatan pencernaan (TP 5) |
+| Fakta atau Mitos? | `asesmen/arena/fakta.js` | Fungsi organ dan miskonsepsi (TP 2) |
+| Memori Organ | `asesmen/arena/memori.js` | Organ dan fungsinya (TP 2) |
+| Basmi Kuman | `asesmen/bonus.js` | Asam lambung dan kebersihan (TP 5) |
 
 ## Akun siswa dan database kelas
 

@@ -74,7 +74,7 @@
     el('div', { 'class': 'portal' }, [
       pintu('a', 'belajar/', 'Media 3D interaktif', 'Belajar', 'Putar tubuh 3D, kenali 9 organ, dan ikuti Perjalanan Nasi.', 'Mulai belajar', JP.tokoh('lambu', 84, 'senang')),
       pintu('b', 'asesmen/', 'Peta petualangan', 'Asesmen', d.nama ? bintang + ' dari 18 bintang' + (d.ujian ? ', nilai ujian ' + d.ujian.nilai : '') + '. Lanjutkan!' : 'Cek Bekal, enam Pos Pemeriksaan, dan Ujian Akhir.', d.nama ? 'Lanjut bermain' : 'Mulai bermain', JP.tokoh('gigo', 84, 'tawa')),
-      pintu('c', 'asesmen/bonus.html', 'Arena bonus', 'Basmi Kuman', d.bonus ? 'Rekormu ' + d.bonus + ' poin. Bisa lebih tinggi?' : 'Jadilah asam lambung dan basmi kuman yang menyerbu!', 'Main sekarang', JP.tokoh('kuman', 84, 'marah'))
+      pintu('c', 'asesmen/arena.html', 'Arena bonus · 7 permainan', 'Arena Si Nasi', 'Nasi Berlari, Dorong Peristaltik, Piring Sehat, dan empat permainan lain. Kumpulkan medali emas!', 'Main sekarang', JP.tokoh('kero', 84, 'tawa')),
     ]),
     alat,
     el('section', { 'class': 'stack', style: 'gap:8px;align-items:center;width:100%' }, [
@@ -98,7 +98,7 @@
       { sel: '.nasi-klik', judul: 'Ini aku!', teks: 'Ketuk aku kapan saja. Aku akan melompat dan mengatakan sesuatu.', bulat: true },
       { sel: '.pintu.a', judul: 'Pintu Belajar', teks: 'Mulai dari sini. Kamu bisa memutar tubuh 3D, mengenal 9 organ, dan mengikuti Perjalanan Nasi.' },
       { sel: '.pintu.b', judul: 'Pintu Asesmen', teks: 'Di sini ada peta petualangan: Cek Bekal, enam Pos Pemeriksaan, dan Ujian Akhir.' },
-      { sel: '.pintu.c', judul: 'Arena bonus', teks: 'Mau bersantai? Mainkan Basmi Kuman. Permainan ini tidak dinilai.' },
+      { sel: '.pintu.c', judul: 'Arena Si Nasi', teks: 'Mau bersantai? Ada tujuh permainan bonus dengan rekor dan medali. Tidak dinilai.' },
       { sel: '.alat', judul: 'Kamus dan mode tanpa internet', teks: 'Buka Kamus untuk mencari arti istilah. Tombol Simpan membuat semuanya bisa dipakai walau internet putus.' },
       { sel: '.parade', judul: 'Para penjaga pos', teks: 'Ketuk tokohnya untuk berkenalan. Mereka menunggumu di setiap pos.' },
       { sel: '.rute', judul: 'Urutan yang disarankan', teks: 'Cek Bekal dulu, lalu Belajar, lanjut Pos Pemeriksaan, dan terakhir Ujian Akhir.' },

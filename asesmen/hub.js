@@ -58,11 +58,11 @@
           ]));
         }))
       ]),
-      el('a', { 'class': 'pintu c', href: 'bonus.html', style: 'min-height:0' }, [
-        el('span', { 'class': 'tag', text: 'Arena bonus · tidak dinilai' }), el('h2', { style: 'font-size:28px', text: 'Basmi Kuman' }),
-        el('p', { text: d.bonus ? 'Rekormu ' + d.bonus + ' poin. Bisa lebih tinggi?' : 'Jadilah asam lambung dan basmi kuman yang menyerbu!' }),
-        el('span', { 'class': 'maju', text: 'Main sekarang →' }), JP.tokoh('kuman', 78, 'marah')
-      ]),
+      (function () { return el('a', { 'class': 'pintu c', href: 'arena.html', style: 'min-height:0' }, [
+        el('span', { 'class': 'tag', text: 'Arena bonus · 7 permainan · tidak dinilai' }), el('h2', { style: 'font-size:28px', text: 'Arena Si Nasi' }),
+        el('p', { text: 'Nasi Berlari, Dorong Peristaltik, Pabrik Pencernaan, Piring Sehat, Fakta atau Mitos, Memori Organ, dan Basmi Kuman. Kumpulkan medali emas!' }),
+        el('span', { 'class': 'maju', text: 'Masuk arena →' }), el('span', { 'class': 'row', style: 'gap:0;flex-wrap:nowrap' }, [JP.tokoh('kero', 56, 'tawa'), JP.tokoh('kuman', 62, 'marah')])
+      ]); })(),
       el('section', { 'class': 'panel stack' }, [
         el('h2', { text: 'Rak lencana' }),
         el('div', { 'class': 'row', style: 'gap:12px;justify-content:center' }, S.POS.map(function (p) { var r = d.pos[p.no]; return JP.medali(p.no, JP.LENCANA[p.no - 1], !(r && r.bintang > 0)); }).concat([JP.medali('A', 'Ahli Pencernaan', !tuntas, '#c98a2b')])),
@@ -101,7 +101,7 @@
       { sel: '.trail li:nth-child(1) .node', judul: '1. Cek Bekal', teks: 'Mulai dari sini. Enam pertanyaan pembuka tanpa nilai, supaya tahu apa yang perlu kamu pelajari.' },
       { sel: '.trail li:nth-child(2) .node', judul: '2. Pos Pemeriksaan', teks: 'Ada enam pos, masing-masing satu permainan. Kamu langsung tahu benar atau salah, dan boleh mengulang.' },
       { sel: '.node.bos', judul: '3. Ujian Akhir', teks: 'Lima belas soal dengan nilai 0 sampai 100. Raih 75 ke atas untuk mendapat sertifikat.' },
-      { sel: '.pintu.c', judul: 'Arena bonus', teks: 'Basmi Kuman untuk bersenang-senang. Tidak memengaruhi nilai.' },
+      { sel: '.pintu.c', judul: 'Arena Si Nasi', teks: 'Tujuh permainan bonus untuk bersenang-senang sambil mengulang materi. Tidak memengaruhi nilai.' },
       { sel: '.medali', judul: 'Rak lencana', teks: 'Setiap pos yang selesai memberi satu lencana. Bisakah kamu mengumpulkan semuanya?' },
       { sel: '.pd-bantu', judul: 'Ulangi panduan', teks: 'Ketuk tanda tanya ini kalau ingin melihat panduan lagi.', bulat: true }
     ], { paksa: paksa, akhir: 'Mengerti!' });
