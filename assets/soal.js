@@ -102,7 +102,7 @@
       indikator: 'Menunjukkan letak organ pada gambar berdasarkan proses yang terjadi di dalamnya',
       petunjuk: 'Baca peristiwanya, lalu ketuk organ yang tepat pada gambar tubuh.',
       tanya: [
-        { t: 'Di sini makanan diremas sampai menjadi bubur dan kuman dibunuh oleh asam.', j: 'lambung' },
+        { t: 'Di sini makanan diremas sampai menjadi bubur, dan asamnya membantu membunuh kuman.', j: 'lambung' },
         { t: 'Di sini gigi memotong dan menghaluskan makanan.', j: 'mulut' },
         { t: 'Di sini sari makanan diserap ke dalam darah.', j: 'ususHalus' },
         { t: 'Organ ini membuat cairan empedu.', j: 'hati' },

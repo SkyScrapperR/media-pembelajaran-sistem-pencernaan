@@ -373,3 +373,19 @@ td.tengah, th.tengah { text-align: center; } td .mini { display: inline-flex; ga
 @media (prefers-reduced-motion: reduce) { .kartu-game, .kartu-memori, .ban-sabuk { animation: none; } .kartu-memori .isi { transition: none; } }
 .popsuara select { width: 100%; padding: 9px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--edge); }
 .popsuara select option { background: #14222c; }
+
+/* ---------- pemberitahuan kelas, kepala soal, dan warna tiap pos ---------- */
+.info-kelas { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 4px 8px 4px 16px; background: #fffdf7; color: #12262d; font-size: 14px; font-weight: 600; }
+.info-kelas a { color: #b23a1e; }
+.info-kelas button { flex: none; width: 40px; height: 40px; border: 0; border-radius: 12px; background: transparent; font-size: 24px; line-height: 1; }
+.soal-kepala { justify-content: space-between; flex-wrap: nowrap; align-items: flex-start; }
+@media (max-width: 560px) { .soal-kepala { flex-wrap: wrap; } .soal-kepala h2 { flex: 1 1 100%; } }
+.w0 { --w: 255, 200, 87; } .w1 { --w: 255, 138, 150; } .w2 { --w: 255, 166, 92; } .w3 { --w: 255, 122, 176; }
+.w4 { --w: 111, 214, 207; } .w5 { --w: 143, 212, 110; } .w6 { --w: 168, 150, 255; } .w7 { --w: 255, 200, 87; }
+.node[class*=" w"] { background: linear-gradient(100deg, rgba(var(--w), 0.3), rgba(var(--w), 0.07) 65%), #1b2d35; border-color: rgba(var(--w), 0.45); }
+.node[class*=" w"].next { border-color: rgb(var(--w)); box-shadow: var(--shadow), 0 0 0 3px rgba(var(--w), 0.22); }
+.node[class*=" w"] .kicker, .node[class*=" w"] .go { color: rgb(var(--w)); }
+.node[class*=" w"] .small.muted { color: #c3d3d7; }
+body.w-pos { background: radial-gradient(90% 60% at 50% 0%, rgba(var(--w), 0.3), transparent 75%) fixed, linear-gradient(160deg, #1d3b47 0%, #172a3a 45%, #1c1f38 100%) fixed #172a3a; }
+body.w-pos .wrap > header .kicker, body.w-pos .panel > .kicker { color: rgb(var(--w)); }
+body.w-pos .panel { border-color: rgba(var(--w), 0.35); }

@@ -4,6 +4,7 @@
   var el = JP.el, S = JP_SOAL, app = document.getElementById('app');
   var soal, i, jawab, peta;
   JP.audio.halaman('tenang', 'fokus');
+  document.body.classList.add('w-pos', 'w7');
   function bingkai(isi, lebar) { app.textContent = ''; app.appendChild(el('div', { 'class': 'wrap', style: lebar ? 'width:min(920px,100%)' : '' }, [JP.kepala('asesmen')].concat(isi))); window.scrollTo(0, 0); }
   function awal() {
     bingkai([el('section', { 'class': 'panel stack', style: 'align-items:center;text-align:center' }, [
@@ -82,7 +83,7 @@
       el('div', { 'class': 'hud' }, [el('span', { text: 'Soal ' + (i + 1) + ' dari ' + soal.length }), el('span', { 'class': 'badge', text: 'Skor soal ini: ' + q.skor })]),
       el('div', { 'class': 'meter' }, el('i', { style: 'width:' + (i / soal.length * 100) + '%;background:var(--sun)' })),
       el('div', { style: 'display:flex;gap:16px;align-items:flex-start' }, [
-        el('section', { 'class': 'panel stack', style: 'flex:1;min-width:0' }, [el('div', { 'class': 'row', style: 'justify-content:space-between;flex-wrap:nowrap;align-items:flex-start' }, [el('h2', { style: 'font-size:20px;line-height:1.3', text: q.q }), JP.audio.tombolBaca('ujian-' + q.id, S.teksBaca(q), 'Dengarkan soal')]), isi,
+        el('section', { 'class': 'panel stack', style: 'flex:1;min-width:0' }, [el('div', { 'class': 'row soal-kepala' }, [el('h2', { style: 'font-size:20px;line-height:1.3', text: q.q }), JP.audio.tombolBaca('ujian-' + q.id, S.teksBaca(q), 'Dengarkan soal')]), isi,
           el('div', { 'class': 'row', style: 'justify-content:space-between' }, [el('button', { 'class': 'btn', type: 'button', disabled: i === 0, text: 'Sebelumnya', onclick: function () { JP.audio.henti(); JP.bunyi.balik(); i--; tampil(); } }), maju])]),
         el('aside', { 'class': 'petaSisi', style: 'flex:0 0 170px', 'aria-hidden': 'true' }, peta)
       ])

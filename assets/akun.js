@@ -134,5 +134,11 @@
   JP.akun = { get info() { return info; }, buka: buka, keluar: keluar, sinkron: sinkron, jadwal: jadwal, papan: papan, kirim: kirim, belumTerkirim: adaKotor };
   /* setiap halaman dibuka: ambil hasil dari perangkat lain dan kirim yang tertunda */
   if (info && !JP.embed) { setTimeout(function () { sinkron(); }, 300); }
-  if (!info && !JP.embed && /\/asesmen\/(pos|ujian|cek-bekal)\.html/.test(location.pathname)) { setTimeout(function () { JP.toast('Kamu belum masuk kelas. Hasilmu baru terlihat oleh guru setelah kamu masuk kelas dari Peta Petualangan.', 5200); }, 1600); }
+  if (!info && !JP.embed && /\/asesmen\/(pos|ujian|cek-bekal)\.html/.test(location.pathname)) {
+    var baris = JP.el('div', { 'class': 'info-kelas noprint', role: 'note' }, [
+      JP.el('span', {}, ['Kamu belum masuk kelas, jadi hasilmu belum terkirim ke guru. ', JP.el('a', { href: './', text: 'Masuk kelas' })]),
+      JP.el('button', { type: 'button', 'aria-label': 'Tutup pemberitahuan', text: '×', onclick: function () { baris.remove(); } })
+    ]);
+    document.body.insertBefore(baris, document.getElementById('app'));
+  }
 })();

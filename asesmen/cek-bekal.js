@@ -1,6 +1,7 @@
 /* Cek Bekal: asesmen diagnostik. Pilihan ganda ditambah tingkat keyakinan, tanpa nilai. */
 (function () {
   'use strict';
+  document.body.classList.add('w-pos', 'w0');
   var el = JP.el, S = JP_SOAL, app = document.getElementById('app');
   var soal = [], i = 0, hasil = [];
   JP.audio.halaman('tenang', 'fokus');
@@ -44,7 +45,7 @@
     }
     bingkai([
       el('div', { 'class': 'hud' }, [el('span', { text: 'Bekal ' + (i + 1) + ' dari ' + soal.length }), ransel()]),
-      el('section', { 'class': 'panel stack' }, [el('div', { 'class': 'row', style: 'justify-content:space-between;flex-wrap:nowrap;align-items:flex-start' }, [el('h2', { text: q.q }), JP.audio.tombolBaca('diag-' + q.id, S.teksBaca(q), 'Dengarkan pertanyaan')]), el('div', { 'class': 'stack', style: 'gap:8px' }, tombol), kotakYakin])
+      el('section', { 'class': 'panel stack' }, [el('div', { 'class': 'row soal-kepala' }, [el('h2', { text: q.q }), JP.audio.tombolBaca('diag-' + q.id, S.teksBaca(q), 'Dengarkan pertanyaan')]), el('div', { 'class': 'stack', style: 'gap:8px' }, tombol), kotakYakin])
     ]);
   }
   function selesai() {

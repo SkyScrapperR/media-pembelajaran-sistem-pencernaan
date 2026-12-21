@@ -262,12 +262,12 @@
   })();
 
   var ESO = [V(0, 6.95, 0.2), V(0, 6.72, -0.12), V(0, 6.3, -0.3), V(0, 5.4, -0.36), V(0.03, 4.5, -0.33), V(0.1, 3.7, -0.23), V(0.3, 3.15, -0.08), V(0.58, 2.95, 0.06)];
-  addOrgan('kerongkongan', [M(vtube(ESO, function (s, d) { return 0.12 * (1 + 0.06 * Math.sin(d * 9)); }, { rad: 16 }), organMat('#e9a090'))]);
+  addOrgan('kerongkongan', [M(vtube(ESO, function (s, d) { return 0.12 * (1 + 0.06 * Math.sin(d * 9)); }, { rad: 16 }), organMat('#f0a050'))]);
 
   var STOM = [V(0.72, 3.32, 0.14), V(1.05, 3.08, 0.24), V(1.2, 2.6, 0.32), V(1.12, 2.05, 0.38), V(0.85, 1.7, 0.44), V(0.42, 1.62, 0.47), V(0.08, 1.76, 0.42), V(-0.15, 1.9, 0.35)];
   addOrgan('lambung', [M(vtube(STOM, function (s, d) {
     return table([[0, 0.48], [0.16, 0.6], [0.36, 0.6], [0.56, 0.5], [0.76, 0.35], [0.9, 0.22], [1, 0.16]], s) * (1 + 0.025 * Math.sin(d * 14));
-  }, { rad: 32, capA: 0.42, bump: function (s, a) { return 1 + 0.035 * Math.pow(Math.max(0, Math.cos(a * 2 + s * 6)), 4); } }), organMat('#e6857a', { bump: 0.02 }))]);
+  }, { rad: 32, capA: 0.42, bump: function (s, a) { return 1 + 0.035 * Math.pow(Math.max(0, Math.cos(a * 2 + s * 6)), 4); } }), organMat('#ec6a88', { bump: 0.02 }))]);
 
   addOrgan('hati', [(function () {
     var g = blobGeo(64, 48, function (v) {
@@ -292,7 +292,7 @@
 
   var DUO = [V(-0.15, 1.9, 0.35), V(-0.46, 1.88, 0.28), V(-0.73, 1.6, 0.18), V(-0.79, 1.15, 0.1), V(-0.6, 0.82, 0.05), V(-0.25, 0.72, 0.0), V(0.12, 0.82, -0.02), V(0.36, 1.0, 0.0)];
   var PAN = [V(-0.55, 1.22, -0.05), V(-0.2, 1.36, -0.32), V(0.3, 1.54, -0.45), V(0.85, 1.74, -0.45), V(1.38, 2.0, -0.34)];
-  addOrgan('pankreas', [M(vtube(PAN, function (s) { return lerp(0.23, 0.12, s); }, { rad: 22, capA: 0.2, capB: 0.12, bump: function (s, a, d) { return 1 + 0.1 * Math.sin(d * 34 + a * 3) * Math.sin(a * 5 + d * 19); } }), organMat('#e7b86c', { bump: 0.03, coat: 0.3 }))]);
+  addOrgan('pankreas', [M(vtube(PAN, function (s) { return lerp(0.23, 0.12, s); }, { rad: 22, capA: 0.2, capB: 0.12, bump: function (s, a, d) { return 1 + 0.1 * Math.sin(d * 34 + a * 3) * Math.sin(a * 5 + d * 19); } }), organMat('#f3c63f', { bump: 0.03, coat: 0.3 }))]);
 
   var SI = [V(0.36, 1.0, 0.0), V(0.72, 0.86, 0.14)];
   (function () {
@@ -306,7 +306,7 @@
     SI.push(V(-0.98, -0.5, 0.24));
   })();
   (function () {
-    var mat = organMat('#f2aaa2', { coat: 0.75, rough: 0.3 });
+    var mat = organMat('#f7b8a0', { coat: 0.75, rough: 0.3 });
     var duo = M(vtube(DUO, function () { return 0.15; }, { rad: 18 }), mat);
     var si = M(vtube(SI, function (s, d) { return 0.1 * (1 + 0.05 * Math.sin(d * 11)); }, { rad: 12, seg: 1400 }), mat);
     addOrgan('ususHalus', [duo, si]);
@@ -314,7 +314,7 @@
 
   var COLON = [V(-1.0, -0.78, 0.28), V(-1.04, -0.5, 0.3), V(-1.12, 0.0, 0.3), V(-1.15, 0.7, 0.3), V(-1.1, 1.3, 0.35), V(-0.9, 1.5, 0.5), V(-0.45, 1.15, 0.72), V(0.05, 1.0, 0.75), V(0.55, 1.12, 0.68), V(1.05, 1.55, 0.46), V(1.28, 1.6, 0.25), V(1.33, 1.0, 0.2), V(1.3, 0.2, 0.2), V(1.2, -0.45, 0.25), V(0.9, -0.82, 0.4), V(0.5, -0.74, 0.44), V(0.25, -0.86, 0.26)];
   (function () {
-    var mat = organMat('#cf9474', { bump: 0.02 });
+    var mat = organMat('#b9774e', { bump: 0.02 });
     var colon = M(vtube(COLON, function (s, d) {
       return lerp(0.26, 0.17, s) * (0.84 + 0.16 * Math.pow(Math.abs(Math.sin(d * Math.PI / 0.3)), 0.45));
     }, { rad: 26, capA: 0.24, bump: function (s, a) { return 1 - 0.07 * Math.pow(Math.max(0, Math.cos(a * 3 + 0.5)), 10); } }), mat);
@@ -398,20 +398,23 @@
   var BOLUS_C = ['#f2ead6', '#efe3c8', '#e6cc7c', '#d9b75e', '#8a5a34', '#7a4e2e'];
 
   /* ================= LABEL ================= */
-  var labelsEl = $('labels');
+  var labelsEl = $('labels'), SVGNS = 'http://www.w3.org/2000/svg', garisEl = document.createElementNS(SVGNS, 'svg');
+  garisEl.setAttribute('class', 'garis'); labelsEl.appendChild(garisEl);
   ORGANS.forEach(function (o) {
     var el = document.createElement('div'); el.className = 'lbl'; el.textContent = o.n;
-    labelsEl.appendChild(el); ORG[o.id].el = el; ORG[o.id].anchor = V(o.anchor[0], o.anchor[1], o.anchor[2]);
+    labelsEl.appendChild(el); ORG[o.id].el = el; ORG[o.id].utama = { empedu: 5, pankreas: 1 }[o.id] || 0; ORG[o.id].geser = ORG[o.id].utama;
+    ORG[o.id].garis = document.createElementNS(SVGNS, 'line'); garisEl.appendChild(ORG[o.id].garis); ORG[o.id].anchor = V(o.anchor[0], o.anchor[1], o.anchor[2]);
   });
 
   /* ================= KAMERA ================= */
+  var GESER = [[0, 0], [-40, 0], [44, 0], [-40, 24], [44, 24], [-40, -24], [44, -24], [-80, 10], [84, 10], [0, 26], [0, -26]], GESER_ID = GESER.map(function (_, i) { return i; });
   var mode = 'intro', sel = -1, labelsOn = true;
   var theta = 0.35, phi = 1.4, dist = 14, gTheta = 0.35, gPhi = 1.4, gDist = 14;
   var target = new THREE.Vector3(0, 2.4, 0), desired = new THREE.Vector3(0, 2.4, 0);
   var W = 1, H = 1, shiftY = 0, shiftX = 0, TAN = Math.tan(THREE.MathUtils.degToRad(22.5));
   function aspect() { return W / H; }
   function narrow() { return W <= 720; }
-  function overviewDist() { return Math.max(16.5, 3.2 / (TAN * Math.max(aspect(), 0.3))) * (narrow() ? 1.05 : 1); }
+  function overviewDist() { return Math.max(16.5, 3.2 / (TAN * Math.max(aspect(), 0.3))) * (narrow() ? 1.1 : 1.07); }
   function nearest(cur, goal) { return goal + TAU * Math.round((cur - goal) / TAU); }
   function minDist() { return mode === 'intro' ? 3 : 1.6; }
   function maxDist() { return mode === 'intro' ? 14 : 42; }
@@ -867,6 +870,8 @@
   STAGES.forEach(function (s, i) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'step';
     b.appendChild(document.createTextNode((i + 1) + ' ' + (BY[s.id].n === 'Rektum & Anus' ? 'Anus' : BY[s.id].n)));
+    /* tanda hubung lunak: nama panjang dipenggal dengan benar di layar sempit */
+    b.textContent = b.textContent.replace('Kerongkongan', 'Kerong\u00ADkongan');
     var f = document.createElement('span'); f.className = 'fill'; b.appendChild(f);
     b.addEventListener('click', function () { if (i <= J.maxStage) { goStage(i, true); } });
     stepsEl.appendChild(b); stepBtns.push({ b: b, f: f });
@@ -1145,6 +1150,7 @@
     var wantShift = 0, wantX = 0;
     if (mode === 'explore' && home) { if (narrow()) { wantShift = H * 0.17; } else { wantX = -Math.min(230, W * 0.17); } }
     else if (mode === 'explore' && sel !== -1) { if (narrow()) { wantShift = H * 0.2; } else { wantX = 170; } }
+    else if (mode === 'explore') { wantShift = narrow() ? -H * 0.05 : -H * 0.02; }
     else if (mode === 'journey') { if (narrow()) { wantShift = H * 0.2; } else { wantX = -170; wantShift = H * 0.03; } }
     else if (mode === 'intro') { wantShift = H * 0.04; }
     shiftY += (wantShift - shiftY) * k; shiftX += (wantX - shiftX) * k;
@@ -1157,14 +1163,27 @@
         var g = ORG[id], el = g.el;
         var show = labelsOn && (mode === 'explore' || g.opGoal > 0.3) && g.op > 0.3;
         if (mode === 'journey' && !J.started) { show = labelsOn; }
+        g.garis.style.display = 'none';
         if (!show) { el.style.display = 'none'; return; }
         v3.copy(g.anchor).project(camera);
         if (v3.z > 1 || Math.abs(v3.x) > 1.05 || Math.abs(v3.y) > 1.05) { el.style.display = 'none'; return; }
-        var x = (v3.x * 0.5 + 0.5) * W, y = (-v3.y * 0.5 + 0.5) * H, w = BY[id].n.length * 7.6 + 22, h = 18, x0 = x - 6, y0 = y - 9;
-        for (var n = 0; n < placed.length; n++) { var c = placed[n]; if (x0 < c[0] + c[2] && x0 + w > c[0] && y0 < c[1] + c[3] && y0 + h > c[1]) { if (id !== sel) { el.style.display = 'none'; return; } } }
+        var x = (v3.x * 0.5 + 0.5) * W, y = (-v3.y * 0.5 + 0.5) * H, w = BY[id].n.length * 7.6 + 24, h = 21, x0 = x - 6, y0 = y - 9, xa = x, ya = y;
+        /* label digeser ke tempat kosong terdekat; tempat terakhir didahulukan supaya tidak melompat-lompat */
+        var pilihan = [g.utama, g.geser].concat(GESER_ID), ketemu = -1;
+        for (var q = 0; q < pilihan.length && ketemu < 0; q++) {
+          var sx = GESER[pilihan[q]][0], sy = GESER[pilihan[q]][1], tx = sx < 0 ? xa - w + sx : xa - 6 + sx, ty = ya - 9 + sy;
+          if (tx < 4 || tx + w > W - 4) { continue; }
+          var jeda = q === 0 && g.geser !== g.utama ? 8 : 0;
+          if (!placed.some(function (c) { return tx - jeda < c[0] + c[2] && tx + w + jeda > c[0] && ty - jeda < c[1] + c[3] && ty + h + jeda > c[1]; })) { ketemu = pilihan[q]; x0 = tx; y0 = ty; }
+        }
+        if (ketemu < 0) { if (id !== sel) { el.style.display = 'none'; return; } } else { g.geser = ketemu; }
         placed.push([x0, y0, w, h]);
         el.style.display = 'block';
-        el.style.transform = 'translate(' + (x - 6).toFixed(1) + 'px,' + (y - 9).toFixed(1) + 'px)';
+        el.style.transform = 'translate(' + x0.toFixed(1) + 'px,' + y0.toFixed(1) + 'px)';
+        if (ketemu > 0) {
+          g.garis.setAttribute('x1', xa.toFixed(1)); g.garis.setAttribute('y1', ya.toFixed(1));
+          g.garis.setAttribute('x2', (x0 + w < xa ? x0 + w - 4 : x0 > xa ? x0 + 4 : xa).toFixed(1)); g.garis.setAttribute('y2', (y0 + 10).toFixed(1)); g.garis.style.display = '';
+        }
       });
     }
     renderer.render(scene, camera);
@@ -1187,6 +1206,10 @@
   Array.prototype.forEach.call(document.querySelectorAll('#modes button'), function (b) {
     b.addEventListener('click', function () { leaveHome(b.dataset.m); });
   });
+  /* sisi daftar organ memudar bila masih ada yang bisa digeser */
+  function tepiChip() { chipsEl.classList.toggle('kanan', chipsEl.scrollLeft + chipsEl.clientWidth < chipsEl.scrollWidth - 6); chipsEl.classList.toggle('kiri', chipsEl.scrollLeft > 6); }
+  chipsEl.addEventListener('scroll', tepiChip, { passive: true });
+  if (window.ResizeObserver) { new ResizeObserver(tepiChip).observe(chipsEl); }
   $('homeBtn').addEventListener('click', function () { sfx('close'); goHome(); });
   function openSheet(tab) {
     Array.prototype.forEach.call(document.querySelectorAll('.stab'), function (b) { b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false'); });

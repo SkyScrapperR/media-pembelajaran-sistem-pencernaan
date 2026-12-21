@@ -4,7 +4,7 @@
   var TAHAP = [
     { n: 'Mulut', dinding: '#ff8fa3', lumen: ['#5a2034', '#7a2f45'], fakta: 'Gigi menghaluskan makanan, air liur mulai mencernanya.' },
     { n: 'Kerongkongan', dinding: '#f6a184', lumen: ['#4a2230', '#6a2a3e'], fakta: 'Otot kerongkongan meremas makanan turun ke lambung.' },
-    { n: 'Lambung', dinding: '#f47a9d', lumen: ['#3a1f3d', '#5a2748'], fakta: 'Makanan diaduk menjadi bubur. Asam lambung membasmi kuman.', gelembung: true },
+    { n: 'Lambung', dinding: '#f47a9d', lumen: ['#3a1f3d', '#5a2748'], fakta: 'Makanan diaduk menjadi bubur. Asam lambung membantu membunuh kuman.', gelembung: true },
     { n: 'Usus halus', dinding: '#ffa9be', lumen: ['#4a2a3a', '#6e3550'], fakta: 'Sari makanan diserap di sini. Sari makanan bernilai dua kali lipat!', jonjot: true, ganda: true },
     { n: 'Usus besar', dinding: '#f09a4f', lumen: ['#3f2a1c', '#5c3a22'], fakta: 'Air diserap dari sisa makanan. Ambil air putih untuk perisai!', airBanyak: true }
   ];

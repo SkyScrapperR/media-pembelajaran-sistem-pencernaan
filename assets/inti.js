@@ -105,11 +105,14 @@
         gr.addColorStop(0, 'rgba(' + b.c + ',' + b.a + ')'); gr.addColorStop(1, 'rgba(' + b.c + ',0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
       });
       if (beranda) { gambarJalur(t / 1000); gambarJonjot(t / 1000); }
+      /* di halaman baca gelembung dibuat samar, lebih samar lagi di belakang kolom teks */
+      var kolom = Math.min(W, 920) / 2 + 10;
       butir.forEach(function (p) {
+        var samar = beranda ? 1 : Math.abs(p.x * W - W / 2) < kolom ? 0.22 : 0.7;
         p.y -= p.v * dt; p.f += dt * 0.8; if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
         var x = p.x * W + Math.sin(p.f) * 14, y = p.y * H;
-        g.beginPath(); g.arc(x, y, p.r, 0, 6.283); g.fillStyle = 'rgba(' + p.c + ',0.10)'; g.fill(); g.lineWidth = 1.2; g.strokeStyle = 'rgba(' + p.c + ',0.32)'; g.stroke();
-        g.beginPath(); g.arc(x - p.r * 0.3, y - p.r * 0.3, p.r * 0.22, 0, 6.283); g.fillStyle = 'rgba(255,255,255,0.28)'; g.fill();
+        g.beginPath(); g.arc(x, y, p.r, 0, 6.283); g.fillStyle = 'rgba(' + p.c + ',' + 0.10 * samar + ')'; g.fill(); g.lineWidth = 1.2; g.strokeStyle = 'rgba(' + p.c + ',' + 0.32 * samar + ')'; g.stroke();
+        g.beginPath(); g.arc(x - p.r * 0.3, y - p.r * 0.3, p.r * 0.22, 0, 6.283); g.fillStyle = 'rgba(255,255,255,' + 0.28 * samar + ')'; g.fill();
       });
     }
     var serpih = [], pecah = 0;

@@ -51,7 +51,7 @@
       el('section', { 'class': 'stack' }, [
         el('h2', { text: 'Peta petualangan' }),
         el('ol', { 'class': 'trail' }, simpul.map(function (s, i) {
-          return el('li', {}, el('a', { 'class': 'node' + (s.done ? ' done' : '') + (i === berikut ? ' next' : '') + (s.bos ? ' bos' : ''), href: s.href }, [
+          return el('li', {}, el('a', { 'class': 'node w' + i + (s.done ? ' done' : '') + (i === berikut ? ' next' : '') + (s.bos ? ' bos' : ''), href: s.href }, [
             el('span', { 'class': 'tk', 'aria-hidden': 'true' }, [JP.tokoh(s.tk, 56, s.mood || (s.done ? 'tawa' : 'senang')), s.done ? el('span', { 'class': 'cek', text: '✓' }) : null]),
             el('span', { 'class': 'stack', style: 'gap:3px;min-width:0' }, [el('span', { 'class': 'kicker', style: 'font-size:11px', text: s.jenis }), el('h3', { text: s.judul }), el('span', { 'class': 'small muted', text: s.ket }), s.status ? el('span', { 'class': 'row', style: 'gap:6px' }, s.status) : null]),
             el('span', { 'class': 'go', text: (s.done ? 'Main lagi' : i === berikut ? 'Mulai' : 'Buka') + ' →' })

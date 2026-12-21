@@ -6,6 +6,7 @@
   var no = Math.max(1, Math.min(6, parseInt((location.search.match(/pos=(\d)/) || [])[1], 10) || 1));
   var pos = S.POS[no - 1], arena;
   JP.audio.halaman('riang', 'ceria');
+  document.body.classList.add('w-pos', 'w' + no);
 
   function bingkai(isi) {
     app.textContent = '';
@@ -30,7 +31,7 @@
   var PETUNJUK_MAIN = {
     pilah: [{ sel: '.card-big', judul: 'Geser kartunya', teks: 'Seret kartu ini ke kiri atau ke kanan. Kalau lebih suka, pakai dua tombol di bawahnya.' }, { sel: '.hud', judul: 'Pantau hasilmu', teks: 'Di sini terlihat kartu ke berapa dan berapa yang sudah tepat. Jawaban beruntun memberi bunyi kombo!' }],
     rute: [{ sel: '.chips', judul: 'Ketuk sesuai urutan', teks: 'Ketuk nama organ mulai dari yang pertama dilewati makanan. Awas, ada organ jebakan.' }, { sel: '.slot.next', judul: 'Rute tersusun di sini', teks: 'Organ yang benar akan mengisi kotak ini satu per satu.' }],
-    tebak: [{ sel: '.panel ol', judul: 'Baca petunjuknya', teks: 'Tebak dari petunjuk pertama untuk 3 poin. Membuka petunjuk lain mengurangi poin.' }, { sel: '.chips', judul: 'Pilih jawabanmu', teks: 'Ketuk nama organ yang menurutmu benar.' }],
+    tebak: [{ sel: '.panel ol', judul: 'Baca petunjuknya', teks: 'Tebak dari petunjuk pertama untuk 4 poin. Membuka petunjuk lain mengurangi poin.' }, { sel: '.chips', judul: 'Pilih jawabanmu', teks: 'Ketuk nama organ yang menurutmu benar.' }],
     jodoh: [{ sel: '.panel > div:nth-of-type(2)', judul: 'Pasangkan', teks: 'Ketuk satu nama di kiri, lalu ketuk tugasnya di kanan. Pasangan yang cocok berubah hijau.' }],
     tunjuk: [{ sel: '.panel h2', judul: 'Baca peristiwanya', teks: 'Setiap soal menceritakan apa yang terjadi di satu organ.' }, { sel: '.peta', judul: 'Ketuk organnya', teks: 'Ketuk organ yang tepat pada gambar tubuh. Benar di ketukan pertama memberi 2 poin.' }]
   };
@@ -87,7 +88,7 @@
         var tb = [el('button', { 'class': 'btn teal', type: 'button', text: '← ' + pos.kiri, onclick: function () { putus('kiri'); } }), el('button', { 'class': 'btn', type: 'button', style: 'border-color:var(--sun);color:var(--sun)', text: pos.kanan + ' →', onclick: function () { putus('kanan'); } })];
         function putus(arah) {
           if (dijawab) { return; } dijawab = true;
-          var ok = k.k === arah; JP.bunyi.wus(); if (ok) { benar++; runtun++; if (runtun >= 3) { JP.bunyi.kombo(runtun); } else { JP.bunyi.benar(); } } else { runtun = 0; JP.bunyi.salah(); }
+          var ok = k.k === arah; JP.bunyi.wus(); if (ok) { benar++; info.lastChild.textContent = 'Tepat: ' + benar; runtun++; if (runtun >= 3) { JP.bunyi.kombo(runtun); } else { JP.bunyi.benar(); } } else { runtun = 0; JP.bunyi.salah(); }
           kotak.style.transform = 'translateX(' + (arah === 'kiri' ? -40 : 40) + 'px) rotate(' + (arah === 'kiri' ? -4 : 4) + 'deg)'; kotak.style.opacity = '.55';
           tb.forEach(function (b) { b.disabled = true; });
           fb.className = 'fb pop stack ' + (ok ? 'good' : 'bad'); fb.hidden = false; fb.textContent = '';
@@ -102,7 +103,7 @@
         function lepas() { if (!seret) { return; } seret = false; kotak.classList.remove('drag', 'l', 'r'); if (dx < -80) { putus('kiri'); } else if (dx > 80) { putus('kanan'); } else { kotak.style.transform = ''; } dx = 0; }
         kotak.addEventListener('pointerup', lepas); kotak.addEventListener('pointercancel', lepas);
         arena.textContent = '';
-        arena.appendChild(hud('Kartu ' + (i + 1) + ' dari ' + kartu.length, 'Tepat: ' + benar));
+        var info = hud('Kartu ' + (i + 1) + ' dari ' + kartu.length, 'Tepat: ' + benar); arena.appendChild(info);
         arena.appendChild(el('div', { 'class': 'row small', style: 'justify-content:space-between;font-weight:600' }, [el('span', { style: 'color:var(--teal)', text: '← ' + pos.kiri }), el('span', { style: 'color:var(--sun)', text: pos.kanan + ' →' })]));
         arena.appendChild(el('div', { style: 'overflow:hidden;padding:6px 0' }, kotak));
         arena.appendChild(el('div', { 'class': 'row', style: 'justify-content:space-between' }, tb));
@@ -150,7 +151,7 @@
         var tb = pos.pilihan.map(function (nm) {
           return el('button', { 'class': 'chip', type: 'button', text: nm, onclick: function () {
             if (usai) { return; } JP.bunyi.ketuk();
-            if (nm === t.j) { usai = true; var dapat = 4 - buka; poin += dapat; JP.bunyi.koin(); setTimeout(JP.bunyi.benar, 160); this.classList.add('right'); tutup(true, 'Benar, aku ' + t.j.toLowerCase() + '! Kamu mendapat ' + dapat + ' poin.'); }
+            if (nm === t.j) { usai = true; var dapat = 5 - buka; /* 4, 3, atau 2 poin: semua benar dengan semua petunjuk tetap mendapat 1 bintang */ poin += dapat; JP.bunyi.koin(); setTimeout(JP.bunyi.benar, 160); this.classList.add('right'); tutup(true, 'Benar, aku ' + t.j.toLowerCase() + '! Kamu mendapat ' + dapat + ' poin.'); }
             else { JP.bunyi.salah(); this.classList.add('wrong'); this.disabled = true;
               if (buka < 3) { buka++; segar(); fb.hidden = false; fb.className = 'fb bad pop'; fb.textContent = 'Bukan ' + nm.toLowerCase() + '. Satu petunjuk lagi dibuka untukmu.'; }
               else { usai = true; tutup(false, 'Belum tepat. Jawabannya ' + t.j.toLowerCase() + '.'); } }
@@ -159,7 +160,7 @@
         function tutup(ok, teks) {
           buka = 3; segar(); lagi.hidden = true; tb.forEach(function (b) { b.disabled = true; if (b.textContent === t.j) { b.classList.add('right'); } });
           fb.hidden = false; fb.className = 'fb pop stack ' + (ok ? 'good' : 'bad'); fb.textContent = ''; fb.appendChild(el('b', { text: teks }));
-          var nx = el('button', { 'class': 'btn primary small', type: 'button', style: 'align-self:flex-start', text: i + 1 < teka.length ? 'Teka-teki berikutnya' : 'Lihat hasil', onclick: function () { i++; if (i < teka.length) { tampil(); } else { selesai(poin / (teka.length * 3), 'Kamu mengenali organ hanya dari sedikit petunjuk.'); } } });
+          var nx = el('button', { 'class': 'btn primary small', type: 'button', style: 'align-self:flex-start', text: i + 1 < teka.length ? 'Teka-teki berikutnya' : 'Lihat hasil', onclick: function () { i++; if (i < teka.length) { tampil(); } else { selesai(poin / (teka.length * 4), 'Kamu mengenali organ hanya dari sedikit petunjuk.'); } } });
           fb.appendChild(nx); nx.focus();
         }
         function segar() { daftar.textContent = ''; t.c.slice(0, buka).forEach(function (c) { daftar.appendChild(el('li', { 'class': 'pop', text: c })); }); lagi.hidden = buka >= 3 || usai; }

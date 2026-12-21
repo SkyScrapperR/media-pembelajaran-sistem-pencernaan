@@ -81,7 +81,7 @@
         tabel(['Permainan', 'Cara menghitung ketepatan'], [
           ['Pilah Pencernaan; Sehat atau Bermasalah?', 'Jumlah kartu benar dibagi jumlah kartu.'],
           ['Susun Rute Nasi', '100% dikurangi 12% untuk setiap ketukan yang salah.'],
-          ['Siapa Aku?', 'Benar dengan 1 petunjuk 3 poin, 2 petunjuk 2 poin, 3 petunjuk 1 poin. Jumlah poin dibagi 12.'],
+          ['Siapa Aku?', 'Benar dengan 1 petunjuk 4 poin, 2 petunjuk 3 poin, 3 petunjuk 2 poin. Jumlah poin dibagi 16.'],
           ['Jodohkan Tugasnya', '100% dikurangi 15% untuk setiap pasangan yang salah.'],
           ['Tunjuk Organnya', 'Benar pada ketukan pertama 2 poin, ketukan kedua 1 poin. Jumlah poin dibagi 12.']
         ]),
