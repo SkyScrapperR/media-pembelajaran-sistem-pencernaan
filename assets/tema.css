@@ -389,3 +389,20 @@ td.tengah, th.tengah { text-align: center; } td .mini { display: inline-flex; ga
 body.w-pos { background: radial-gradient(90% 60% at 50% 0%, rgba(var(--w), 0.3), transparent 75%) fixed, linear-gradient(160deg, #1d3b47 0%, #172a3a 45%, #1c1f38 100%) fixed #172a3a; }
 body.w-pos .wrap > header .kicker, body.w-pos .panel > .kicker { color: rgb(var(--w)); }
 body.w-pos .panel { border-color: rgba(var(--w), 0.35); }
+
+/* ---------- tentang media di beranda ---------- */
+.pintas { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.pintas button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, 0.35); background: rgba(16, 28, 34, 0.55); color: #fff; font-size: 14.5px; font-weight: 600; }
+.pintas button:first-child { background: #ffc857; border-color: #ffc857; color: #1b2a33; }
+.tentang { width: min(980px, 100%); text-align: left; background: rgba(22, 36, 43, 0.94); border: 1px solid var(--edge); border-radius: 24px; padding: 14px; scroll-margin-top: 12px; }
+.tab-tentang { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab-tentang button { flex: 1 1 auto; min-height: 46px; padding: 0 14px; border: 0; border-radius: 14px; background: transparent; color: #b9cdd2; font-weight: 600; font-size: 15px; }
+.tab-tentang button[aria-selected="true"] { background: #ffc857; color: #1b2a33; }
+.isi-tentang { padding: 18px 10px 8px; line-height: 1.6; } .isi-tentang[hidden] { display: none; }
+.isi-tentang h3 { font-size: 20px; margin: 0 0 6px; } .isi-tentang p { margin: 0 0 8px; } .isi-tentang p + h3 { margin-top: 18px; }
+.isi-tentang .ket { font-size: 13.5px; color: #b9cdd2; }
+.isi-tentang ul, .isi-tentang ol { margin: 0 0 12px; padding-left: 24px; display: grid; gap: 8px; }
+.isi-tentang .latih { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; font-size: 14px; color: #b9cdd2; }
+.isi-tentang .latih a { display: inline-block; padding: 4px 0; }
+.isi-tentang a { color: #6fd6cf; }
+@media (max-width: 560px) { .pintas button { padding: 0 13px; font-size: 14px; } .tab-tentang button { flex: 1 1 44%; font-size: 14px; padding: 4px 8px; } }

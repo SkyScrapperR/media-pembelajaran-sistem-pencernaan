@@ -1221,6 +1221,8 @@
     b.addEventListener('click', function () { sfx('pick'); openSheet(b.dataset.tab); });
   });
   $('infoBtn').addEventListener('click', function () { sfx('pick'); openSheet('tujuan'); });
+  /* tautan dari beranda: belajar/#sumber langsung membuka tab sumber */
+  if (location.hash === '#sumber') { openSheet('sumber'); }
   $('sheetClose').addEventListener('click', function () { sfx('close'); closeSheet(); });
   $('sheet').addEventListener('pointerdown', function (e) { if (e.target === this) { closeSheet(); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('sheet').hidden) { closeSheet(); } });

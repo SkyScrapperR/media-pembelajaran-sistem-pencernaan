@@ -62,6 +62,56 @@
       });
     });
   }
+  /* tentang media: capaian, tujuan, materi, petunjuk, dan sumber langsung di beranda */
+  function daftar(isi, jenis) { return el(jenis || 'ul', {}, isi.map(function (t) { return el('li', { html: t }); })); }
+  function posLatihan(no) { var p = JP_SOAL.POS[no - 1]; return el('a', { href: 'asesmen/pos.html?pos=' + no, text: 'Pos ' + no + ': ' + p.judul }); }
+  var LATIHAN = [[6], [3, 4], [2], [1], [5]];
+  var TENTANG = [
+    ['tujuan', 'Tujuan Pembelajaran', [
+      el('h3', { text: 'Capaian pembelajaran' }),
+      el('p', { text: 'Merefleksikan sistem organ tubuh manusia yang dikaitkan dengan cara menjaga kesehatan tubuhnya.' }),
+      el('p', { 'class': 'ket', text: 'IPAS Fase C, elemen Pemahaman IPAS. Keputusan Kepala BSKAP Nomor 046/H/KR/2025.' }),
+      el('h3', { text: 'Tujuan pembelajaran' }),
+      el('p', { text: 'Setelah memakai media ini, kamu dapat:' }),
+      el('ol', { 'class': 'tp' }, JP_SOAL.TP.map(function (t, i) {
+        return el('li', {}, [el('span', { text: t }), el('span', { 'class': 'latih' }, ['Latihan: '].concat(LATIHAN[i].map(posLatihan)))]);
+      }))
+    ]],
+    ['materi', 'Materi', [
+      el('h3', { text: 'Yang akan kamu pelajari' }),
+      daftar(['<b>Saluran pencernaan:</b> mulut, kerongkongan, lambung, usus halus, usus besar, rektum dan anus.', '<b>Organ tambahan:</b> hati, kantong empedu, dan pankreas. Makanan tidak melewatinya, tetapi ketiganya membantu pencernaan.', '<b>Jenis pencernaan:</b> mekanik dengan gerakan, dan kimiawi dengan bantuan enzim.', '<b>Perjalanan makanan:</b> dari mulut sampai anus dalam enam tahap.', '<b>Menjaga kesehatan pencernaan:</b> makan berserat, cukup minum air putih, dan mencuci tangan.']),
+      el('p', {}, ['Ada istilah yang sulit? Cari di ', el('a', { href: 'kamus/', text: 'Kamus Pencernaan' }), '.'])
+    ]],
+    ['petunjuk', 'Petunjuk', [
+      el('h3', { text: 'Cara memakai media ini' }),
+      daftar(['Kerjakan <b>Cek Bekal</b> untuk mengetahui apa yang sudah kamu pahami.', 'Buka <b>Belajar</b>. Putar tubuh 3D, ketuk organnya, lalu ikuti Perjalanan Nasi.', 'Selesaikan enam <b>Pos Pemeriksaan</b> dan kumpulkan bintangnya.', 'Kerjakan <b>Ujian Akhir</b> dan lihat pembahasannya.', 'Mau bersantai? Main di <b>Arena Si Nasi</b>. Arena tidak dinilai.'], 'ol'),
+      el('p', { text: 'Belajar di kelas? Masuk kelas dulu di halaman Asesmen supaya hasilmu terkirim ke guru.' })
+    ]],
+    ['sumber', 'Sumber dan Pengembang', [
+      el('h3', { text: 'Sumber materi' }),
+      el('p', { html: 'Ghaniem, A. F., Rasa, A. A., Oktora, A. H., &amp; Yasella, M. (2021). <i>Ilmu Pengetahuan Alam dan Sosial untuk SD Kelas V</i>. Jakarta: Pusat Perbukuan, BSKAP, Kemendikbudristek. Bab 5.' }),
+      el('h3', { text: 'Pengembang' }),
+      el('p', { text: 'I Wayan Bagus Somabawa, PGSD, Universitas Pendidikan Ganesha.' }),
+      el('p', { text: 'Dibuat untuk mata kuliah Teknologi Baru dalam Pengajaran dan Pembelajaran, dengan bantuan alat AI.' }),
+      el('p', {}, el('a', { href: 'belajar/#sumber', text: 'Sumber lengkap, aset, dan alat yang dipakai' }))
+    ]]
+  ];
+  var tabT = {}, isiT = {};
+  function bukaTentang(id) { TENTANG.forEach(function (t) { var ya = t[0] === id; tabT[t[0]].setAttribute('aria-selected', String(ya)); tabT[t[0]].tabIndex = ya ? 0 : -1; isiT[t[0]].hidden = !ya; }); }
+  TENTANG.forEach(function (t) {
+    tabT[t[0]] = el('button', { type: 'button', role: 'tab', id: 'tab-' + t[0], 'aria-controls': 'isi-' + t[0], text: t[1], onclick: function () { JP.bunyi.ketuk(); bukaTentang(t[0]); } });
+    isiT[t[0]] = el('div', { 'class': 'isi-tentang', role: 'tabpanel', id: 'isi-' + t[0], 'aria-labelledby': 'tab-' + t[0] }, t[2]);
+  });
+  var tentang = el('section', { 'class': 'tentang', id: 'tentang', 'aria-label': 'Tentang media' }, [
+    el('div', { 'class': 'tab-tentang', role: 'tablist', onkeydown: function (e) {
+      var arah = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!arah) { return; }
+      var ini = TENTANG.findIndex(function (t) { return !isiT[t[0]].hidden; }), id = TENTANG[(ini + arah + TENTANG.length) % TENTANG.length][0]; bukaTentang(id); tabT[id].focus();
+    } }, TENTANG.map(function (t) { return tabT[t[0]]; }))
+  ].concat(TENTANG.map(function (t) { return isiT[t[0]]; })));
+  bukaTentang('tujuan');
+  var pintas = el('div', { 'class': 'pintas' }, TENTANG.map(function (t) {
+    return el('button', { type: 'button', text: t[1], onclick: function () { JP.bunyi.ketuk(); bukaTentang(t[0]); tentang.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); tabT[t[0]].focus({ preventScroll: true }); } });
+  }));
   document.getElementById('app').appendChild(el('main', { 'class': 'menu' }, [
     el('div', { 'class': 'atas' }, [
       el('span', { 'class': 'badge', text: 'IPAS Kelas 5 SD · Fase C' }),
@@ -70,7 +120,8 @@
     el('div', { 'class': 'maskot' }, [ucap, el('div', { 'class': 'bob' }, tombolNasi)]),
     el('div', { 'class': 'stack', style: 'gap:10px;align-items:center' }, [
       el('h1', { 'class': 'judul', html: 'Jelajah <span>Pencernaan</span>' }),
-      el('p', { 'class': 'lead', style: 'font-size:clamp(15px,2.4vw,19px);color:#d5e6ea', text: 'Lihat ke dalam tubuh, ikuti perjalanan sesuap nasi, lalu buktikan pemahamanmu lewat permainan.' })
+      el('p', { 'class': 'lead', style: 'font-size:clamp(15px,2.4vw,19px);color:#d5e6ea', text: 'Lihat ke dalam tubuh, ikuti perjalanan sesuap nasi, lalu buktikan pemahamanmu lewat permainan.' }),
+      pintas
     ]),
     el('div', { 'class': 'portal' }, [
       pintu('a', 'belajar/', 'Media 3D interaktif', 'Belajar', 'Putar tubuh 3D, kenali 9 organ, dan ikuti Perjalanan Nasi.', 'Mulai belajar', JP.tokoh('lambu', 84, 'senang')),
@@ -78,6 +129,7 @@
       pintu('c', 'asesmen/arena.html', 'Arena bonus · 7 permainan', 'Arena Si Nasi', 'Nasi Berlari, Dorong Peristaltik, Piring Sehat, dan empat permainan lain. Kumpulkan medali emas!', 'Main sekarang', JP.tokoh('kero', 84, 'tawa')),
     ]),
     alat,
+    tentang,
     el('section', { 'class': 'stack', style: 'gap:8px;align-items:center;width:100%' }, [
       el('h2', { style: 'font-size:clamp(20px,3.6vw,26px)', text: 'Kenalan dengan para penjaga pos' }),
       el('div', { 'class': 'parade' }, JP.TOKOH_POS.concat(['kuman']).map(function (id) { return JP.kartuTokoh(id, 66); })),
@@ -97,6 +149,7 @@
     JP_pandu.mulai('beranda', [
       { judul: 'Selamat datang!', teks: 'Aku Si Nasi. Sebentar saja, aku tunjukkan cara memakai Jelajah Pencernaan, ya.' },
       { sel: '.nasi-klik', judul: 'Ini aku!', teks: 'Ketuk aku kapan saja. Aku akan melompat dan mengatakan sesuatu.', bulat: true },
+      { sel: '.pintas', judul: 'Tujuan dan petunjuk', teks: 'Mau tahu apa yang akan kamu pelajari? Lihat tujuan, materi, dan petunjuknya di sini.' },
       { sel: '.pintu.a', judul: 'Pintu Belajar', teks: 'Mulai dari sini. Kamu bisa memutar tubuh 3D, mengenal 9 organ, dan mengikuti Perjalanan Nasi.' },
       { sel: '.pintu.b', judul: 'Pintu Asesmen', teks: 'Di sini ada peta petualangan: Cek Bekal, enam Pos Pemeriksaan, dan Ujian Akhir.' },
       { sel: '.pintu.c', judul: 'Arena Si Nasi', teks: 'Mau bersantai? Ada tujuh permainan bonus dengan rekor dan medali. Tidak dinilai.' },
