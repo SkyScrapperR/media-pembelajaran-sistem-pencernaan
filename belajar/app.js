@@ -936,6 +936,7 @@
   }
   function finishJourney() {
     stopSpeak();
+    store('jp-belajar', '1'); /* menandai langkah Belajar selesai di alur beranda */
     J.done = true; J.playing = false; J.maxStage = 5; bolus.visible = false; setFocus(null, 0.14, 1);
     desired.set(0, 3.0, 0); gDist = overviewDist(); gPhi = 1.4; gTheta = nearest(theta, 0.35);
     sfx('ok'); stageCard(); autoSpeak(FINISH_NARR, $('jSpeak'));

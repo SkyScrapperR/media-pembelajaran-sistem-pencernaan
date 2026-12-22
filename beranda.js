@@ -1,16 +1,10 @@
-/* Beranda: layar pembuka, lalu menu utama dengan tiga pintu dan perkenalan tokoh */
+/* Beranda: halaman depan sederhana, lalu halaman menu (#menu) berisi alur belajar, tiga pintu, dan tokoh */
 (function () {
   'use strict';
   var el = JP.el, d = JP.data, pk = JP.pangkat();
   JP.audio.halaman('petualangan', 'ceria');
   var posSelesai = 0, bintang = 0;
   Object.keys(d.pos).forEach(function (k) { bintang += d.pos[k].bintang || 0; if (d.pos[k].bintang > 0) { posSelesai++; } });
-  var rute = [
-    ['Cek Bekal', 'asesmen/cek-bekal.html', !!d.diag],
-    ['Belajar', 'belajar/', false],
-    ['Pos Pemeriksaan', 'asesmen/', posSelesai === 6],
-    ['Ujian Akhir', 'asesmen/ujian.html', !!d.ujian]
-  ];
   var ucap = el('span', { 'class': 'ucap', 'aria-live': 'polite' });
   /* kalimat muncul huruf demi huruf */
   var ketikan = null;
@@ -21,8 +15,8 @@
   var tombolNasi = el('button', { 'class': 'nasi-klik', type: 'button', 'aria-label': 'Ketuk Si Nasi untuk mendengar ucapannya', onclick: function () {
     var n = tombolNasi.firstChild; n.classList.remove('lompat'); void n.offsetWidth; n.classList.add('lompat'); JP.bunyi.pop();
     var t = JP.audio.nasi('halo'); if (t) { ketik(t, !d.vokal); } else { ketik(JP_SOAL.NASI.halo[Math.floor(Math.random() * 4)], true); }
-  } }, JP.nasi(120, 'tawa'));
-  var sapa = d.nama ? 'Halo lagi, ' + d.nama + '! Kamu sudah Tingkat ' + pk.tingkat + '. Lanjut, yuk!' : 'Halo! Aku Si Nasi. Temani aku menjelajah perut, yuk!';
+  } }, JP.nasi(180, 'tawa'));
+  var sapa = d.nama ? 'Halo lagi, ' + d.nama + '! Kamu sudah Tingkat ' + pk.tingkat + '. Lanjut, yuk!' : 'Halo! Aku Si Nasi. Ikut aku, yuk!';
   function pintu(kelas, href, tag, judul, teks, ajak, tk) {
     return el('a', { 'class': 'pintu ' + kelas, href: href }, [
       el('span', { 'class': 'tag', text: tag }), el('h2', { text: judul }), el('p', { text: teks }), el('span', { 'class': 'maju', text: ajak + ' →' }), tk
@@ -75,7 +69,8 @@
       el('p', { text: 'Setelah memakai media ini, kamu dapat:' }),
       el('ol', { 'class': 'tp' }, JP_SOAL.TP.map(function (t, i) {
         return el('li', {}, [el('span', { text: t }), el('span', { 'class': 'latih' }, ['Latihan: '].concat(LATIHAN[i].map(posLatihan)))]);
-      }))
+      })),
+      el('p', {}, el('a', { 'class': 'lanjut-alur', href: 'asesmen/cek-bekal.html', text: 'Lanjut ke langkah 2: Cek Bekal →' }))
     ]],
     ['materi', 'Materi', [
       el('h3', { text: 'Yang akan kamu pelajari' }),
@@ -109,20 +104,72 @@
     } }, TENTANG.map(function (t) { return tabT[t[0]]; }))
   ].concat(TENTANG.map(function (t) { return isiT[t[0]]; })));
   bukaTentang('tujuan');
-  var pintas = el('div', { 'class': 'pintas' }, TENTANG.map(function (t) {
-    return el('button', { type: 'button', text: t[1], onclick: function () { JP.bunyi.ketuk(); bukaTentang(t[0]); tentang.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); tabT[t[0]].focus({ preventScroll: true }); } });
-  }));
+  function lihatTentang(id) {
+    JP.bunyi.ketuk(); bukaTentang(id);
+    if (id === 'tujuan') { try { localStorage.setItem('jp-tujuan', '1'); } catch (e) { /* abaikan */ } gambarAlur(); }
+    tentang.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); tabT[id].focus({ preventScroll: true });
+  }
+  /* alur belajar berurutan: langkah yang belum selesai paling awal ditandai "Mulai di sini" */
+  function tanda(k) { try { return localStorage.getItem(k) === '1'; } catch (e) { return false; } }
+  var alur = el('section', { 'class': 'alur', 'aria-labelledby': 'judul-alur' });
+  function gambarAlur() {
+    var L = [
+      ['Kenali Tujuan', 'Baca apa yang akan kamu pelajari.', '#tentang', tanda('jp-tujuan')],
+      ['Cek Bekal', 'Jawab 6 soal pembuka, tanpa nilai.', 'asesmen/cek-bekal.html', !!d.diag],
+      ['Belajar', 'Jelajahi tubuh 3D dan tuntaskan Perjalanan Nasi.', 'belajar/', tanda('jp-belajar')],
+      ['Pos Pemeriksaan', 'Selesaikan 6 pos dan kumpulkan bintang.', 'asesmen/', posSelesai === 6, posSelesai ? posSelesai + ' dari 6 pos' : ''],
+      ['Ujian Akhir', 'Kerjakan 15 soal dan raih sertifikat.', 'asesmen/ujian.html', !!d.ujian, d.ujian ? 'Nilai ' + d.ujian.nilai : '']
+    ], kini = L.findIndex(function (x) { return !x[3]; });
+    alur.textContent = '';
+    alur.appendChild(el('h2', { id: 'judul-alur', text: 'Alur belajarmu' }));
+    alur.appendChild(el('p', { 'class': 'ket-alur', text: kini < 0 ? 'Hebat, semua langkah sudah selesai! Sekarang main di Arena Si Nasi.' : 'Ikuti dari langkah 1 sampai 5 secara berurutan.' }));
+    alur.appendChild(el('ol', {}, L.map(function (x, i) {
+      var a = el('a', { href: x[2] }, [
+        el('span', { 'class': 'no', 'aria-hidden': 'true', text: x[3] ? '✓' : String(i + 1) }),
+        el('span', { 'class': 'isi' }, [el('b', { text: x[0] }), el('span', { text: x[1] }),
+          el('span', { 'class': 'status', text: x[3] ? 'Selesai' + (x[4] && i === 4 ? ' · ' + x[4] : '') : i === kini ? (x[4] ? x[4] + ' · lanjutkan' : 'Mulai di sini') : x[4] || 'Langkah ' + (i + 1) })])
+      ]);
+      if (i === 0) { a.addEventListener('click', function (e) { e.preventDefault(); lihatTentang('tujuan'); }); }
+      return el('li', { 'class': x[3] ? 'ok' : i === kini ? 'kini' : '' }, a);
+    })));
+  }
+  gambarAlur();
+  /* halaman depan dibuat sederhana; semua pilihan ada di halaman menu (#menu) */
+  var mulai = d.diag || posSelesai || d.ujian || tanda('jp-belajar') || tanda('jp-tujuan');
+  var muka = el('div', { 'class': 'tampil muka' }), isiMenu = el('div', { 'class': 'tampil', hidden: true });
+  function tampil() {
+    var m = location.hash === '#menu', ganti = isiMenu.hidden === m;
+    muka.hidden = m; isiMenu.hidden = !m; document.body.classList.toggle('di-muka', !m);
+    if (ganti) { scrollTo(0, 0); if (m) { setTimeout(function () { pandu(false); }, 700); } }
+  }
+  function teman(id, i) { return el('span', { 'class': 'teman', 'aria-hidden': 'true', style: 'animation-delay:' + (-i * 0.55) + 's' }, JP.tokoh(id, 100, i % 2 ? 'tawa' : 'senang')); }
+  function keMenu(id) { if (location.hash !== '#menu') { location.hash = 'menu'; } tampil(); if (id) { lihatTentang(id); } else { JP.bunyi.ketuk(); } }
+  addEventListener('hashchange', tampil);
   document.getElementById('app').appendChild(el('main', { 'class': 'menu' }, [
     el('div', { 'class': 'atas' }, [
       el('span', { 'class': 'badge', text: 'IPAS Kelas 5 SD · Fase C' }),
       el('div', { 'class': 'nav' }, JP.tombolSuara().concat([JP_pandu.tombol(function () { pandu(true); }, 'Tampilkan panduan')]))
     ]),
-    el('div', { 'class': 'maskot' }, [ucap, el('div', { 'class': 'bob' }, tombolNasi)]),
-    el('div', { 'class': 'stack', style: 'gap:10px;align-items:center' }, [
+    muka, isiMenu
+  ]));
+  [
+    el('div', { 'class': 'kepala-muka' }, [
       el('h1', { 'class': 'judul', html: 'Jelajah <span>Pencernaan</span>' }),
-      el('p', { 'class': 'lead', style: 'font-size:clamp(15px,2.4vw,19px);color:#d5e6ea', text: 'Lihat ke dalam tubuh, ikuti perjalanan sesuap nasi, lalu buktikan pemahamanmu lewat permainan.' }),
-      pintas
+      el('p', { text: 'Petualangan sesuap nasi di dalam tubuhmu' })
     ]),
+    el('div', { 'class': 'aksi-muka' }, [
+      el('button', { 'class': 'mulai', type: 'button', text: mulai ? 'Lanjut Belajar' : 'Mulai Belajar', onclick: function () { JP.bunyi.menang(); JP.konfeti(50); keMenu(); } }),
+      el('button', { 'class': 'tujuan', type: 'button', text: 'Tujuan Pembelajaran', onclick: function () { keMenu('tujuan'); } })
+    ]),
+    /* Si Nasi dan para penjaga pos berdiri bersama di panggung */
+    el('div', { 'class': 'panggung' }, [
+      el('div', { 'class': 'barisan' }, ['gigo', 'kero', 'lambu'].map(teman).concat([el('div', { 'class': 'utama' }, [ucap, tombolNasi])], ['hali', 'kolo', 'tiha'].map(teman)))
+    ])
+  ].forEach(function (x) { muka.appendChild(x); });
+  [
+    el('a', { 'class': 'kembali', href: '#', text: '← Halaman depan', onclick: function (e) { e.preventDefault(); JP.bunyi.ketuk(); history.pushState(null, '', location.pathname); tampil(); } }),
+    alur,
+    el('h2', { 'class': 'judul-pintu', text: 'Atau pilih sendiri' }),
     el('div', { 'class': 'portal' }, [
       pintu('a', 'belajar/', 'Media 3D interaktif', 'Belajar', 'Putar tubuh 3D, kenali 9 organ, dan ikuti Perjalanan Nasi.', 'Mulai belajar', JP.tokoh('lambu', 84, 'senang')),
       pintu('b', 'asesmen/', 'Peta petualangan', 'Asesmen', d.nama ? bintang + ' dari 18 bintang' + (d.ujian ? ', nilai ujian ' + d.ujian.nilai : '') + '. Lanjutkan!' : 'Cek Bekal, enam Pos Pemeriksaan, dan Ujian Akhir.', d.nama ? 'Lanjut bermain' : 'Mulai bermain', JP.tokoh('gigo', 84, 'tawa')),
@@ -135,50 +182,37 @@
       el('div', { 'class': 'parade' }, JP.TOKOH_POS.concat(['kuman']).map(function (id) { return JP.kartuTokoh(id, 66); })),
       el('p', { 'class': 'small', style: 'color:#b9cdd2', text: 'Ketuk tokohnya untuk berkenalan.' })
     ]),
-    el('ol', { 'class': 'rute', 'aria-label': 'Alur penjelajahan' }, rute.map(function (r, i) {
-      return el('li', {}, el('a', { href: r[1] }, [el('span', { 'class': 'n' + (r[2] ? ' ok' : ''), text: r[2] ? '✓' : String(i + 1) }), r[0]]));
-    })),
     el('footer', { 'class': 'stack small', style: 'gap:4px;color:#b9cdd2;margin-top:auto' }, [
       el('p', { text: 'Dikembangkan oleh I Wayan Bagus Somabawa · PGSD Universitas Pendidikan Ganesha' }),
       el('p', {}, el('a', { href: 'asesmen/guru.html', text: 'Halaman guru' }))
     ])
-  ]));
+  ].forEach(function (x) { isiMenu.appendChild(x); });
+  addEventListener('popstate', tampil);
+  tampil();
 
   /* panduan pengenalan: otomatis untuk pengunjung baru, bisa diulang lewat tombol tanda tanya */
   function pandu(paksa) {
-    JP_pandu.mulai('beranda', [
-      { judul: 'Selamat datang!', teks: 'Aku Si Nasi. Sebentar saja, aku tunjukkan cara memakai Jelajah Pencernaan, ya.' },
-      { sel: '.nasi-klik', judul: 'Ini aku!', teks: 'Ketuk aku kapan saja. Aku akan melompat dan mengatakan sesuatu.', bulat: true },
-      { sel: '.pintas', judul: 'Tujuan dan petunjuk', teks: 'Mau tahu apa yang akan kamu pelajari? Lihat tujuan, materi, dan petunjuknya di sini.' },
-      { sel: '.pintu.a', judul: 'Pintu Belajar', teks: 'Mulai dari sini. Kamu bisa memutar tubuh 3D, mengenal 9 organ, dan mengikuti Perjalanan Nasi.' },
+    if (isiMenu.hidden) {
+      JP_pandu.mulai('beranda', [
+        { judul: 'Selamat datang!', teks: 'Aku Si Nasi. Aku akan menemanimu menjelajahi sistem pencernaan.' },
+        { sel: '.mulai', judul: 'Mulai dari sini', teks: 'Ketuk tombol ini untuk membuka alur belajarmu.' },
+        { sel: '.pd-bantu', judul: 'Butuh bantuan?', teks: 'Ketuk tanda tanya ini kapan saja untuk melihat panduan.', bulat: true }
+      ], { paksa: paksa, akhir: 'Ayo mulai!' });
+      return;
+    }
+    JP_pandu.mulai('menu', [
+      { sel: '.alur ol', judul: 'Alur belajarmu', teks: 'Ikuti lima langkah ini dari kiri ke kanan, atau dari atas ke bawah di HP. Langkah berikutnya selalu ditandai kuning.' },
+      { sel: '.pintu.a', judul: 'Pintu Belajar', teks: 'Di sini kamu bisa memutar tubuh 3D, mengenal 9 organ, dan mengikuti Perjalanan Nasi.' },
       { sel: '.pintu.b', judul: 'Pintu Asesmen', teks: 'Di sini ada peta petualangan: Cek Bekal, enam Pos Pemeriksaan, dan Ujian Akhir.' },
       { sel: '.pintu.c', judul: 'Arena Si Nasi', teks: 'Mau bersantai? Ada tujuh permainan bonus dengan rekor dan medali. Tidak dinilai.' },
       { sel: '.alat', judul: 'Kamus dan mode tanpa internet', teks: 'Buka Kamus untuk mencari arti istilah. Tombol Simpan membuat semuanya bisa dipakai walau internet putus.' },
+      { sel: '.tentang', judul: 'Tujuan dan petunjuk', teks: 'Tujuan pembelajaran, materi, petunjuk, dan sumbernya ada di sini.' },
       { sel: '.parade', judul: 'Para penjaga pos', teks: 'Ketuk tokohnya untuk berkenalan. Mereka menunggumu di setiap pos.' },
-      { sel: '.rute', judul: 'Urutan yang disarankan', teks: 'Cek Bekal dulu, lalu Belajar, lanjut Pos Pemeriksaan, dan terakhir Ujian Akhir.' },
       { sel: '.tsuara', judul: 'Suara dan musik', teks: 'Ganti lagu, atur volume, atau matikan suara lewat tombol ini.', bulat: true },
       { sel: '.pd-bantu', judul: 'Butuh bantuan lagi?', teks: 'Ketuk tanda tanya ini kapan saja untuk mengulang panduan. Selamat menjelajah!', bulat: true }
     ], { paksa: paksa, akhir: 'Ayo mulai!' });
   }
   JP.bantu = function () { pandu(true); };
-  /* layar pembuka: tampil sekali setiap kunjungan, sentuhan pertama juga menyalakan musik */
-  var sudah = false; try { sudah = sessionStorage.getItem('jp-pembuka') === '1'; } catch (e) { /* abaikan */ }
-  if (sudah) { setTimeout(function () { ketik(sapa); pandu(false); }, 700); return; }
-  function huruf(kata, mulai) { return kata.split('').map(function (h, i) { return '<i style="animation-delay:' + (mulai + i * 0.06).toFixed(2) + 's">' + h + '</i>'; }).join(''); }
-  var baris = el('div', { 'class': 'baris-tokoh' }, ['gigo', 'kero', 'lambu'].map(function (id, i) { var t = JP.tokoh(id, 62); t.style.animationDelay = (1.2 + i * 0.12) + 's, ' + (-i * 0.5) + 's'; return t; })
-    .concat([el('span', { 'class': 'bintang-utama' }, JP.nasi(150, 'tawa'))])
-    .concat(['hali', 'kolo', 'tiha'].map(function (id, i) { var t = JP.tokoh(id, 62); t.style.animationDelay = (1.5 + i * 0.12) + 's, ' + (-i * 0.7) + 's'; return t; })));
-  var pembuka = el('button', { 'class': 'pembuka', type: 'button', 'aria-label': 'Jelajah Pencernaan. Ketuk untuk mulai.' }, [
-    baris,
-    el('h1', { html: '<span>' + huruf('Jelajah', 0.7) + '</span><br><span class="w2">' + huruf('Pencernaan', 1.1) + '</span>' }),
-    el('p', { style: 'font-size:clamp(14px,2.6vw,19px);color:#d5e6ea;animation:naik .6s 1.7s both', text: 'Petualangan sesuap nasi di dalam tubuhmu' }),
-    el('span', { 'class': 'ajak', text: 'Ketuk untuk mulai' })
-  ]);
-  pembuka.addEventListener('click', function () {
-    try { sessionStorage.setItem('jp-pembuka', '1'); } catch (e) { /* abaikan */ }
-    JP.bunyi.menang(); JP.konfeti(70); pembuka.classList.add('hilang');
-    setTimeout(function () { pembuka.remove(); ketik(sapa); }, 650);
-    setTimeout(function () { pandu(false); }, 2300);
-  });
-  document.body.appendChild(pembuka); pembuka.focus();
+  /* halaman depan sekaligus menjadi layar pembuka; sentuhan pertama menyalakan musik */
+  setTimeout(function () { ketik(sapa); }, 700);
 })();

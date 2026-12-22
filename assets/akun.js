@@ -123,7 +123,7 @@
   }
   function keluar() {
     var t = info; if (!t) { return Promise.resolve(); }
-    var beres = function () { info = null; simpanInfo(); kotor(false); JP.gantiPemain(); kabar(true); };
+    var beres = function () { info = null; simpanInfo(); kotor(false); JP.gantiPemain(); try { localStorage.removeItem('jp-belajar'); localStorage.removeItem('jp-tujuan'); } catch (x) { /* abaikan */ } kabar(true); };
     /* kirim hasil terakhir dulu supaya tidak ada yang tertinggal di perangkat ini */
     return kirim({ aksi: 'simpan', token: t.token, data: progres(), riwayat: riwayatKu(t.nama) }).then(function () { return kirim({ aksi: 'keluar', token: t.token }); }).then(beres, function (e) {
       if (e.kode || confirm('Internet sedang putus. Hasil yang belum terkirim akan hilang kalau kamu keluar sekarang. Tetap keluar?')) { beres(); }
