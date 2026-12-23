@@ -1,6 +1,6 @@
 /* Pekerja layanan Jelajah Pencernaan.
    Saat ada internet selalu mengambil versi terbaru, lalu menyimpannya. Saat internet putus memakai simpanan. */
-var NAMA = 'jelajah-pencernaan-v7';
+var NAMA = 'jelajah-pencernaan-v10';
 var INTI = ['./', 'index.html', 'beranda.js', 'manifest.webmanifest',
   'assets/tema.css', 'assets/inti.js', 'assets/akun.js', 'assets/tokoh.js', 'assets/audio.js', 'assets/soal.js', 'assets/peta.js', 'assets/pandu.js', 'assets/kamus-data.js', 'assets/ikon-192.png',
   'asesmen/', 'asesmen/hub.js', 'asesmen/cek-bekal.html', 'asesmen/cek-bekal.js', 'asesmen/pos.html', 'asesmen/pos.js', 'asesmen/ujian.html', 'asesmen/ujian.js', 'asesmen/bonus.html', 'asesmen/bonus.js', 'asesmen/arena.html', 'asesmen/arena.js', 'asesmen/arena/lari.js', 'asesmen/arena/peristaltik.js', 'asesmen/arena/pabrik.js', 'asesmen/arena/piring.js', 'asesmen/arena/fakta.js', 'asesmen/arena/memori.js', 'asesmen/guru.html', 'asesmen/guru.js',

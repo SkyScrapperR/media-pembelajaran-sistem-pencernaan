@@ -106,6 +106,7 @@
     return JP.akun.kirim(Object.assign({ token: TOKEN }, badan)).then(function () { if (pesanSukses) { JP.toast(pesanSukses); } return muat(); }, function (e) { if (e.kode === 'guru') { keluarGuru(); } else { JP.toast(e.kode ? e.message : 'Tidak ada sambungan internet.', 3600); } });
   }
   function keluarGuru() { TOKEN = null; try { sessionStorage.removeItem('jp-guru-token'); } catch (e) { /* abaikan */ } gerbang(); }
+  function ujianPertama(x) { var r = (x.riwayat || []).filter(function (y) { return y.jenis === 'Sumatif' && y.nilai !== null; }); return r.length && x.riwayat.length < 200 ? r[0].nilai : null; }
   function dasbor() {
     var daftar = SISWA.filter(function (x) { return kelasPilih === 'Semua' || x.kelas === kelasPilih; }).sort(function (a, b) { return a.kelas === b.kelas ? a.nama.localeCompare(b.nama, 'id') : (a.kelas < b.kelas ? -1 : 1); });
     var ujian = daftar.filter(function (x) { return x.data.ujian; }), tuntas = ujian.filter(function (x) { return x.data.ujian.nilai >= S.KKTP; });
@@ -123,10 +124,10 @@
       return [k + 1, q.q, q.mis, hit.paham, hit.ragu, hit.belum, hit.mis, siapa.join(', ') || '–'];
     });
     function csv() {
-      var kepala = ['Kelas', 'Nama', 'Cek Bekal: sudah paham (dari 6)', 'Cek Bekal: miskonsepsi'].concat(S.POS.map(function (p) { return 'Pos ' + p.no + ' (bintang)'; })).concat(['Jumlah bintang', 'Nilai ujian terbaik', 'Nilai ujian terakhir', 'Predikat', 'Percobaan ujian']).concat(S.TP.map(function (_, t) { return 'TP ' + (t + 1) + ' (%)'; })).concat(['Terakhir aktif']);
+      var kepala = ['Kelas', 'Nama', 'Cek Bekal: sudah paham (dari 6)', 'Cek Bekal: miskonsepsi'].concat(S.POS.map(function (p) { return 'Pos ' + p.no + ' (bintang)'; })).concat(['Jumlah bintang', 'Nilai ujian pertama', 'Nilai ujian terbaik', 'Nilai ujian terakhir', 'Predikat', 'Percobaan ujian']).concat(S.TP.map(function (_, t) { return 'TP ' + (t + 1) + ' (%)'; })).concat(['Terakhir aktif']);
       var baris = [kepala].concat(daftar.map(function (x) {
         var b = bintangSiswa(x), u = x.data.ujian, dg = x.data.diag, hit = function (k) { return dg ? dg.items.filter(function (i) { return i.kat === k; }).length : ''; };
-        return [x.kelas, x.nama, hit('paham'), hit('mis')].concat(S.POS.map(function (p) { var r = x.data.pos[p.no]; return r ? r.bintang : ''; })).concat([b.bintang, u ? u.nilai : '', u ? u.terakhir : '', u ? S.predikat(u.nilai) : '', u ? u.coba : '']).concat(S.TP.map(function (_, t) { var r = u && (u.perTP || [])[t]; return r ? persen(r.dapat, r.maks) : ''; })).concat([x.diubah]);
+        return [x.kelas, x.nama, hit('paham'), hit('mis')].concat(S.POS.map(function (p) { var r = x.data.pos[p.no]; return r ? r.bintang : ''; })).concat([b.bintang, u && ujianPertama(x) !== null ? ujianPertama(x) : '', u ? u.nilai : '', u ? u.terakhir : '', u ? S.predikat(u.nilai) : '', u ? u.coba : '']).concat(S.TP.map(function (_, t) { var r = u && (u.perTP || [])[t]; return r ? persen(r.dapat, r.maks) : ''; })).concat([x.diubah]);
       }));
       var teks = baris.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
       var a = el('a', { href: URL.createObjectURL(new Blob(['﻿' + teks], { type: 'text/csv' })), download: 'rekap-kelas-' + kelasPilih.toLowerCase() + '.csv' });
@@ -145,13 +146,13 @@
         el('div', { 'class': 'stat' }, [el('b', { text: ujian.length ? tuntas.length + '/' + ujian.length : '–' }), el('span', { text: 'Tuntas (nilai ' + S.KKTP + ' ke atas)' })]),
         el('div', { 'class': 'stat' }, [el('b', { text: rata === null ? '–' : String(rata) }), el('span', { text: 'Rata-rata nilai ujian' })])
       ]),
-      daftar.length ? tabel(['Kelas', 'Nama', 'Cek Bekal', 'Bintang pos', 'Nilai ujian', 'Predikat', 'Coba', 'Terakhir aktif', 'Kelola'], daftar.map(function (x) {
+      daftar.length ? tabel(['Kelas', 'Nama', 'Cek Bekal', 'Bintang pos', 'Ujian pertama', 'Ujian terbaik', 'Predikat', 'Coba', 'Terakhir aktif', 'Kelola'], daftar.map(function (x) {
         var b = bintangSiswa(x), u = x.data.ujian, dg = x.data.diag;
         var kelola = el('span', { 'class': 'row noprint', style: 'gap:6px' }, [
           el('button', { 'class': 'btn small', type: 'button', text: x.terkunci ? 'Buka kunci' : 'Atur ulang gambar', title: 'Siswa memilih dua gambar rahasia baru saat masuk berikutnya', onclick: function () { if (confirm('Atur ulang gambar rahasia ' + x.nama + ' (kelas ' + x.kelas + ')? Saat masuk berikutnya ia memilih dua gambar baru. Nilainya tidak berubah.')) { aksiGuru({ aksi: 'guru-reset', kelas: x.kelas, slug: x.slug }, 'Gambar rahasia ' + x.nama + ' diatur ulang.'); } } }),
           el('button', { 'class': 'btn small', type: 'button', text: 'Hapus', onclick: function () { if (confirm('Hapus ' + x.nama + ' (kelas ' + x.kelas + ') beserta semua hasilnya? Tindakan ini tidak bisa dibatalkan.')) { aksiGuru({ aksi: 'guru-hapus', kelas: x.kelas, slug: x.slug }, x.nama + ' dihapus.'); } } })
         ]);
-        return [x.kelas, x.nama + (x.terkunci ? ' (terkunci)' : ''), dg ? dg.items.filter(function (i) { return i.kat === 'paham'; }).length + '/6 paham' : '–', b.bintang + '/18 · ' + b.pos + ' pos', u ? u.nilai + (u.terakhir !== u.nilai ? ' (terakhir ' + u.terakhir + ')' : '') : '–', u ? S.predikat(u.nilai) : '–', u ? u.coba : '–', tgl(x.diubah), kelola];
+        return [x.kelas, x.nama + (x.terkunci ? ' (terkunci)' : ''), dg ? dg.items.filter(function (i) { return i.kat === 'paham'; }).length + '/6 paham' : '–', b.bintang + '/18 · ' + b.pos + ' pos', u && ujianPertama(x) !== null ? ujianPertama(x) : '–', u ? u.nilai + (u.terakhir !== u.nilai ? ' (terakhir ' + u.terakhir + ')' : '') : '–', u ? S.predikat(u.nilai) : '–', u ? u.coba : '–', tgl(x.diubah), kelola];
       })) : el('p', { 'class': 'muted', text: 'Belum ada siswa yang masuk' + (kelasPilih === 'Semua' ? '.' : ' di kelas ' + kelasPilih + '.') + ' Minta siswa membuka Peta Petualangan lalu menekan Masuk kelas.' }),
       ujian.length ? el('h3', { text: 'Ketercapaian tujuan pembelajaran (ujian terakhir, ' + ujian.length + ' siswa)' }) : null,
       ujian.length ? batang(tp) : null,

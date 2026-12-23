@@ -5,7 +5,7 @@
   var el = JP.el, d = JP.data, KEY = 'jelajah-pencernaan:akun', KOTOR = 'jelajah-pencernaan:kotor', API = JP.dasar + 'api/jp';
   var GAMBAR = ['🍎', '🍌', '🥕', '🍞', '🐟', '🥚', '🥛', '🍇', '🌽', '🍊', '🥦', '🍉'];
   var NAMA_GAMBAR = ['apel', 'pisang', 'wortel', 'roti', 'ikan', 'telur', 'susu', 'anggur', 'jagung', 'jeruk', 'brokoli', 'semangka'];
-  var BIDANG = ['tingkat', 'bonus', 'diag', 'pos', 'ujian', 'rekor', 'avatar'];
+  var BIDANG = ['tingkat', 'bonus', 'jejak', 'diag', 'pos', 'ujian', 'rekor', 'avatar'];
   var info = null; try { info = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { /* penyimpanan tidak tersedia */ }
   var versi = 0, jam = null, sedang = false;
 
@@ -87,7 +87,8 @@
           el('div', { 'class': 'stack', style: 'gap:6px' }, [el('span', { 'class': 'kicker', text: 'Kelasku' }), el('div', { 'class': 'row', role: 'group', 'aria-label': 'Pilih kelas' }, tKelas)]),
           el('label', { 'class': 'stack', style: 'gap:6px' }, [el('span', { 'class': 'kicker', text: 'Namaku' }), input]),
           pesan,
-          el('div', { 'class': 'row', style: 'justify-content:space-between' }, [el('button', { 'class': 'btn small', type: 'button', text: 'Nanti saja', onclick: tutup }), lanjut])
+          el('div', { 'class': 'row', style: 'justify-content:space-between' }, [el('button', { 'class': 'btn small', type: 'button', text: 'Nanti saja', onclick: tutup }), lanjut]),
+          el('p', { 'class': 'small muted', text: 'Yang disimpan: nama, kelas, dan hasil belajarmu. Gurumu bisa melihat semuanya. Teman sekelas hanya melihat nama, bintang, dan tingkatmu. Cukup pakai nama panggilan, ya.' })
         ])]);
     }
     function langkahRahasia(mode, cek) {

@@ -6,18 +6,34 @@
   JP.audio.halaman('tenang', 'fokus');
   document.body.classList.add('w-pos', 'w7');
   function bingkai(isi, lebar) { app.textContent = ''; app.appendChild(el('div', { 'class': 'wrap', style: lebar ? 'width:min(920px,100%)' : '' }, [JP.kepala('asesmen')].concat(isi))); window.scrollTo(0, 0); }
+  /* jawaban disimpan di perangkat selama ujian berjalan, supaya tidak hilang saat halaman termuat ulang; berlaku 6 jam */
+  var DRAF = 'jp-ujian-draf';
+  function simpanDraf() { try { localStorage.setItem(DRAF, JSON.stringify({ nama: JP.data.nama, waktu: Date.now(), i: i, jawab: jawab, acak: soal.map(function (s) { return { id: s.q.id, urut: s.urut, kanan: s.kanan, keping: s.keping }; }) })); } catch (e) { /* abaikan */ } }
+  function hapusDraf() { try { localStorage.removeItem(DRAF); } catch (e) { /* abaikan */ } }
+  function bacaDraf() {
+    try {
+      var x = JSON.parse(localStorage.getItem(DRAF));
+      if (!x || x.nama !== JP.data.nama || Date.now() - x.waktu > 216e5 || x.jawab.length !== S.UJIAN.length || x.acak.some(function (a, k) { return a.id !== S.UJIAN[k].id; })) { return null; }
+      return x;
+    } catch (e) { return null; }
+  }
+  function lanjutkan(x) { soal = x.acak.map(function (a, k) { return { q: S.UJIAN[k], urut: a.urut, kanan: a.kanan, keping: a.keping }; }); jawab = x.jawab; i = x.i; peta = JP_jalur(soal.length); tampil(); }
   function awal() {
+    var draf = bacaDraf(), no = JP.posBerikut(), jml = 0;
+    for (var n = 1; n <= 6; n++) { if (JP.data.pos[n] && JP.data.pos[n].bintang > 0) { jml++; } }
     bingkai([el('section', { 'class': 'panel stack', style: 'align-items:center;text-align:center' }, [
       el('div', { 'class': 'bob' }, JP.nasi(120, 'tawa')),
-      el('p', { 'class': 'kicker', text: 'Asesmen sumatif' }),
+      el('p', { 'class': 'kicker', text: 'Langkah 5 dari 5' }),
       el('h1', { text: 'Ujian Akhir Penjelajah' }),
+      no && !draf ? el('div', { 'class': 'fb stack', style: 'gap:8px;width:100%' }, [el('b', { text: 'Pos Pemeriksaan belum selesai (' + jml + ' dari 6).' }), el('span', { text: 'Sebaiknya selesaikan dulu supaya kamu lebih siap.' }), el('a', { 'class': 'btn primary', style: 'justify-content:center', href: 'pos.html?pos=' + no, text: 'Kerjakan Pos ' + no + ' dulu' })]) : null,
+      draf ? el('div', { 'class': 'fb good stack', style: 'gap:8px;width:100%' }, [el('b', { text: 'Ujianmu tadi belum selesai.' }), el('span', { text: 'Jawabanmu masih tersimpan.' }), el('button', { 'class': 'btn primary', type: 'button', style: 'justify-content:center', text: 'Lanjutkan dari soal ' + (draf.i + 1), onclick: function () { JP.bunyi.ketuk(); lanjutkan(draf); } })]) : null,
       el('p', { 'class': 'lead', text: 'Temani Si Nasi menempuh seluruh saluran pencernaan. Setiap soal yang kamu jawab membuatnya maju satu langkah. Ada 15 soal dengan nilai tertinggi 100. Pembahasan muncul setelah semua soal selesai.' }),
       el('ul', { 'class': 'small muted', style: 'text-align:left;margin:0;padding-left:20px' }, [
         el('li', { text: 'Bentuk soal: pilihan ganda, pilih lebih dari satu, menjodohkan, mengurutkan, dan isian singkat.' }),
         el('li', { text: 'Kamu boleh kembali ke soal sebelumnya sebelum menekan Selesai.' }),
         el('li', { text: 'Raih nilai ' + S.KKTP + ' ke atas untuk mendapat sertifikat.' })
       ]),
-      el('button', { 'class': 'btn primary', type: 'button', text: 'Mulai ujian', onclick: function () { JP.bunyi.ketuk(); mulai(); setTimeout(function () { JP_pandu.mulai('ujian', PANDU); }, 500); } })
+      el('button', { 'class': 'btn' + (no || draf ? '' : ' primary'), type: 'button', text: draf ? 'Mulai dari awal' : no ? 'Tetap mulai ujian' : 'Mulai ujian', onclick: function () { if (draf && !confirm('Jawaban yang tersimpan akan dihapus. Mulai dari awal?')) { return; } JP.bunyi.ketuk(); mulai(); setTimeout(function () { JP_pandu.mulai('ujian', PANDU); }, 500); } })
     ])]);
   }
   function mulai() {
@@ -68,16 +84,17 @@
     },
     isian: function (s, segar, tombol) {
       var inp = el('input', { type: 'text', maxlength: 30, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: 'Ketik jawabanmu', 'aria-label': 'Jawaban', value: jawab[i] });
-      inp.addEventListener('input', function () { jawab[i] = inp.value; tombol(); });
+      inp.addEventListener('input', function () { jawab[i] = inp.value; tombol(); simpanDraf(); });
       return el('div', {}, inp);
     }
   };
   function tampil() {
+    document.body.classList.add('fokus');
     var s = soal[i], q = s.q;
     var maju = el('button', { 'class': 'btn primary', type: 'button', onclick: function () { JP.audio.henti(); if (i + 1 < soal.length) { JP.bunyi.naik(i); i++; tampil(); } else { var kosong = soal.filter(function (_, k) { return !terisi(k); }).length; if (!kosong || confirm('Masih ada ' + kosong + ' soal yang belum lengkap. Selesaikan ujian sekarang?')) { nilai(); } } } });
     var isi = el('div', {});
     function tombol() { maju.textContent = i + 1 < soal.length ? (terisi(i) ? 'Lanjut' : 'Lewati dulu') : 'Selesai'; }
-    function segar() { isi.textContent = ''; isi.appendChild(RENDER[q.tipe](s, segar, tombol)); tombol(); }
+    function segar() { isi.textContent = ''; isi.appendChild(RENDER[q.tipe](s, segar, tombol)); tombol(); simpanDraf(); }
     peta.style.maxWidth = '170px';
     bingkai([
       el('div', { 'class': 'hud' }, [el('span', { text: 'Soal ' + (i + 1) + ' dari ' + soal.length }), el('span', { 'class': 'badge', text: 'Skor soal ini: ' + q.skor })]),
@@ -118,6 +135,7 @@
     return q.kunci;
   }
   function nilai() {
+    hapusDraf(); document.body.classList.remove('fokus');
     var skor = soal.map(function (_, k) { return skorSoal(k); }), total = skor.reduce(function (a, b) { return a + b; }, 0);
     var perTP = S.TP.map(function (_, t) { var d = 0, m = 0; soal.forEach(function (s, k) { if (s.q.tp === t + 1) { d += skor[k]; m += s.q.skor; } }); return { dapat: d, maks: m }; });
     var lama = JP.data.ujian, tuntas = total >= S.KKTP, b = total >= 90 ? 3 : total >= S.KKTP ? 2 : total >= 60 ? 1 : 0;
@@ -144,9 +162,9 @@
         el('div', { 'class': 'row', style: 'justify-content:center' }, [el('span', { 'class': 'badge ' + (tuntas ? 'good' : 'sun'), text: S.predikat(total) }), el('span', { 'class': 'badge', text: tuntas ? 'Tuntas' : 'Belum tuntas (batas ' + S.KKTP + ')' })]),
         el('p', { 'class': 'lead', text: tuntas ? 'Selamat! Si Nasi sampai di ujung perjalanan berkat kamu.' : 'Jangan menyerah. Lihat bagian yang masih lemah di bawah, pelajari lagi, lalu ulangi ujiannya.' }),
         el('div', { 'class': 'row noprint', style: 'justify-content:center' }, [
-          el('button', { 'class': 'btn' + (tuntas ? '' : ' primary'), type: 'button', text: 'Ulangi ujian', onclick: function () { JP.audio.selesaiRayakan(); mulai(); } }),
-          tuntas ? null : el('a', { 'class': 'btn', href: '../belajar/', text: 'Belajar lagi' }),
-          el('a', { 'class': 'btn', href: './', text: 'Kembali ke asesmen' })
+          tuntas ? el('a', { 'class': 'btn primary', href: 'arena.html', text: 'Main di Arena Si Nasi' }) : el('a', { 'class': 'btn primary', href: '../belajar/', text: 'Belajar lagi' }),
+          el('a', { 'class': 'btn', href: '../#menu', text: 'Lihat alur belajar' }),
+          el('button', { 'class': 'btn', type: 'button', text: 'Ulangi ujian', onclick: function () { JP.audio.selesaiRayakan(); mulai(); } })
         ])
       ]),
       tuntas ? el('section', { 'class': 'sertifikat' }, [

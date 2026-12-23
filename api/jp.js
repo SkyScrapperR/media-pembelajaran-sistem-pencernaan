@@ -68,7 +68,7 @@ function hashRahasia(kelas, slug, r) { return tanda('rh|' + kelas + '|' + slug +
 function angka(x, maks) { x = Number(x); return isFinite(x) ? Math.max(0, Math.min(maks, x)) : 0; }
 function bersihkan(d) {
   d = d && typeof d === 'object' ? d : {};
-  const o = { tingkat: angka(d.tingkat, 9), bonus: angka(d.bonus, 1e6), diag: null, pos: {}, ujian: null, rekor: {}, avatar: typeof d.avatar === 'string' ? d.avatar.slice(0, 20) : '' };
+  const o = { tingkat: angka(d.tingkat, 9), bonus: angka(d.bonus, 1e6), jejak: angka(d.jejak, 3), diag: null, pos: {}, ujian: null, rekor: {}, avatar: typeof d.avatar === 'string' ? d.avatar.slice(0, 20) : '' };
   if (d.diag && Array.isArray(d.diag.items)) {
     o.diag = { waktu: String(d.diag.waktu || '').slice(0, 30), items: d.diag.items.slice(0, 12).map(function (i) { i = i || {}; return { id: String(i.id || '').slice(0, 8), pilih: angka(i.pilih, 9), benar: !!i.benar, yakin: !!i.yakin, kat: String(i.kat || '').slice(0, 12) }; }) };
   }
@@ -84,7 +84,7 @@ function bersihkan(d) {
 }
 function gabung(a, b) {
   a = bersihkan(a); b = bersihkan(b);
-  const o = { tingkat: Math.max(a.tingkat, b.tingkat), bonus: Math.max(a.bonus, b.bonus), pos: {}, rekor: {}, avatar: b.avatar || a.avatar };
+  const o = { tingkat: Math.max(a.tingkat, b.tingkat), bonus: Math.max(a.bonus, b.bonus), jejak: a.jejak | b.jejak, pos: {}, rekor: {}, avatar: b.avatar || a.avatar };
   o.diag = !a.diag ? b.diag : !b.diag ? a.diag : (b.diag.waktu >= a.diag.waktu ? b.diag : a.diag);
   Object.keys(a.pos).concat(Object.keys(b.pos)).forEach(function (k) { const x = a.pos[k] || { bintang: 0, skor: 0, coba: 0 }, y = b.pos[k] || { bintang: 0, skor: 0, coba: 0 }; o.pos[k] = { bintang: Math.max(x.bintang, y.bintang), skor: Math.max(x.skor, y.skor), coba: Math.max(x.coba, y.coba) }; });
   Object.keys(a.rekor).concat(Object.keys(b.rekor)).forEach(function (k) { o.rekor[k] = Math.max(a.rekor[k] || 0, b.rekor[k] || 0); });

@@ -2,12 +2,16 @@
 (function () {
   'use strict';
   var KEY = 'jelajah-pencernaan:v1';
-  var KOSONG = { nama: '', suara: true, musik: true, vokal: true, rekaman: 'baru', lagu: 'auto', volume: 0.85, tingkat: 0, bonus: 0, diag: null, pos: {}, ujian: null, rekor: {}, avatar: '', riwayat: [] };
+  var KOSONG = { nama: '', suara: true, musik: true, vokal: true, rekaman: 'baru', lagu: 'auto', volume: 0.85, tingkat: 0, bonus: 0, jejak: 0, diag: null, pos: {}, ujian: null, rekor: {}, avatar: '', riwayat: [] };
   function muat() {
     try { var r = JSON.parse(localStorage.getItem(KEY) || 'null'); if (r) { var d = {}; for (var k in KOSONG) { d[k] = r[k] !== undefined ? r[k] : KOSONG[k]; } return d; } } catch (e) { /* penyimpanan tidak tersedia */ }
     return JSON.parse(JSON.stringify(KOSONG));
   }
   var data = muat();
+  /* halaman Belajar menitipkan tanda lewat penyimpanan sendiri; dipindahkan ke data siswa */
+  try { [['jp-tujuan', 1], ['jp-belajar', 2]].forEach(function (t) { if (localStorage.getItem(t[0]) === '1') { data.jejak |= t[1]; localStorage.setItem(KEY, JSON.stringify(data)); localStorage.removeItem(t[0]); } }); } catch (e) { /* abaikan */ }
+  /* pos pertama yang belum berbintang; 0 bila semua sudah */
+  function posBerikut() { for (var n = 1; n <= 6; n++) { if (!(data.pos[n] && data.pos[n].bintang > 0)) { return n; } } return 0; }
   /* diam = true dipakai saat memasang data dari server, supaya tidak dikirim balik */
   function simpan(diam) { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* hanya tersimpan selama halaman terbuka */ } if (diam !== true && window.JP && JP.akun) { JP.akun.jadwal(); } }
   function catat(jenis, ringkas, nilai) {
@@ -197,7 +201,7 @@
   function bantuUmum() {
     JP_pandu.mulai('umum', [
       { sel: '.bar .brand', judul: 'Kembali ke beranda', teks: 'Ketuk nama Jelajah Pencernaan kapan saja untuk kembali ke layar utama.' },
-      { sel: '.bar .nav', judul: 'Pindah halaman', teks: 'Beranda untuk layar utama, Belajar untuk tubuh 3D, dan Asesmen untuk peta permainan.' },
+      { sel: '.bar .nav', judul: 'Pindah halaman', teks: 'Alur untuk melihat langkah belajarmu, Belajar untuk tubuh 3D, dan Asesmen untuk peta permainan.' },
       { sel: '.tsuara', judul: 'Suara dan musik', teks: 'Pilih lagu, atur volume, atau matikan musik, efek bunyi, dan suara Si Nasi di sini.', bulat: true }
     ], { paksa: true });
   }
@@ -206,7 +210,7 @@
     var link = function (h, t, id) { return el('a', { href: dasar + h, text: t, 'aria-current': aktif === id ? 'page' : null }); };
     return el('header', { 'class': 'bar noprint' }, [
       el('a', { 'class': 'brand', href: dasar }, [el('span', { 'class': 'logo', html: IKON.logo }), 'Jelajah Pencernaan']),
-      el('nav', { 'class': 'nav', 'aria-label': 'Navigasi situs' }, [link('', 'Beranda', 'beranda'), link('belajar/', 'Belajar', 'belajar'), link('asesmen/', 'Asesmen', 'asesmen'), link('kamus/', 'Kamus', 'kamus')].concat(JP.tombolSuara ? JP.tombolSuara() : []).concat(window.JP_pandu ? [JP_pandu.tombol(function () { (JP.bantu || bantuUmum)(); })] : []))
+      el('nav', { 'class': 'nav', 'aria-label': 'Navigasi situs' }, [link('#menu', 'Alur', 'beranda'), link('belajar/', 'Belajar', 'belajar'), link('asesmen/', 'Asesmen', 'asesmen'), link('kamus/', 'Kamus', 'kamus')].concat(JP.tombolSuara ? JP.tombolSuara() : []).concat(window.JP_pandu ? [JP_pandu.tombol(function () { (JP.bantu || bantuUmum)(); })] : []))
     ]);
   }
   var embed = /[?&]embed=1/.test(location.search);
@@ -239,6 +243,7 @@
   window.JP = { dasar: dasarSitus, toast: toast, cekNaik: cekNaik, data: data, simpan: simpan, catat: catat, el: el, acak: acak, bunyi: bunyi, bintang: bintang, bintangMuncul: bintangMuncul, konfeti: konfeti, medali: medali, pangkat: pangkat, LENCANA: LENCANA, nasi: nasi, kepala: kepala, IKON: IKON,
     embed: embed,
     /* pemain baru: progres dikosongkan, riwayat untuk rekap guru tetap ada */
-    gantiPemain: function () { data.nama = ''; data.diag = null; data.pos = {}; data.ujian = null; data.tingkat = 0; data.bonus = 0; data.rekor = {}; data.avatar = ''; simpan(); },
+    gantiPemain: function () { data.nama = ''; data.diag = null; data.pos = {}; data.ujian = null; data.tingkat = 0; data.bonus = 0; data.jejak = 0; data.rekor = {}; data.avatar = ''; try { localStorage.removeItem('jp-ujian-draf'); } catch (e) { /* abaikan */ } simpan(); },
+    posBerikut: posBerikut,
     hapusRiwayat: function () { data.riwayat = []; simpan(); } };
 })();

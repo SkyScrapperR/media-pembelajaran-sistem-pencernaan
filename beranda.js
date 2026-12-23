@@ -85,13 +85,15 @@
     ['sumber', 'Sumber dan Pengembang', [
       el('h3', { text: 'Sumber materi' }),
       el('p', { html: 'Ghaniem, A. F., Rasa, A. A., Oktora, A. H., &amp; Yasella, M. (2021). <i>Ilmu Pengetahuan Alam dan Sosial untuk SD Kelas V</i>. Jakarta: Pusat Perbukuan, BSKAP, Kemendikbudristek. Bab 5.' }),
+      el('h3', { text: 'Data siswa' }),
+      el('p', { text: 'Tanpa masuk kelas, hasil belajar hanya tersimpan di perangkat ini. Kalau masuk kelas, nama yang diketik, kelas, dan hasil belajar disimpan di server. Guru bisa melihat semuanya, sedangkan teman sekelas hanya melihat nama, bintang, dan tingkat. Web ini tidak meminta alamat, nomor telepon, atau foto. Untuk menghapus data, minta kepada guru.' }),
       el('h3', { text: 'Pengembang' }),
       el('p', { text: 'I Wayan Bagus Somabawa, PGSD, Universitas Pendidikan Ganesha.' }),
       el('p', { text: 'Dibuat untuk mata kuliah Teknologi Baru dalam Pengajaran dan Pembelajaran, dengan bantuan alat AI.' }),
       el('p', {}, el('a', { href: 'belajar/#sumber', text: 'Sumber lengkap, aset, dan alat yang dipakai' }))
     ]]
   ];
-  var tabT = {}, isiT = {};
+  var tabT = {}, isiT = {}, lainnya = el('details', { 'class': 'lainnya' });
   function bukaTentang(id) { TENTANG.forEach(function (t) { var ya = t[0] === id; tabT[t[0]].setAttribute('aria-selected', String(ya)); tabT[t[0]].tabIndex = ya ? 0 : -1; isiT[t[0]].hidden = !ya; }); }
   TENTANG.forEach(function (t) {
     tabT[t[0]] = el('button', { type: 'button', role: 'tab', id: 'tab-' + t[0], 'aria-controls': 'isi-' + t[0], text: t[1], onclick: function () { JP.bunyi.ketuk(); bukaTentang(t[0]); } });
@@ -105,43 +107,84 @@
   ].concat(TENTANG.map(function (t) { return isiT[t[0]]; })));
   bukaTentang('tujuan');
   function lihatTentang(id) {
-    JP.bunyi.ketuk(); bukaTentang(id);
-    if (id === 'tujuan') { try { localStorage.setItem('jp-tujuan', '1'); } catch (e) { /* abaikan */ } gambarAlur(); }
+    JP.bunyi.ketuk(); bukaTentang(id); lainnya.open = true;
+    if (id === 'tujuan') { d.jejak |= 1; JP.simpan(); gambarAlur(); }
     tentang.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); tabT[id].focus({ preventScroll: true });
   }
   /* alur belajar berurutan: langkah yang belum selesai paling awal ditandai "Mulai di sini" */
-  function tanda(k) { try { return localStorage.getItem(k) === '1'; } catch (e) { return false; } }
-  var alur = el('section', { 'class': 'alur', 'aria-labelledby': 'judul-alur' });
+  var alur = el('section', { 'class': 'alur', 'aria-labelledby': 'judul-alur' }), kelasKu = el('div', { 'class': 'kelas-ku' });
+  var muatAwal = true;
   function gambarAlur() {
+    var jml = 0, no = JP.posBerikut(); Object.keys(d.pos).forEach(function (k) { if (d.pos[k].bintang > 0) { jml++; } });
     var L = [
-      ['Kenali Tujuan', 'Baca apa yang akan kamu pelajari.', '#tentang', tanda('jp-tujuan')],
-      ['Cek Bekal', 'Jawab 6 soal pembuka, tanpa nilai.', 'asesmen/cek-bekal.html', !!d.diag],
-      ['Belajar', 'Jelajahi tubuh 3D dan tuntaskan Perjalanan Nasi.', 'belajar/', tanda('jp-belajar')],
-      ['Pos Pemeriksaan', 'Selesaikan 6 pos dan kumpulkan bintang.', 'asesmen/', posSelesai === 6, posSelesai ? posSelesai + ' dari 6 pos' : ''],
-      ['Ujian Akhir', 'Kerjakan 15 soal dan raih sertifikat.', 'asesmen/ujian.html', !!d.ujian, d.ujian ? 'Nilai ' + d.ujian.nilai : '']
-    ], kini = L.findIndex(function (x) { return !x[3]; });
+      ['Kenali Tujuan', 'Baca apa yang akan kamu pelajari.', '#tentang', d.jejak & 1],
+      ['Cek Bekal', 'Jawab 6 soal pembuka, tanpa nilai.', 'asesmen/cek-bekal.html', d.diag],
+      ['Belajar', 'Jelajahi tubuh 3D dan tuntaskan Perjalanan Nasi.', 'belajar/', d.jejak & 2],
+      ['Pos Pemeriksaan', 'Selesaikan 6 pos dan kumpulkan bintang.', no ? 'asesmen/pos.html?pos=' + no : 'asesmen/', !no, jml ? jml + ' dari 6 pos' : ''],
+      ['Ujian Akhir', 'Kerjakan 15 soal dan raih sertifikat.', 'asesmen/ujian.html', d.ujian, d.ujian ? 'Nilai ' + d.ujian.nilai : '']
+    ], kini = L.findIndex(function (x) { return !x[3]; }), beres = L.filter(function (x) { return x[3]; }).length;
+    var TK = ['tiha', 'gigo', 'kero', 'lambu', 'hali'];
+    /* perayaan kecil saat siswa kembali ke menu setelah menamatkan satu langkah */
+    var kode = L.reduce(function (a, x, i) { return a + (x[3] ? 1 << i : 0); }, 0), dulu = null;
+    try { dulu = sessionStorage.getItem('jp-langkah'); sessionStorage.setItem('jp-langkah', String(kode)); } catch (e) { /* abaikan */ }
+    if (muatAwal && dulu !== null && location.hash === '#menu') { var baru = L.findIndex(function (x, i) { return x[3] && !(Number(dulu) & 1 << i); }); if (baru >= 0) { setTimeout(function () { JP.bunyi.menang(); JP.konfeti(70); JP.toast('Hebat! Langkah ' + (baru + 1) + ' selesai: ' + L[baru][0] + '.', 3600); }, 500); } }
+    muatAwal = false;
     alur.textContent = '';
     alur.appendChild(el('h2', { id: 'judul-alur', text: 'Alur belajarmu' }));
-    alur.appendChild(el('p', { 'class': 'ket-alur', text: kini < 0 ? 'Hebat, semua langkah sudah selesai! Sekarang main di Arena Si Nasi.' : 'Ikuti dari langkah 1 sampai 5 secara berurutan.' }));
+    alur.appendChild(el('p', { 'class': 'ket-alur', text: kini < 0 ? 'Hebat, semua langkah sudah selesai! Sekarang main di Arena Si Nasi.' : (beres ? beres + ' dari 5 langkah selesai. ' : '') + 'Ketuk langkah yang berwarna kuning.' }));
     alur.appendChild(el('ol', {}, L.map(function (x, i) {
-      var a = el('a', { href: x[2] }, [
+      var st = x[3] ? 'Selesai' + (i === 4 ? ' · ' + x[4] : '') : i === kini ? (x[4] ? x[4] + ' · lanjutkan' : 'Mulai di sini') : x[4];
+      var a = el('a', { href: x[2], 'aria-current': i === kini ? 'step' : null }, [
         el('span', { 'class': 'no', 'aria-hidden': 'true', text: x[3] ? '✓' : String(i + 1) }),
-        el('span', { 'class': 'isi' }, [el('b', { text: x[0] }), el('span', { text: x[1] }),
-          el('span', { 'class': 'status', text: x[3] ? 'Selesai' + (x[4] && i === 4 ? ' · ' + x[4] : '') : i === kini ? (x[4] ? x[4] + ' · lanjutkan' : 'Mulai di sini') : x[4] || 'Langkah ' + (i + 1) })])
+        el('span', { 'class': 'tk', 'aria-hidden': 'true' }, i === kini ? JP.nasi(64, 'tawa') : JP.tokoh(TK[i], 64, x[3] ? 'tawa' : 'senang')),
+        el('span', { 'class': 'isi' }, [el('b', { text: x[0] }), el('span', { text: x[1] }), st ? el('span', { 'class': 'status', text: st }) : null])
       ]);
       if (i === 0) { a.addEventListener('click', function (e) { e.preventDefault(); lihatTentang('tujuan'); }); }
-      return el('li', { 'class': x[3] ? 'ok' : i === kini ? 'kini' : '' }, a);
+      return el('li', { 'class': 'l' + i + (x[3] ? ' ok' : i === kini ? ' kini' : '') }, a);
     })));
+    var akun = JP.akun.info; kelasKu.textContent = '';
+    kelasKu.appendChild(el('span', { text: akun ? akun.nama + ' · Kelas ' + akun.kelas : 'Belajar di kelas?' }));
+    if (!akun) { kelasKu.appendChild(el('button', { type: 'button', text: 'Masuk kelas', onclick: function () { JP.akun.buka(); } })); }
+    tMulai.textContent = d.jejak || d.diag || jml || d.ujian ? 'Lanjut Belajar' : 'Mulai Belajar';
   }
-  gambarAlur();
+  /* sebelum mulai: siswa di kelas masuk dulu supaya hasilnya sampai ke guru; ditanya sekali tiap kunjungan */
+  function mulaiBelajar() {
+    var sendiri = false; try { sendiri = sessionStorage.getItem('jp-sendiri') === '1'; } catch (e) { /* abaikan */ }
+    function masuk() { JP.bunyi.menang(); JP.konfeti(50); keMenu(); }
+    if (JP.akun.info || sendiri) { masuk(); return; }
+    JP.bunyi.ketuk();
+    function tutup() { latar.remove(); removeEventListener('keydown', esc); }
+    function esc(e) { if (e.key === 'Escape') { tutup(); tMulai.focus(); } }
+    var tKelas = el('button', { 'class': 'btn primary', type: 'button', text: 'Di kelas bersama guru', onclick: function () { tutup(); JP.akun.buka(masuk); } });
+    var latar = el('div', { 'class': 'akun-latar' }, el('div', { 'class': 'akun-kotak panel stack tanya-kelas', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Kamu belajar di mana?' }, [
+      JP.nasi(84), el('h2', { text: 'Kamu belajar di mana?' }), tKelas,
+      el('button', { 'class': 'btn', type: 'button', text: 'Sendiri', onclick: function () { try { sessionStorage.setItem('jp-sendiri', '1'); } catch (e) { /* abaikan */ } tutup(); masuk(); } }),
+      el('p', { 'class': 'small muted', text: 'Kalau di kelas, kamu masuk dulu supaya hasilmu sampai ke guru.' })
+    ]));
+    latar.addEventListener('pointerdown', function (e) { if (e.target === latar) { tutup(); } });
+    addEventListener('keydown', esc); document.body.appendChild(latar); tKelas.focus();
+  }
+  var tMulai = el('button', { 'class': 'mulai', type: 'button', onclick: mulaiBelajar });
+  document.addEventListener('jp-sinkron', gambarAlur);
+  /* kembali lewat tombol peramban: muat ulang supaya centangnya terbaru */
+  addEventListener('pageshow', function (e) { if (e.persisted) { location.reload(); } });
   /* halaman depan dibuat sederhana; semua pilihan ada di halaman menu (#menu) */
-  var mulai = d.diag || posSelesai || d.ujian || tanda('jp-belajar') || tanda('jp-tujuan');
   var muka = el('div', { 'class': 'tampil muka' }), isiMenu = el('div', { 'class': 'tampil', hidden: true });
   function tampil() {
     var m = location.hash === '#menu', ganti = isiMenu.hidden === m;
     muka.hidden = m; isiMenu.hidden = !m; document.body.classList.toggle('di-muka', !m);
     if (ganti) { scrollTo(0, 0); if (m) { setTimeout(function () { pandu(false); }, 700); } }
   }
+  [
+    el('summary', { text: 'Menu lainnya' }),
+    el('div', { 'class': 'isi-lainnya' }, [
+      el('div', { 'class': 'alat' }, [el('a', { 'class': 'btn', href: 'belajar/', text: 'Tubuh 3D' }), el('a', { 'class': 'btn', href: 'asesmen/', text: 'Peta asesmen dan lencana' })]),
+      alat, tentang,
+      el('h2', { 'class': 'judul-pintu', text: 'Kenalan dengan para penjaga pos' }),
+      el('div', { 'class': 'parade' }, JP.TOKOH_POS.concat(['kuman']).map(function (id) { return JP.kartuTokoh(id, 66); }))
+    ])
+  ].forEach(function (x) { lainnya.appendChild(x); });
+  gambarAlur();
   function teman(id, i) { return el('span', { 'class': 'teman', 'aria-hidden': 'true', style: 'animation-delay:' + (-i * 0.55) + 's' }, JP.tokoh(id, 100, i % 2 ? 'tawa' : 'senang')); }
   function keMenu(id) { if (location.hash !== '#menu') { location.hash = 'menu'; } tampil(); if (id) { lihatTentang(id); } else { JP.bunyi.ketuk(); } }
   addEventListener('hashchange', tampil);
@@ -158,7 +201,7 @@
       el('p', { text: 'Petualangan sesuap nasi di dalam tubuhmu' })
     ]),
     el('div', { 'class': 'aksi-muka' }, [
-      el('button', { 'class': 'mulai', type: 'button', text: mulai ? 'Lanjut Belajar' : 'Mulai Belajar', onclick: function () { JP.bunyi.menang(); JP.konfeti(50); keMenu(); } }),
+      tMulai,
       el('button', { 'class': 'tujuan', type: 'button', text: 'Tujuan Pembelajaran', onclick: function () { keMenu('tujuan'); } })
     ]),
     /* Si Nasi dan para penjaga pos berdiri bersama di panggung */
@@ -168,20 +211,11 @@
   ].forEach(function (x) { muka.appendChild(x); });
   [
     el('a', { 'class': 'kembali', href: '#', text: '← Halaman depan', onclick: function (e) { e.preventDefault(); JP.bunyi.ketuk(); history.pushState(null, '', location.pathname); tampil(); } }),
-    alur,
-    el('h2', { 'class': 'judul-pintu', text: 'Atau pilih sendiri' }),
-    el('div', { 'class': 'portal' }, [
-      pintu('a', 'belajar/', 'Media 3D interaktif', 'Belajar', 'Putar tubuh 3D, kenali 9 organ, dan ikuti Perjalanan Nasi.', 'Mulai belajar', JP.tokoh('lambu', 84, 'senang')),
-      pintu('b', 'asesmen/', 'Peta petualangan', 'Asesmen', d.nama ? bintang + ' dari 18 bintang' + (d.ujian ? ', nilai ujian ' + d.ujian.nilai : '') + '. Lanjutkan!' : 'Cek Bekal, enam Pos Pemeriksaan, dan Ujian Akhir.', d.nama ? 'Lanjut bermain' : 'Mulai bermain', JP.tokoh('gigo', 84, 'tawa')),
-      pintu('c', 'asesmen/arena.html', 'Arena bonus · 7 permainan', 'Arena Si Nasi', 'Nasi Berlari, Dorong Peristaltik, Piring Sehat, dan empat permainan lain. Kumpulkan medali emas!', 'Main sekarang', JP.tokoh('kero', 84, 'tawa')),
+    kelasKu, alur,
+    el('div', { 'class': 'portal satu' }, [
+      pintu('c', 'asesmen/arena.html', 'Bonus · 7 permainan', 'Arena Si Nasi', 'Untuk bermain setelah belajar. Di sini tidak ada nilai. Kumpulkan medali emas!', 'Main sekarang', JP.tokoh('kero', 84, 'tawa'))
     ]),
-    alat,
-    tentang,
-    el('section', { 'class': 'stack', style: 'gap:8px;align-items:center;width:100%' }, [
-      el('h2', { style: 'font-size:clamp(20px,3.6vw,26px)', text: 'Kenalan dengan para penjaga pos' }),
-      el('div', { 'class': 'parade' }, JP.TOKOH_POS.concat(['kuman']).map(function (id) { return JP.kartuTokoh(id, 66); })),
-      el('p', { 'class': 'small', style: 'color:#b9cdd2', text: 'Ketuk tokohnya untuk berkenalan.' })
-    ]),
+    lainnya,
     el('footer', { 'class': 'stack small', style: 'gap:4px;color:#b9cdd2;margin-top:auto' }, [
       el('p', { text: 'Dikembangkan oleh I Wayan Bagus Somabawa · PGSD Universitas Pendidikan Ganesha' }),
       el('p', {}, el('a', { href: 'asesmen/guru.html', text: 'Halaman guru' }))
@@ -201,13 +235,9 @@
       return;
     }
     JP_pandu.mulai('menu', [
-      { sel: '.alur ol', judul: 'Alur belajarmu', teks: 'Ikuti lima langkah ini dari kiri ke kanan, atau dari atas ke bawah di HP. Langkah berikutnya selalu ditandai kuning.' },
-      { sel: '.pintu.a', judul: 'Pintu Belajar', teks: 'Di sini kamu bisa memutar tubuh 3D, mengenal 9 organ, dan mengikuti Perjalanan Nasi.' },
-      { sel: '.pintu.b', judul: 'Pintu Asesmen', teks: 'Di sini ada peta petualangan: Cek Bekal, enam Pos Pemeriksaan, dan Ujian Akhir.' },
-      { sel: '.pintu.c', judul: 'Arena Si Nasi', teks: 'Mau bersantai? Ada tujuh permainan bonus dengan rekor dan medali. Tidak dinilai.' },
-      { sel: '.alat', judul: 'Kamus dan mode tanpa internet', teks: 'Buka Kamus untuk mencari arti istilah. Tombol Simpan membuat semuanya bisa dipakai walau internet putus.' },
-      { sel: '.tentang', judul: 'Tujuan dan petunjuk', teks: 'Tujuan pembelajaran, materi, petunjuk, dan sumbernya ada di sini.' },
-      { sel: '.parade', judul: 'Para penjaga pos', teks: 'Ketuk tokohnya untuk berkenalan. Mereka menunggumu di setiap pos.' },
+      { sel: '.alur ol', judul: 'Alur belajarmu', teks: 'Kerjakan lima langkah ini berurutan. Langkah berikutnya selalu berwarna kuning.' },
+      { sel: '.kelas-ku button', judul: 'Belajar di kelas?', teks: 'Masuk kelas dulu supaya hasilmu sampai ke gurumu.', bulat: true },
+      { sel: '.lainnya summary', judul: 'Menu lainnya', teks: 'Tujuan, materi, kamus, dan para tokoh ada di sini.' },
       { sel: '.tsuara', judul: 'Suara dan musik', teks: 'Ganti lagu, atur volume, atau matikan suara lewat tombol ini.', bulat: true },
       { sel: '.pd-bantu', judul: 'Butuh bantuan lagi?', teks: 'Ketuk tanda tanya ini kapan saja untuk mengulang panduan. Selamat menjelajah!', bulat: true }
     ], { paksa: paksa, akhir: 'Ayo mulai!' });

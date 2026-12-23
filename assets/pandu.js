@@ -17,7 +17,7 @@
     '.pd-bawah{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}' +
     '.pd-titik{display:flex;gap:5px}.pd-titik i{width:8px;height:8px;border-radius:50%;background:#d9d2c4}.pd-titik i.on{background:#ff6a4d;width:18px;border-radius:6px}' +
     '.pd-tb{display:flex;gap:6px}.pd-kartu button{font:inherit;font-weight:600;cursor:pointer;border-radius:999px;min-height:38px;padding:0 16px;border:1.5px solid #d9d2c4;background:#fff;color:#12262d}' +
-    '.pd-kartu button.utama{background:#ff6a4d;border-color:#ff6a4d;color:#fff;box-shadow:0 4px 0 #b3471f}.pd-kartu button.utama:active{transform:translateY(2px);box-shadow:0 2px 0 #b3471f}' +
+    '.pd-kartu button.utama{background:#c93f20;border-color:#c93f20;color:#fff;box-shadow:0 4px 0 #b3471f}.pd-kartu button.utama:active{transform:translateY(2px);box-shadow:0 2px 0 #b3471f}' +
     '.pd-kartu button.lewati{border:0;background:none;color:#6d6455;padding:0 6px;text-decoration:underline}' +
     '.pd-kartu button:focus-visible{outline:3px solid #2a9fb0;outline-offset:2px}' +
     '.pd-bantu{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.18);background:rgba(111,214,207,.14);color:#6fd6cf;font:700 17px Fredoka,system-ui,sans-serif;cursor:pointer}' +

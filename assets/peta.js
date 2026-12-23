@@ -51,9 +51,9 @@
       }
     }
     grup('kerongkongan', 'Kerongkongan', function (g) { tube(g, P.ESO, '#f38c6b', 10); });
-    grup('pankreas', 'Pankreas', function (g) { blob(g, P.PANCREAS, '#f5b53a'); });
+    grup('pankreas', 'Pankreas', function (g) { blob(g, P.PANCREAS, '#f5b53a'); g.appendChild(s('path', { d: P.PANCREAS, fill: 'none', stroke: 'transparent', 'stroke-width': 12 })); });
     grup('hati', 'Hati', function (g) { blob(g, P.LIVER, '#a23a55'); });
-    grup('empedu', 'Kantong empedu', function (g) { blob(g, P.GALL, '#4fb36a'); });
+    grup('empedu', 'Kantong empedu', function (g) { blob(g, P.GALL, '#4fb36a'); g.appendChild(s('circle', { cx: 120, cy: 347, r: 19, fill: 'transparent' })); /* daerah ketuk lebih lapang untuk jari */ });
     grup('lambung', 'Lambung', function (g) { blob(g, P.STOMACH, '#f2618b'); });
     grup('ususBesar', 'Usus besar', function (g) { tube(g, P.COLON, '#e8873a', 16, 4); });
     grup('ususHalus', 'Usus halus', function (g) { tube(g, P.DUO, '#ff93ae', 9); tube(g, P.SMALL, '#ff93ae', 9); });

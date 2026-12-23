@@ -15,7 +15,7 @@
   }
   function judul() {
     return el('header', { 'class': 'stack', style: 'gap:4px' + (JP.embed ? ';padding-right:52px' : '') }, [
-      el('p', { 'class': 'kicker', text: 'Pos ' + pos.no + ' di ' + pos.organ + ' · Asesmen formatif' }),
+      el('p', { 'class': 'kicker', text: (JP.embed ? '' : 'Langkah 4 · ') + 'Pos ' + pos.no + ' di ' + pos.organ }),
       el('h1', { style: 'font-size:clamp(26px,5vw,36px)', text: pos.judul })
     ]);
   }
@@ -36,6 +36,7 @@
     tunjuk: [{ sel: '.panel h2', judul: 'Baca peristiwanya', teks: 'Setiap soal menceritakan apa yang terjadi di satu organ.' }, { sel: '.peta', judul: 'Ketuk organnya', teks: 'Ketuk organ yang tepat pada gambar tubuh. Benar di ketukan pertama memberi 2 poin.' }]
   };
   function main() {
+    document.body.classList.add('fokus');
     arena = el('section', { 'class': 'panel stack' });
     bingkai([judul(), arena]);
     MAIN[pos.jenis]();
@@ -51,7 +52,8 @@
     { sel: '.btn.primary', judul: 'Siap bermain?', teks: 'Ketuk Mulai. Kamu boleh mengulang permainan kapan saja untuk menambah bintang.', bulat: true }
   ];
   /* skor: 0..1, pesan: catatan singkat untuk siswa */
-  function selesai(skor, pesan) {
+  function selesai(rasio, pesanAkhir) { document.body.classList.remove('fokus'); tamat(rasio, pesanAkhir); }
+  function tamat(skor, pesan) {
     var persen = Math.round(skor * 100), b = persen >= 90 ? 3 : persen >= 70 ? 2 : persen >= 50 ? 1 : 0;
     var lama = JP.data.pos[no] || { bintang: 0, skor: 0, coba: 0 };
     JP.data.pos[no] = { bintang: Math.max(lama.bintang, b), skor: Math.max(lama.skor, persen), coba: lama.coba + 1 }; JP.simpan();
@@ -61,7 +63,7 @@
     JP.audio.nasi(b === 3 ? 'sempurna' : b > 0 ? 'bagus' : 'coba'); JP.cekNaik();
     var lanjut = JP.embed
       ? el('button', { 'class': 'btn primary', type: 'button', text: 'Kembali ke Perjalanan Nasi', onclick: function () { parent.postMessage('jp-pos-tutup', location.origin); } })
-      : (no < 6 ? el('a', { 'class': 'btn primary', href: 'pos.html?pos=' + (no + 1), text: 'Pos berikutnya' }) : el('a', { 'class': 'btn primary', href: 'ujian.html', text: 'Lanjut ke Ujian Akhir' }));
+      : (JP.posBerikut() ? el('a', { 'class': 'btn primary', href: 'pos.html?pos=' + JP.posBerikut(), text: 'Lanjut ke Pos ' + JP.posBerikut() }) : el('a', { 'class': 'btn primary', href: 'ujian.html', text: 'Lanjut ke langkah 5: Ujian Akhir' }));
     bingkai([judul(), el('section', { 'class': 'panel stack pop', style: 'align-items:center;text-align:center' }, [
       el('div', { 'class': 'row', style: 'justify-content:center;align-items:flex-end;gap:14px' }, [el('div', { 'class': 'bob' }, JP.nasi(84, b === 3 ? 'bangga' : b > 0 ? 'tawa' : 'sedih')), el('div', { 'class': 'bob', style: 'animation-delay:-1.2s' }, JP.tokoh(JP.TOKOH_POS[no - 1], 72, b > 0 ? 'tawa' : 'pikir')), b > 0 ? el('div', { 'class': 'pop', style: 'animation-delay:.9s' }, JP.medali(no, LENCANA[no - 1])) : null]),
       el('h2', { text: b === 3 ? 'Sempurna!' : b === 2 ? 'Hebat!' : b === 1 ? 'Berhasil!' : 'Hampir!' }),
@@ -69,7 +71,7 @@
       el('p', { text: 'Ketepatanmu ' + persen + '%.' + (baru ? ' Lencana baru: ' + LENCANA[no - 1] + '!' : '') }),
       el('p', { 'class': 'muted', text: b === 3 ? pesan || 'Kamu sudah menguasai bagian ini.' : b > 0 ? 'Sudah bagus. Coba lagi untuk meraih 3 bintang.' : 'Belum cukup untuk mendapat bintang. Baca lagi penjelasannya di media belajar, lalu coba sekali lagi.' }),
       el('div', { 'class': 'row', style: 'justify-content:center' }, [
-        b > 0 ? lanjut : null,
+        b > 0 ? lanjut : JP.embed ? null : el('a', { 'class': 'btn', href: '../belajar/', text: 'Belajar lagi' }),
         el('button', { 'class': 'btn' + (b > 0 ? '' : ' primary'), type: 'button', text: 'Coba lagi', onclick: main }),
         JP.embed ? (b > 0 ? null : lanjut) : el('a', { 'class': 'btn', href: './', text: 'Daftar pos' })
       ])
@@ -115,7 +117,7 @@
     rute: function () {
       var urut = pos.urutan, isi = [], salah = 0;
       var keping = JP.acak(urut.concat(Object.keys(pos.pengecoh)));
-      var daftar = el('ol', { 'class': 'stack', style: 'margin:0;padding:0;list-style:none;gap:6px' });
+      var daftar = el('ol', { 'class': 'stack rute-nasi' });
       var pesan = el('div', { 'class': 'fb', hidden: true, 'aria-live': 'polite' });
       var info = hud('', '');
       var tb = keping.map(function (nm) {
@@ -138,7 +140,7 @@
         daftar.textContent = '';
         urut.forEach(function (_, k) { daftar.appendChild(el('li', { 'class': 'slot' + (isi[k] ? ' fill' : k === isi.length ? ' next' : '') }, [el('span', { 'class': 'n', text: String(k + 1) }), isi[k] || (k === isi.length ? 'Organ berikutnya?' : '')])); });
       }
-      arena.textContent = ''; arena.appendChild(info); arena.appendChild(el('p', { 'class': 'small muted', text: 'Di pos ini rektum dan anus dihitung terpisah, jadi ada 7 tempat. Di materi Perjalanan Nasi keduanya digabung menjadi satu tahap.' })); arena.appendChild(daftar); arena.appendChild(pesan); arena.appendChild(el('div', { 'class': 'chips' }, tb)); segar();
+      arena.textContent = ''; arena.appendChild(info); arena.appendChild(el('p', { 'class': 'small muted', text: 'Ada 7 tempat, karena rektum dan anus dihitung terpisah.' })); arena.appendChild(daftar); arena.appendChild(pesan); arena.appendChild(el('div', { 'class': 'chips' }, tb)); segar();
     },
     /* Teka-teki dengan petunjuk bertahap */
     tebak: function () {
@@ -203,7 +205,7 @@
       } });
       function maju() { i++; coba = 0; kunci = false; Object.keys(svg.organ).forEach(function (k) { svg.organ[k].classList.remove('right'); }); fb.hidden = true; if (i < tanya.length) { segar(); } else { selesai(poin / (tanya.length * 2), 'Kamu tahu letak setiap organ dan apa yang terjadi di dalamnya.'); } }
       function segar() { if (i < tanya.length) { teks.textContent = tanya[i].t; } info.firstChild.textContent = 'Soal ' + Math.min(i + 1, tanya.length) + ' dari ' + tanya.length; info.lastChild.textContent = 'Poin: ' + poin; }
-      arena.textContent = ''; arena.appendChild(info); arena.appendChild(teks); arena.appendChild(fb); arena.appendChild(svg); segar();
+      arena.textContent = ''; arena.appendChild(info); arena.appendChild(teks); arena.appendChild(svg); arena.appendChild(fb); segar();
     }
   };
   awal();

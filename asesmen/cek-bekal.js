@@ -15,7 +15,7 @@
   function awal() {
     bingkai([el('section', { 'class': 'panel stack', style: 'align-items:center;text-align:center' }, [
       el('div', { 'class': 'bob' }, JP.nasi(110, 'pikir')),
-      el('p', { 'class': 'kicker', text: 'Asesmen diagnostik' }),
+      el('p', { 'class': 'kicker', text: 'Langkah 2 dari 5' }),
       el('h1', { text: 'Cek Bekal' }),
       el('p', { 'class': 'lead', text: 'Sebelum menjelajah, Si Nasi ingin tahu bekal pengetahuanmu. Ada 6 pertanyaan. Tidak ada nilai dan tidak ada yang dimarahi, jadi jawab sejujurnya. Setelah menjawab, pilih seberapa yakin kamu.' }),
       el('button', { 'class': 'btn primary', type: 'button', text: 'Mulai', onclick: function () { JP.bunyi.ketuk(); mulai(); setTimeout(function () { JP_pandu.mulai('cek-bekal', PANDU); }, 500); } })
@@ -76,8 +76,8 @@
         })),
         el('p', { 'class': 'small muted', text: 'Jawaban yang benar sengaja belum ditampilkan. Temukan sendiri saat belajar, ya!' }),
         el('div', { 'class': 'row' }, [
-          el('a', { 'class': 'btn primary', href: '../belajar/', text: 'Mulai belajar' }),
-          el('a', { 'class': 'btn', href: './', text: 'Kembali ke asesmen' })
+          el('a', { 'class': 'btn primary', href: '../belajar/', text: 'Lanjut ke langkah 3: Belajar' }),
+          el('a', { 'class': 'btn', href: '../#menu', text: 'Lihat alur belajar' })
         ])
       ])
     ]);

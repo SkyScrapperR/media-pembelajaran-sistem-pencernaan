@@ -9,7 +9,7 @@
       { sel: '[data-m="explore"]', judul: 'Jelajah Tubuh', teks: 'Putar tubuh 3D dan ketuk organ untuk membaca serta mendengar penjelasannya.' },
       { sel: '[data-m="journey"]', judul: 'Perjalanan Nasi', teks: 'Ikuti sesuap nasi melewati enam tahap, dari mulut sampai anus, lengkap dengan narasi.' },
       { sel: '.hlinks', judul: 'Tujuan dan petunjuk', teks: 'Buka tujuan pembelajaran, petunjuk penggunaan, dan sumber materi di sini.' },
-      { sel: '.hlinks.site', judul: 'Pindah halaman', teks: 'Kembali ke Beranda atau lanjut ke Asesmen untuk bermain.' }
+      { sel: '.hlinks.site', judul: 'Pindah halaman', teks: 'Kembali ke alur belajarmu atau buka Asesmen.' }
     ],
     intro: [
       { judul: 'Organ apa ini?', teks: 'Perhatikan organ yang menyala pada tubuh 3D, lalu tebak namanya.' },

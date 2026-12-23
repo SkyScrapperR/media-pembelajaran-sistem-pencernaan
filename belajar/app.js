@@ -605,7 +605,7 @@
     }
     VOICE.list.forEach(function (v) {
       var o = document.createElement('option'); o.value = v.name;
-      o.textContent = prettyName(v) + (voiceScore(v) >= 50 ? ' · paling alami' : '');
+      o.textContent = prettyName(v) + ' · suara perangkat';
       if (v === VOICE.v && !useRec()) { o.selected = true; }
       selEl.appendChild(o);
     });
@@ -618,7 +618,7 @@
   function loadVoices() {
     var vs = [];
     try { vs = window.speechSynthesis ? speechSynthesis.getVoices() : []; } catch (e) { vs = []; }
-    VOICE.list = vs.filter(function (v) { return /^(id|in)([-_]|$)/i.test(v.lang) || /indonesia/i.test(v.name); })
+    VOICE.list = vs.filter(function (v) { return /^(id|in)([-_]|$)/i.test(v.lang); }) /* suara Jawa dan Sunda tidak cocok untuk narasi bahasa Indonesia */
       .sort(function (a, b) { return voiceScore(b) - voiceScore(a); });
     VOICE.v = VOICE.list.filter(function (v) { return v.name === VOICE.pref; })[0] || VOICE.list[0] || null;
     renderVoicePanel();
@@ -890,7 +890,8 @@
     nx.disabled = waiting;
     nx.classList.toggle('pulse', J.started && J.ready && !J.done);
     var jp = $('jPos'); jp.hidden = !J.started || !(J.ready || J.done);
-    jp.textContent = J.done ? 'Lanjut ke Asesmen' : 'Pos Pemeriksaan ' + (J.stage + 1);
+    jp.textContent = J.done ? 'Lanjut ke langkah 4' : 'Pos Pemeriksaan ' + (J.stage + 1);
+    nx.classList.toggle('primary', !J.done); jp.classList.toggle('primary', J.done); /* setelah tamat, tombol utama adalah melanjutkan */
     $('jPrev').disabled = !J.started || (J.stage === 0 && J.p === 0 && !J.done);
     stepBtns.forEach(function (sb, i) {
       sb.b.setAttribute('aria-current', i === J.stage && !J.done ? 'step' : 'false');
@@ -961,7 +962,11 @@
   function closePos() { $('posWrap').hidden = true; $('posFrame').src = 'about:blank'; }
   $('jPos').addEventListener('click', function () {
     stopSpeak();
-    if (J.done) { location.href = '../asesmen/'; return; }
+    if (J.done) {
+      var pos = {}, n = 1; try { pos = (JSON.parse(localStorage.getItem('jelajah-pencernaan:v1')) || {}).pos || {}; } catch (e) { /* abaikan */ }
+      while (n <= 6 && pos[n] && pos[n].bintang > 0) { n++; }
+      location.href = n > 6 ? '../#menu' : '../asesmen/pos.html?pos=' + n; return;
+    }
     $('posFrame').src = '../asesmen/pos.html?pos=' + (J.stage + 1) + '&embed=1';
     $('posWrap').hidden = false;
   });
