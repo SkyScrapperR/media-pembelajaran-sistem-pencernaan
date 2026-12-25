@@ -55,7 +55,7 @@
       }));
     },
     pgk: function (s, segar) {
-      return el('div', { 'class': 'stack', style: 'gap:8px' }, [el('p', { 'class': 'small muted', text: 'Boleh memilih lebih dari satu.' })].concat(s.urut.map(function (k) {
+      return el('div', { 'class': 'stack', style: 'gap:8px' }, [el('p', { 'class': 'small muted', text: 'Boleh memilih lebih dari satu. Pilihan yang salah mengurangi skor.' })].concat(s.urut.map(function (k) {
         var on = jawab[i].indexOf(k) >= 0;
         return el('button', { 'class': 'opt' + (on ? ' pick' : ''), type: 'button', role: 'checkbox', 'aria-checked': on ? 'true' : 'false', onclick: function () { JP.bunyi.ketuk(); if (on) { jawab[i].splice(jawab[i].indexOf(k), 1); } else { jawab[i].push(k); } segar(); } }, [el('span', { 'class': 'key', style: 'border-radius:8px', text: on ? '✓' : '' }), el('span', { text: s.q.opsi[k] })]);
       })));
@@ -113,7 +113,7 @@
   function skorSoal(k) {
     var q = soal[k].q, a = jawab[k], n = 0;
     if (q.tipe === 'pg') { return a === q.kunci ? q.skor : 0; }
-    if (q.tipe === 'pgk') { if (!a.length) { return 0; } q.opsi.forEach(function (_, o) { if ((q.kunci.indexOf(o) >= 0) === (a.indexOf(o) >= 0)) { n += 2; } }); return n; }
+    if (q.tipe === 'pgk') { a.forEach(function (o) { if (q.kunci.indexOf(o) >= 0) { n += 1 / q.kunci.length; } else { n -= 1 / (q.opsi.length - q.kunci.length); } }); return Math.max(0, Math.round(q.skor * n)); }
     if (q.tipe === 'jodoh') { q.pasangan.forEach(function (_, o) { if (a[o] === o) { n += 2; } }); return n; }
     if (q.tipe === 'urut') { q.urutan.forEach(function (nm, o) { if (a[o] === nm) { n++; } }); return n === q.urutan.length ? q.skor : n; }
     var t = a.toLowerCase().replace(/gerak(an)?/g, '').replace(/[^a-z]/g, '');
