@@ -95,7 +95,7 @@
     ]]
   ];
   var tabT = {}, isiT = {}, lainnya = el('details', { 'class': 'lainnya' });
-  function bukaTentang(id) { TENTANG.forEach(function (t) { var ya = t[0] === id; tabT[t[0]].setAttribute('aria-selected', String(ya)); tabT[t[0]].tabIndex = ya ? 0 : -1; isiT[t[0]].hidden = !ya; }); }
+  function bukaTentang(id) { TENTANG.forEach(function (t) { var ya = t[0] === id; tabT[t[0]].setAttribute('aria-selected', String(ya)); tabT[t[0]].tabIndex = ya ? 0 : -1; isiT[t[0]].hidden = !ya; }); tentang.scrollTop = 0; }
   TENTANG.forEach(function (t) {
     tabT[t[0]] = el('button', { type: 'button', role: 'tab', id: 'tab-' + t[0], 'aria-controls': 'isi-' + t[0], text: t[1], onclick: function () { JP.bunyi.ketuk(); bukaTentang(t[0]); } });
     isiT[t[0]] = el('div', { 'class': 'isi-tentang', role: 'tabpanel', id: 'isi-' + t[0], 'aria-labelledby': 'tab-' + t[0] }, t[2]);
@@ -107,10 +107,23 @@
     } }, TENTANG.map(function (t) { return tabT[t[0]]; }))
   ].concat(TENTANG.map(function (t) { return isiT[t[0]]; })));
   bukaTentang('tujuan');
+  /* tujuan, materi, petunjuk, dan sumber dibuka sebagai jendela di atas halaman, dari halaman depan maupun menu */
+  var jendela = el('div', { 'class': 'akun-latar jendela-tentang', hidden: true }, tentang), asalFokus = null;
+  tentang.setAttribute('role', 'dialog'); tentang.setAttribute('aria-modal', 'true');
+  tentang.insertBefore(el('button', { 'class': 'tutup-tentang', type: 'button', 'aria-label': 'Tutup', text: '×', onclick: tutupTentang }), tentang.firstChild);
+  jendela.addEventListener('pointerdown', function (e) { if (e.target === jendela) { tutupTentang(); } });
+  jendela.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { tutupTentang(); return; }
+    if (e.key !== 'Tab') { return; }
+    var f = [].filter.call(tentang.querySelectorAll('button,a[href]'), function (x) { return x.offsetParent && x.tabIndex >= 0; }), a = document.activeElement;
+    if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+  function tutupTentang() { jendela.hidden = true; document.body.style.overflow = ''; if (asalFokus && asalFokus.isConnected) { asalFokus.focus(); } }
   function lihatTentang(id) {
-    JP.bunyi.ketuk(); bukaTentang(id); lainnya.open = true;
+    JP.bunyi.ketuk(); bukaTentang(id); asalFokus = document.activeElement;
     if (id === 'tujuan') { d.jejak |= 1; JP.simpan(); gambarAlur(); }
-    tentang.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); tabT[id].focus({ preventScroll: true });
+    if (!jendela.isConnected) { document.body.appendChild(jendela); }
+    jendela.hidden = false; jendela.scrollTop = 0; document.body.style.overflow = 'hidden'; tabT[id].focus({ preventScroll: true });
   }
   /* alur belajar berurutan: langkah yang belum selesai paling awal ditandai "Mulai di sini" */
   var alur = el('section', { 'class': 'alur', 'aria-labelledby': 'judul-alur' }), kelasKu = el('div', { 'class': 'kelas-ku' });
@@ -195,14 +208,15 @@
     el('summary', { text: 'Menu lainnya' }),
     el('div', { 'class': 'isi-lainnya' }, [
       el('div', { 'class': 'alat' }, [el('a', { 'class': 'btn', href: 'belajar/', text: 'Tubuh 3D' }), el('a', { 'class': 'btn', href: 'asesmen/', text: 'Peta asesmen dan lencana' })]),
-      alat, tentang,
+      alat,
       el('h2', { 'class': 'judul-pintu', text: 'Kenalan dengan para penjaga pos' }),
       el('div', { 'class': 'parade' }, JP.TOKOH_POS.concat(['kuman']).map(function (id) { return JP.kartuTokoh(id, 66); }))
     ])
   ].forEach(function (x) { lainnya.appendChild(x); });
   gambarAlur();
+  function tombolInfo(t) { return el('button', { 'class': 'tujuan', type: 'button', text: t[1], onclick: function () { lihatTentang(t[0]); } }); }
   function teman(id, i) { return el('span', { 'class': 'teman', 'aria-hidden': 'true', style: 'animation-delay:' + (-i * 0.55) + 's' }, JP.tokoh(id, 100, i % 2 ? 'tawa' : 'senang')); }
-  function keMenu(id) { if (location.hash !== '#menu') { location.hash = 'menu'; } tampil(); if (id) { lihatTentang(id); } else { JP.bunyi.ketuk(); } }
+  function keMenu() { if (location.hash !== '#menu') { location.hash = 'menu'; } tampil(); JP.bunyi.ketuk(); }
   addEventListener('hashchange', tampil);
   document.getElementById('app').appendChild(el('main', { 'class': 'menu' }, [
     el('div', { 'class': 'atas' }, [
@@ -218,16 +232,18 @@
     ]),
     el('div', { 'class': 'aksi-muka' }, [
       tMulai,
-      el('button', { 'class': 'tujuan', type: 'button', text: 'Tujuan Pembelajaran', onclick: function () { keMenu('tujuan'); } })
+      el('div', { 'class': 'info-muka' }, [['tujuan', 'Tujuan Pembelajaran'], ['petunjuk', 'Petunjuk']].map(tombolInfo))
     ]),
     /* Si Nasi dan para penjaga pos berdiri bersama di panggung */
     el('div', { 'class': 'panggung' }, [
-      el('div', { 'class': 'barisan' }, ['gigo', 'kero', 'lambu'].map(teman).concat([el('div', { 'class': 'utama' }, [ucap, tombolNasi])], ['hali', 'kolo', 'tiha'].map(teman)))
+      el('div', { 'class': 'barisan' }, ['gigo', 'kero', 'lambu'].map(teman).concat([el('div', { 'class': 'utama' }, [ucap, tombolNasi])], ['hali', 'kolo', 'tiha'].map(teman))),
+      el('p', { 'class': 'identitas' }, [el('b', { text: 'I Wayan Bagus Somabawa' }), el('span', { text: 'PGSD Universitas Pendidikan Ganesha' })])
     ])
   ].forEach(function (x) { muka.appendChild(x); });
   [
     el('a', { 'class': 'kembali', href: '#', text: '← Halaman depan', onclick: function (e) { e.preventDefault(); JP.bunyi.ketuk(); history.pushState(null, '', location.pathname); tampil(); } }),
     kelasKu, alur,
+    el('div', { 'class': 'info-muka info-menu', role: 'group', 'aria-label': 'Tentang media' }, TENTANG.map(tombolInfo)),
     el('div', { 'class': 'portal satu' }, [
       pintu('c', 'asesmen/arena.html', 'Bonus · 7 permainan', 'Arena Si Nasi', 'Untuk bermain setelah belajar. Di sini tidak ada nilai. Kumpulkan medali emas!', 'Main sekarang', JP.tokoh('kero', 84, 'tawa'))
     ]),
@@ -253,7 +269,8 @@
     JP_pandu.mulai('menu', [
       { sel: '.alur ol', judul: 'Alur belajarmu', teks: 'Kerjakan lima langkah ini berurutan. Langkah berikutnya selalu berwarna kuning.' },
       { sel: '.kelas-ku button', judul: 'Belajar di kelas?', teks: 'Masuk kelas dulu supaya hasilmu sampai ke gurumu.', bulat: true },
-      { sel: '.lainnya summary', judul: 'Menu lainnya', teks: 'Tujuan, materi, kamus, dan para tokoh ada di sini.' },
+      { sel: '.info-menu', judul: 'Tentang media', teks: 'Baca tujuan, materi, petunjuk, dan sumbernya di sini.' },
+      { sel: '.lainnya summary', judul: 'Menu lainnya', teks: 'Tubuh 3D, peta asesmen, kamus, dan para tokoh ada di sini.' },
       { sel: '.tsuara', judul: 'Suara dan musik', teks: 'Ganti lagu, atur volume, atau matikan suara lewat tombol ini.', bulat: true },
       { sel: '.pd-bantu', judul: 'Butuh bantuan lagi?', teks: 'Ketuk tanda tanya ini kapan saja untuk mengulang panduan. Selamat menjelajah!', bulat: true }
     ], { paksa: paksa, akhir: 'Ayo mulai!' });
