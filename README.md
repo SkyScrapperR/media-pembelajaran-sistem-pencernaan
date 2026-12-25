@@ -76,7 +76,7 @@ jadi situs tidak bergantung pada situs lain.
 
 ## Menjalankan
 
-Situs ini HTML, CSS, dan JavaScript biasa tanpa proses build. Jalankan server statis di folder ini, misalnya:
+Situs ini HTML, CSS, dan JavaScript biasa. Di Vercel, `build.js` hanya menyalin berkas ke folder `public/`; di laptop langkah itu tidak perlu. Jalankan server statis di folder ini, misalnya:
 
 ```
 python -m http.server 8000

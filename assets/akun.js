@@ -152,7 +152,7 @@
   if (info && !JP.embed) { setTimeout(function () { sinkron(); }, 300); }
   if (!info && !JP.embed && /\/asesmen\/(pos|ujian|cek-bekal)\.html/.test(location.pathname)) {
     var baris = JP.el('div', { 'class': 'info-kelas noprint', role: 'note' }, [
-      JP.el('span', {}, ['Kamu belum masuk kelas, jadi hasilmu belum terkirim ke guru. ', JP.el('a', { href: './', text: 'Masuk kelas' })]),
+      JP.el('span', {}, ['Kamu belum masuk kelas', JP.el('span', { 'class': 'lanjutan', text: ', jadi hasilmu belum terkirim ke guru' }), '. ', JP.el('a', { href: './', text: 'Masuk kelas' })]),
       JP.el('button', { type: 'button', 'aria-label': 'Tutup pemberitahuan', text: '×', onclick: function () { baris.remove(); } })
     ]);
     document.body.insertBefore(baris, document.getElementById('app'));

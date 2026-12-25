@@ -244,3 +244,13 @@ button:disabled { cursor: default; opacity: .55; }
 
 .steps { background: #101e26; padding: 4px; border-radius: 16px; } .step { background: #1a2d37; }
 #jCard .acts { gap: 6px; } #jCard .acts .btn { padding: 0 11px; font-size: 14.5px; flex: 1 1 auto; } #jCard .acts .btn.pos { flex-basis: 100%; }
+
+@media (max-width: 340px) { .step { font-size: 9.5px; letter-spacing: -.03em; } }
+/* HP miring: kepala satu baris, kartu perjalanan utuh, tahap di sebelah kanannya */
+@media (max-height: 480px) and (min-width: 560px) {
+  .brand > *:not(.logo) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tab .long { display: none; } .tab .short { display: inline; }
+  #introTop { text-align: left; align-items: flex-start; } #introTop .q { font-size: 24px; margin: 0; text-align: left; } #hint { display: none; }
+  #jCard { top: 62px; width: 290px; max-height: calc(100% - 72px); padding: 10px 14px; gap: 5px; } #jCard h2 { font-size: 20px; } #jText, #jThink { font-size: 13px; line-height: 1.35; } #jCard .acts .btn { min-height: 42px; }
+  #journeyUI { max-width: none; padding-left: 312px; box-sizing: border-box; }
+}

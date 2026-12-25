@@ -497,3 +497,16 @@ body.w0, body.w7 { background: radial-gradient(90% 60% at 50% 0%, rgba(110, 130,
   .saring { flex-wrap: nowrap; overflow-x: auto; margin: 0 -18px; padding: 2px 34px 2px 18px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); } .saring::-webkit-scrollbar { display: none; } .saring .chip { flex: none; }
   .kepala-kamus.dialog { flex-direction: row; align-items: center; gap: 14px; } .kepala-kamus .bob svg { width: 62px; height: auto; } .kepala-kamus .lead { font-size: 15px; }
 }
+
+/* HP kecil dan HP miring */
+@media (max-width: 460px) { .info-kelas .lanjutan { display: none; } }
+@media (max-width: 380px) { .btn.arah { font-size: 14.5px; padding: 0 4px; white-space: nowrap; } }
+@media (max-width: 620px) and (max-height: 620px) { .barisan .ucap { display: none; } }
+@media (max-height: 480px) and (min-width: 560px) {
+  .fokus .wrap { gap: 8px; } .fokus .wrap h1 { font-size: 24px; }
+  .fokus.g-pabrik .ban { height: 112px; } .fokus.g-pabrik .ban-kartu { bottom: 40px; padding: 5px 10px; font-size: 13.5px; width: min(300px, 62%); } .fokus.g-pabrik .ban-sabuk { bottom: 8px; } .fokus.g-pabrik .ban + * { min-height: 20px !important; margin: 0; }
+  .fokus.g-fakta .kartu-fm { min-height: 104px; height: auto; font-size: 19px; padding: 12px 18px; }
+  .fokus.g-memori .kisi-memori { grid-template-columns: repeat(6, 1fr); gap: 8px; } .fokus.g-memori .kartu-memori { aspect-ratio: auto; width: 100%; height: clamp(98px, calc((100vh - 190px) / 2), 150px); }
+  .fokus.g-memori .kartu-memori .muka { font-size: 12px; padding: 5px; } .fokus.g-memori .kartu-memori .muka svg { height: 42px; width: auto; } .fokus.g-memori .kartu-memori .muka b { font-size: 13px; }
+}
+.info-kelas a { white-space: nowrap; } @media (max-width: 380px) { .info-kelas { font-size: 12.5px; padding-left: 12px; } }
