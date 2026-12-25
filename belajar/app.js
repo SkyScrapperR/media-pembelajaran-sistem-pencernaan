@@ -1175,7 +1175,7 @@
         if (!show) { el.style.display = 'none'; return; }
         v3.copy(g.anchor).project(camera);
         if (v3.z > 1 || Math.abs(v3.x) > 1.05 || Math.abs(v3.y) > 1.05) { el.style.display = 'none'; return; }
-        var x = (v3.x * 0.5 + 0.5) * W, y = (-v3.y * 0.5 + 0.5) * H, w = BY[id].n.length * 7.6 + 24, h = 21, x0 = x - 6, y0 = y - 9, xa = x, ya = y;
+        var x = (v3.x * 0.5 + 0.5) * W, y = (-v3.y * 0.5 + 0.5) * H, w = BY[id].n.length * 8.2 + 26, h = 23, x0 = x - 6, y0 = y - 9, xa = x, ya = y;
         /* label digeser ke tempat kosong terdekat; tempat terakhir didahulukan supaya tidak melompat-lompat */
         var pilihan = [g.utama, g.geser].concat(GESER_ID), ketemu = -1;
         for (var q = 0; q < pilihan.length && ketemu < 0; q++) {

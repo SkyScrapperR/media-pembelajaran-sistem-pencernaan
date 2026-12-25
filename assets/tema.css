@@ -510,3 +510,22 @@ body.w0, body.w7 { background: radial-gradient(90% 60% at 50% 0%, rgba(110, 130,
   .fokus.g-memori .kartu-memori .muka { font-size: 12px; padding: 5px; } .fokus.g-memori .kartu-memori .muka svg { height: 42px; width: auto; } .fokus.g-memori .kartu-memori .muka b { font-size: 13px; }
 }
 .info-kelas a { white-space: nowrap; } @media (max-width: 380px) { .info-kelas { font-size: 12.5px; padding-left: 12px; } }
+
+/* kartu berwarna: dasar biru tua yang bersih, warna di garis tepi dan cahaya di belakang tokoh */
+.alur a { background: radial-gradient(90px 80px at 50% 96px, rgba(var(--c), .26), transparent), linear-gradient(180deg, #22355a, #17233d); border-color: rgba(var(--c), .75); }
+.alur .kini a { background: radial-gradient(100px 90px at 50% 96px, rgba(255, 200, 87, .3), transparent), linear-gradient(180deg, #2a3f6b, #1a2847); }
+.kartu-game { background: linear-gradient(135deg, #24375e, #17233d 75%); border-color: color-mix(in srgb, var(--warna) 75%, transparent); }
+.kartu-game .kg-tokoh { background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--warna) 34%, transparent), transparent 72%), rgba(8, 14, 32, .45); }
+.node[class*=" w"] { background: radial-gradient(130px 110px at 46px 50%, rgba(var(--w), .24), transparent), linear-gradient(100deg, #24375e, #17233d 75%); border-color: rgba(var(--w), .7); }
+@media (max-width: 760px) {
+  .alur a { background: radial-gradient(90px 70px at calc(100% - 38px) 50%, rgba(var(--c), .26), transparent), linear-gradient(100deg, #22355a, #17233d); }
+  .alur .kini a { background: radial-gradient(100px 80px at calc(100% - 38px) 50%, rgba(255, 200, 87, .3), transparent), linear-gradient(100deg, #2a3f6b, #1a2847); }
+}
+/* pos, Cek Bekal, dan ujian lebih besar di laptop */
+@media (min-width: 900px) and (min-height: 600px) {
+  body.w-pos .wrap { width: min(880px, 100%); } body.w-pos .panel { padding: 26px 28px; } body.w-pos { font-size: 17px; }
+  .w-pos .card-big { min-height: 236px; font-size: 26px; } .w-pos .btn.arah { min-height: 64px; font-size: 19px; }
+  .w-pos .opt { padding: 16px 18px; font-size: 18px; } .w-pos .chip { min-height: 52px; padding: 0 20px; font-size: 17.5px; } .w-pos .dialog .ucap { font-size: 18px; } .w-pos .panel > .btn.primary { min-height: 54px; padding: 0 34px; font-size: 18px; }
+}
+/* semua kotak serumpun biru tua */
+@media screen { :root { --panel: #18243d; --panel-2: #24365a; --edge: rgba(170, 195, 255, .2); } .akun-kotak { background: #1a2743; } .popsuara { background: rgba(22, 33, 57, .97); } }

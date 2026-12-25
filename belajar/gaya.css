@@ -254,3 +254,10 @@ button:disabled { cursor: default; opacity: .55; }
   #jCard { top: 62px; width: 290px; max-height: calc(100% - 72px); padding: 10px 14px; gap: 5px; } #jCard h2 { font-size: 20px; } #jText, #jThink { font-size: 13px; line-height: 1.35; } #jCard .acts .btn { min-height: 42px; }
   #journeyUI { max-width: none; padding-left: 312px; box-sizing: border-box; }
 }
+
+/* tulisan kecil dibesarkan supaya nyaman dibaca anak SD */
+.lbl { font-size: 13px; } .sub { font-size: 12px; } .note { font-size: 14px; } .badge, .time { font-size: 13.5px; } .kicker { font-size: 12.5px; } .hnote { font-size: 13.5px; } .sederhana { font-size: 13px; }
+.step { font-size: 13px; min-height: 46px; } #jText, #jThink { font-size: 16px; } #journeyUI { max-width: 640px; }
+@media (max-width: 720px) { .step { font-size: 10.8px; letter-spacing: -.02em; min-height: 48px; line-height: 1.15; } #jText, #jThink { font-size: 14.5px; } .sederhana { font-size: 12.5px; } }
+@media (max-width: 340px) { .step { font-size: 10px; } }
+@media (max-height: 480px) and (min-width: 560px) { .step { font-size: 12px; min-height: 42px; } #jText, #jThink { font-size: 13.5px; } #journeyUI { max-width: none; } }
