@@ -10,7 +10,8 @@
   function tabel(kepala, baris) {
     return el('div', { 'class': 'scroll' }, el('table', {}, [el('thead', {}, el('tr', {}, kepala.map(function (h) { return el('th', { scope: 'col', text: h }); }))), el('tbody', {}, baris.map(function (r) { return el('tr', {}, r.map(function (c) { return el('td', {}, c instanceof Node ? c : String(c)); })); }))]));
   }
-  function bagian(judul, isi) { return el('section', { 'class': 'panel stack' }, [el('h2', { text: judul })].concat(isi)); }
+  function idBagian(judul) { return 'bg-' + judul.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, ''); }
+  function bagian(judul, isi) { return el('section', { 'class': 'panel stack', id: idBagian(judul) }, [el('h2', { text: judul })].concat(isi)); }
   function kunciUjian(q) {
     if (q.tipe === 'pg') { return q.opsi[q.kunci]; }
     if (q.tipe === 'pgk') { return q.kunci.map(function (o) { return q.opsi[o]; }).join('; '); }
@@ -42,13 +43,18 @@
       ])
     ]);
   }
+  function navigasi() {
+    return el('nav', { 'class': 'nav-guru noprint', 'aria-label': 'Bagian halaman guru' }, [['dasbor', 'Dasbor kelas'], ['identitas', 'Identitas'], ['kisi', 'Kisi-kisi'], ['kunci', 'Kunci jawaban'], ['pedoman', 'Penskoran']].map(function (n) {
+      return el('button', { type: 'button', text: n[1], onclick: function () { var t = document.querySelector('section[id^="bg-' + n[0] + '"]'); if (t) { scrollTo({ top: t.getBoundingClientRect().top + scrollY - 74, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } } });
+    }).concat(el('button', { 'class': 'cetak', type: 'button', text: 'Cetak atau simpan PDF', onclick: function () { window.print(); } })));
+  }
   function isi() {
     app.textContent = '';
     var no = 0;
-    app.appendChild(el('div', { 'class': 'wrap', style: 'width:min(1040px,100%)' }, [
+    app.appendChild(el('div', { 'class': 'wrap', style: 'width:min(1200px,100%)' }, [
       JP.kepala('asesmen'),
-      el('header', { 'class': 'stack' }, [el('p', { 'class': 'kicker', text: 'Halaman guru' }), el('h1', { text: 'Kisi-kisi, kunci, dan rekap asesmen' }),
-        el('div', { 'class': 'row noprint' }, el('button', { 'class': 'btn small teal', type: 'button', text: 'Cetak atau simpan PDF', onclick: function () { window.print(); } }))]),
+      el('header', { 'class': 'stack' }, [el('p', { 'class': 'kicker', text: 'Halaman guru' }), el('h1', { text: 'Ruang Guru' }), el('p', { 'class': 'lead', text: 'Hasil belajar siswa, kisi-kisi, kunci jawaban, dan pedoman penskoran.' })]),
+      navigasi(),
       dasbor(),
       bagian('Identitas asesmen', [tabel(['Komponen', 'Keterangan'], S.IDENTITAS), el('h3', { text: 'Tujuan pembelajaran' }), el('ol', { style: 'margin:0;padding-left:20px' }, S.TP.map(function (t) { return el('li', { text: t }); }))]),
       bagian('Kisi-kisi asesmen diagnostik (Cek Bekal)', [
@@ -148,7 +154,7 @@
       ]),
       daftar.length ? tabel(['Kelas', 'Nama', 'Cek Bekal', 'Bintang pos', 'Ujian pertama', 'Ujian terbaik', 'Predikat', 'Coba', 'Terakhir aktif', 'Kelola'], daftar.map(function (x) {
         var b = bintangSiswa(x), u = x.data.ujian, dg = x.data.diag;
-        var kelola = el('span', { 'class': 'row noprint', style: 'gap:6px' }, [
+        var kelola = el('span', { 'class': 'row noprint kelola' }, [
           el('button', { 'class': 'btn small', type: 'button', text: x.terkunci ? 'Buka kunci' : 'Atur ulang gambar', title: 'Siswa memilih dua gambar rahasia baru saat masuk berikutnya', onclick: function () { if (confirm('Atur ulang gambar rahasia ' + x.nama + ' (kelas ' + x.kelas + ')? Saat masuk berikutnya ia memilih dua gambar baru. Nilainya tidak berubah.')) { aksiGuru({ aksi: 'guru-reset', kelas: x.kelas, slug: x.slug }, 'Gambar rahasia ' + x.nama + ' diatur ulang.'); } } }),
           el('button', { 'class': 'btn small', type: 'button', text: 'Hapus', onclick: function () { if (confirm('Hapus ' + x.nama + ' (kelas ' + x.kelas + ') beserta semua hasilnya? Tindakan ini tidak bisa dibatalkan.')) { aksiGuru({ aksi: 'guru-hapus', kelas: x.kelas, slug: x.slug }, x.nama + ' dihapus.'); } } })
         ]);

@@ -758,6 +758,7 @@
   });
   function markActive() {
     ORGANS.forEach(function (o) { chipBtns[o.id].setAttribute('aria-pressed', sel === o.id ? 'true' : 'false'); ORG[o.id].el.classList.toggle('on', sel === o.id); });
+    var b = chipBtns[sel]; if (b && chipsEl.scrollWidth > chipsEl.clientWidth) { chipsEl.scrollTo({ left: b.offsetLeft - (chipsEl.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); }
   }
   function infoText(o) { return o.n + '. ' + o.facts.join(' ') + ' Fakta seru: ' + o.wow; }
   function showInfo(id) {
@@ -1171,6 +1172,7 @@
         var g = ORG[id], el = g.el;
         var show = labelsOn && (mode === 'explore' || g.opGoal > 0.3) && g.op > 0.3;
         if (mode === 'journey' && !J.started) { show = labelsOn; }
+        if (mode === 'journey' && J.started && !J.done && STAGES[J.stage].id === id) { show = false; } /* namanya sudah ada di kartu */
         g.garis.style.display = 'none';
         if (!show) { el.style.display = 'none'; return; }
         v3.copy(g.anchor).project(camera);

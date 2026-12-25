@@ -22,7 +22,7 @@
     var draf = bacaDraf(), no = JP.posBerikut(), jml = 0;
     for (var n = 1; n <= 6; n++) { if (JP.data.pos[n] && JP.data.pos[n].bintang > 0) { jml++; } }
     bingkai([el('section', { 'class': 'panel stack', style: 'align-items:center;text-align:center' }, [
-      el('div', { 'class': 'bob' }, JP.nasi(120, 'tawa')),
+      el('div', { 'class': 'bob' }, JP.nasi(96, 'tawa')),
       el('p', { 'class': 'kicker', text: 'Langkah 5 dari 5' }),
       el('h1', { text: 'Ujian Akhir Penjelajah' }),
       no && !draf ? el('div', { 'class': 'fb stack', style: 'gap:8px;width:100%' }, [el('b', { text: 'Pos Pemeriksaan belum selesai (' + jml + ' dari 6).' }), el('span', { text: 'Sebaiknya selesaikan dulu supaya kamu lebih siap.' }), el('a', { 'class': 'btn primary', style: 'justify-content:center', href: 'pos.html?pos=' + no, text: 'Kerjakan Pos ' + no + ' dulu' })]) : null,
@@ -77,7 +77,7 @@
     urut: function (s, segar) {
       var a = jawab[i];
       return el('div', { 'class': 'stack', style: 'gap:8px' }, [el('p', { 'class': 'small muted', text: 'Ketuk nama organ sesuai urutan. Ketuk kotak yang sudah terisi untuk membatalkannya.' }),
-        el('ol', { 'class': 'stack', style: 'margin:0;padding:0;list-style:none;gap:6px' }, s.q.urutan.map(function (_, k) {
+        el('ol', { 'class': 'kotak-urut' }, s.q.urutan.map(function (_, k) {
           return el('li', {}, el('button', { 'class': 'slot' + (a[k] ? ' fill' : k === a.length ? ' next' : ''), type: 'button', style: 'width:100%;background:' + (a[k] ? '' : 'transparent'), disabled: !a[k], 'aria-label': a[k] ? 'Batalkan ' + a[k] : 'Posisi ' + (k + 1) + ' kosong', onclick: function () { a.splice(k); segar(); } }, [el('span', { 'class': 'n', text: String(k + 1) }), a[k] || '']));
         })),
         el('div', { 'class': 'chips' }, s.keping.map(function (nm) { return el('button', { 'class': 'chip', type: 'button', disabled: a.indexOf(nm) >= 0, text: nm, onclick: function () { JP.bunyi.ketuk(); a.push(nm); segar(); } }); }))]);

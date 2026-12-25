@@ -244,3 +244,15 @@ button:disabled { cursor: default; opacity: .55; }
 
 .steps { background: #101e26; padding: 4px; border-radius: 16px; } .step { background: #1a2d37; }
 #jCard .acts { gap: 6px; } #jCard .acts .btn { padding: 0 11px; font-size: 14.5px; flex: 1 1 auto; } #jCard .acts .btn.pos { flex-basis: 100%; }
+
+/* warna halaman 3D disamakan dengan halaman lain: biru tua */
+:root { --panel: rgba(24, 36, 61, .9); --edge: rgba(170, 195, 255, .2); --muted: #a9bad3; --dark: #14203a; }
+body { background: #1a2943; }
+#app { background: radial-gradient(ellipse 75% 65% at 50% 40%, #31517f 0%, #1b2c4b 50%, #0f1830 100%); }
+.spot { background: radial-gradient(ellipse 30% 45% at 50% 45%, rgba(130, 200, 255, .15) 0%, rgba(130, 200, 255, 0) 70%); }
+.sheetBox { background: #1a2743; } .posBox { background: #182940; } .vpanel select option { background: #14203a; }
+#exploreTop .btn { background: #18243d; } #exploreTop .btn[aria-pressed="true"] { background: #1d4a63; }
+.steps { background: #111b31; } .step { background: #1e2d4d; }
+/* kartu organ: utuh di laptop, dan tombolnya selalu terlihat */
+@media (min-width: 721px) { #info { top: 76px; width: 384px; max-height: calc(100% - 160px); } }
+#info .acts { position: sticky; bottom: -16px; margin: 0 -18px -16px; padding: 10px 18px 14px; background: linear-gradient(180deg, transparent, #18243d 26%); }

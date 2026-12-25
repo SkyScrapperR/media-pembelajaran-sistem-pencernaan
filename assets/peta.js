@@ -29,10 +29,10 @@
   function blob(g, d, col) { g.appendChild(s('path', { d: d, fill: col, stroke: LINE, 'stroke-width': 2.6, 'stroke-linejoin': 'round', 'class': 'ol' })); }
   function sosok(svg) {
     var f = s('g', { 'aria-hidden': 'true' });
-    f.appendChild(s('path', { d: P.TORSO, fill: '#2f4a53', stroke: '#6fd6cf', 'stroke-width': 2, 'stroke-opacity': 0.55 }));
-    f.appendChild(s('rect', { x: 142, y: 118, width: 36, height: 48, fill: '#2f4a53' }));
-    f.appendChild(s('path', { d: P.HEAD, fill: '#2f4a53', stroke: '#6fd6cf', 'stroke-width': 2, 'stroke-opacity': 0.55 }));
-    f.appendChild(s('path', { d: P.HAIR, fill: '#1b2d33' }));
+    f.appendChild(s('path', { d: P.TORSO, fill: '#34507f', stroke: '#8fc4ff', 'stroke-width': 2, 'stroke-opacity': 0.6 }));
+    f.appendChild(s('rect', { x: 142, y: 118, width: 36, height: 48, fill: '#34507f' }));
+    f.appendChild(s('path', { d: P.HEAD, fill: '#34507f', stroke: '#8fc4ff', 'stroke-width': 2, 'stroke-opacity': 0.6 }));
+    f.appendChild(s('path', { d: P.HAIR, fill: '#141d35' }));
     f.appendChild(s('ellipse', { cx: 143, cy: 86, rx: 4, ry: 5.5, fill: '#0c1a1f' })); f.appendChild(s('ellipse', { cx: 177, cy: 86, rx: 4, ry: 5.5, fill: '#0c1a1f' }));
     svg.appendChild(f);
   }
