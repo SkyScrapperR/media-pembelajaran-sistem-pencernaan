@@ -523,3 +523,10 @@ body.w0, body.w7 { background: radial-gradient(90% 60% at 50% 0%, rgba(110, 130,
 @media (max-width: 620px) { .panggung { padding-bottom: 62px; } .identitas { flex-direction: column; align-items: center; font-size: 13.5px; } .jendela-tentang .tentang { padding: 14px 12px 16px; } .info-menu { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } .info-menu .tujuan { padding: 4px 8px; line-height: 1.2; } }
 @media (max-height: 480px) { .identitas { display: none; } .panggung { padding-bottom: 26px; } }
 @media screen { .parade { background: rgba(24, 36, 61, .8); } }
+.isi-tentang ul.materi { list-style: none; padding: 0; gap: 10px; }
+.materi li { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 14px; border-radius: 16px; background: rgba(170, 195, 255, .08); }
+.materi .mt { display: grid; place-items: center; } .materi .mt svg { height: 48px; width: auto; display: block; }
+.materi b { display: block; font-family: var(--font-display); font-size: 18px; line-height: 1.25; } .materi li span span { line-height: 1.4; font-size: 15.5px; color: #d5e2f0; }
+.aksi-tentang { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; } .isi-tentang ul + p { margin-top: 4px; }
+.untuk-guru { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; padding: 0 20px; border-radius: 999px; border: 1.5px solid rgba(170, 195, 255, .4); background: rgba(24, 36, 61, .75); color: #fff; font-size: 14.5px; font-weight: 600; text-decoration: none; }
+@media (max-width: 620px) { .isi-lainnya .alat { display: grid; grid-template-columns: 1fr 1fr; } .isi-lainnya .alat .btn { padding: 6px 10px; line-height: 1.2; font-size: 14.5px; } .isi-lainnya { gap: 10px; } .materi li { grid-template-columns: 46px minmax(0, 1fr); padding: 10px 12px; gap: 10px; } .materi .mt svg { height: 40px; } }

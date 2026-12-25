@@ -74,13 +74,21 @@
     ]],
     ['materi', 'Materi', [
       el('h3', { text: 'Yang akan kamu pelajari' }),
-      daftar(['<b>Saluran pencernaan:</b> mulut, kerongkongan, lambung, usus halus, usus besar, rektum dan anus.', '<b>Organ tambahan:</b> hati, kantong empedu, dan pankreas. Makanan tidak melewatinya, tetapi ketiganya membantu pencernaan.', '<b>Jenis pencernaan:</b> mekanik dengan gerakan, dan kimiawi dengan bantuan enzim.', '<b>Perjalanan makanan:</b> dari mulut sampai anus dalam enam tahap.', '<b>Menjaga kesehatan pencernaan:</b> makan berserat, cukup minum air putih, dan mencuci tangan.']),
-      el('p', {}, ['Ada istilah yang sulit? Cari di ', el('a', { href: 'kamus/', text: 'Kamus Pencernaan' }), '.'])
+      el('ul', { 'class': 'materi' }, [
+        ['kero', 'Saluran pencernaan', 'Mulut, kerongkongan, lambung, usus halus, usus besar, rektum dan anus.'],
+        ['tiha', 'Organ tambahan', 'Hati, kantong empedu, dan pankreas. Makanan tidak melewatinya, tetapi ketiganya membantu pencernaan.'],
+        ['gigo', 'Jenis pencernaan', 'Mekanik dengan gerakan, dan kimiawi dengan bantuan enzim.'],
+        ['nasi', 'Perjalanan makanan', 'Dari mulut sampai anus dalam enam tahap.'],
+        ['kolo', 'Menjaga kesehatan pencernaan', 'Makan berserat, cukup minum air putih, dan mencuci tangan.']
+      ].map(function (m) { return el('li', {}, [el('span', { 'class': 'mt', 'aria-hidden': 'true' }, JP.tokoh(m[0], 46, 'senang')), el('span', {}, [el('b', { text: m[1] }), el('span', { text: m[2] })])]); })),
+      el('p', { 'class': 'aksi-tentang' }, [el('a', { 'class': 'lanjut-alur', href: 'belajar/', text: 'Buka materi 3D →' }), el('a', { href: 'kamus/', text: 'Cari istilah di Kamus Pencernaan' })])
     ]],
     ['petunjuk', 'Petunjuk', [
       el('h3', { text: 'Cara memakai media ini' }),
       daftar(['Ketuk <b>Mulai Belajar</b>, lalu pilih belajar di kelas atau sendiri.', 'Baca <b>Tujuan Pembelajaran</b>.', 'Kerjakan <b>Cek Bekal</b> untuk mengetahui apa yang sudah kamu pahami.', 'Buka <b>Belajar</b>. Putar tubuh 3D, ketuk organnya, lalu ikuti Perjalanan Nasi.', 'Selesaikan enam <b>Pos Pemeriksaan</b> dan kumpulkan bintangnya.', 'Kerjakan <b>Ujian Akhir</b> dan lihat pembahasannya.', 'Mau bersantai? Main di <b>Arena Si Nasi</b>. Arena tidak dinilai.'], 'ol'),
-      el('p', { text: 'Langkah berikutnya selalu berwarna kuning di Alur belajarmu. Kalau belajar di kelas, masuk kelas dulu supaya hasilmu terkirim ke guru.' })
+      el('p', { text: 'Langkah berikutnya selalu berwarna kuning di Alur belajarmu. Kalau belajar di kelas, masuk kelas dulu supaya hasilmu terkirim ke guru.' }),
+      el('h3', { text: 'Cara penilaian' }),
+      daftar(['<b>Cek Bekal:</b> tidak dinilai. Gunanya untuk mengetahui bekal awalmu.', '<b>Pos Pemeriksaan:</b> makin tepat jawabanmu, makin banyak bintangnya, paling banyak 3. Kamu boleh mengulang.', '<b>Ujian Akhir:</b> nilai 0 sampai 100. Nilai ' + JP_SOAL.KKTP + ' ke atas berarti tuntas dan mendapat sertifikat.'])
     ]],
     ['sumber', 'Sumber dan Pengembang', [
       el('h3', { text: 'Sumber materi' }),
@@ -250,7 +258,7 @@
     lainnya,
     el('footer', { 'class': 'stack small', style: 'gap:4px;color:#b9cdd2;margin-top:auto' }, [
       el('p', { text: 'Dikembangkan oleh I Wayan Bagus Somabawa · PGSD Universitas Pendidikan Ganesha' }),
-      el('p', {}, el('a', { href: 'asesmen/guru.html', text: 'Halaman guru' }))
+      el('p', {}, el('a', { 'class': 'untuk-guru', href: 'asesmen/guru.html', text: 'Untuk guru: dasbor kelas' }))
     ])
   ].forEach(function (x) { isiMenu.appendChild(x); });
   addEventListener('popstate', tampil);
