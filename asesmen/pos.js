@@ -87,7 +87,7 @@
         var k = kartu[i], dijawab = false, sx = 0, dx = 0, seret = false;
         var kotak = el('div', { 'class': 'card-big pop', text: k.t });
         var fb = el('div', { hidden: true });
-        var tb = [el('button', { 'class': 'btn teal', type: 'button', text: '← ' + pos.kiri, onclick: function () { putus('kiri'); } }), el('button', { 'class': 'btn', type: 'button', style: 'border-color:var(--sun);color:var(--sun)', text: pos.kanan + ' →', onclick: function () { putus('kanan'); } })];
+        var tb = [el('button', { 'class': 'btn teal arah', type: 'button', text: '← ' + pos.kiri, onclick: function () { putus('kiri'); } }), el('button', { 'class': 'btn arah', type: 'button', style: 'border-color:var(--sun);color:var(--sun)', text: pos.kanan + ' →', onclick: function () { putus('kanan'); } })];
         function putus(arah) {
           if (dijawab) { return; } dijawab = true;
           var ok = k.k === arah; JP.bunyi.wus(); if (ok) { benar++; info.lastChild.textContent = 'Tepat: ' + benar; runtun++; if (runtun >= 3) { JP.bunyi.kombo(runtun); } else { JP.bunyi.benar(); } } else { runtun = 0; JP.bunyi.salah(); }
@@ -106,7 +106,6 @@
         kotak.addEventListener('pointerup', lepas); kotak.addEventListener('pointercancel', lepas);
         arena.textContent = '';
         var info = hud('Kartu ' + (i + 1) + ' dari ' + kartu.length, 'Tepat: ' + benar); arena.appendChild(info);
-        arena.appendChild(el('div', { 'class': 'row small', style: 'justify-content:space-between;font-weight:600' }, [el('span', { style: 'color:var(--teal)', text: '← ' + pos.kiri }), el('span', { style: 'color:var(--sun)', text: pos.kanan + ' →' })]));
         arena.appendChild(el('div', { style: 'overflow:hidden;padding:6px 0' }, kotak));
         arena.appendChild(el('div', { 'class': 'row', style: 'justify-content:space-between' }, tb));
         arena.appendChild(fb);

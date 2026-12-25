@@ -37,7 +37,7 @@
     var g = c.getContext('2d'), W, H, diam = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     /* beranda memakai latar yang lebih hidup: cahaya sewarna tiga pintu, jalur pencernaan yang berkelok, dan jonjot usus di bawah */
     var beranda = document.documentElement.getAttribute('data-latar') === 'beranda';
-    var warna = beranda ? ['255,106,77', '63,198,189', '143,107,255', '255,200,87'] : ['111,214,207', '255,106,77', '255,200,87', '120,140,255'], gumpal = [], butir = [], i;
+    var warna = beranda ? ['63,198,189', '143,107,255', '80,150,255', '226,92,170'] : ['63,198,189', '96,120,255', '70,165,225', '140,110,250'], gumpal = [], butir = [], i;
     for (i = 0; i < 7; i++) { gumpal.push({ x: Math.random(), y: Math.random(), r: 0.22 + Math.random() * 0.22, vx: (Math.random() - 0.5) * (beranda ? 0.03 : 0.012), vy: (Math.random() - 0.5) * (beranda ? 0.03 : 0.012), c: warna[i % warna.length], a: (0.10 + Math.random() * 0.08) * (beranda ? 1.5 : 1) }); }
     for (i = 0; i < 34; i++) { butir.push({ x: Math.random(), y: Math.random(), r: 2 + Math.random() * 7, v: 0.012 + Math.random() * 0.03, f: Math.random() * 6.28, c: warna[i % 3] }); }
     /* jalur pencernaan: kurva halus dari atas ke bawah layar, disimpan dalam koordinat 0..1 */

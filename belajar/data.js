@@ -6,7 +6,7 @@
       facts: ['Gigi seri memotong, gigi taring merobek, dan gigi geraham menghaluskan makanan.', 'Lidah mengaduk makanan, mengecap rasa, dan membantu menelan.', 'Air liur membasahi makanan. Enzim ptialin di dalamnya mengubah zat tepung menjadi gula.'],
       wow: 'Kunyah nasi lama-lama, rasanya jadi agak manis. Itu tanda enzim ptialin sedang bekerja!',
       think: 'Apa jadinya kalau kita menelan nasi tanpa mengunyahnya?' },
-    { id: 'kerongkongan', n: 'Kerongkongan', aka: 'esofagus', col: '#f0a050', kind: 'saluran', no: 2, jenis: 'Tidak terjadi pencernaan', anchor: [0, 5.0, -0.32],
+    { id: 'kerongkongan', n: 'Kerongkongan', aka: 'esofagus', col: '#f0a050', kind: 'saluran', no: 2, jenis: 'Gerakan mekanik (peristaltik)', anchor: [0, 5.0, -0.32],
       facts: ['Saluran berotot yang menghubungkan mulut dengan lambung, panjangnya sekitar 25 cm pada orang dewasa.', 'Makanan didorong ke bawah oleh gerak peristaltik, yaitu otot yang meremas bergantian seperti memeras pasta gigi.', 'Saat menelan, epiglotis menutup jalan napas supaya makanan tidak masuk ke paru-paru.'],
       wow: 'Berkat gerak peristaltik, astronaut tetap bisa menelan makanan di luar angkasa.',
       think: 'Mengapa kita bisa tersedak kalau makan sambil berbicara?' },

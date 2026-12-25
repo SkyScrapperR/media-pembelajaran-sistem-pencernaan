@@ -71,6 +71,9 @@ Dengan `manifest.webmanifest`, situs dapat dipasang ke layar utama HP atau lapto
 Setiap halaman hanya memuat file yang dibutuhkannya. Mesin 3D (three.js) hanya dimuat di `/belajar/`.
 Pos Pemeriksaan juga dapat dibuka dari dalam Perjalanan Nasi dan baru dimuat saat tombolnya ditekan.
 
+Mesin 3D (three.js r128, lisensi MIT) serta huruf Fredoka dan Lexend (SIL Open Font License 1.1) disimpan di `assets/pustaka/`,
+jadi situs tidak bergantung pada situs lain.
+
 ## Menjalankan
 
 Situs ini HTML, CSS, dan JavaScript biasa tanpa proses build. Jalankan server statis di folder ini, misalnya:

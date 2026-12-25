@@ -8,7 +8,7 @@
   var daftar = el('div', { 'class': 'kamus' }), hitung = el('p', { 'class': 'small muted', 'aria-live': 'polite' });
   var input = el('input', { type: 'text', placeholder: 'Cari istilah, misalnya enzim', 'aria-label': 'Cari istilah', autocomplete: 'off', style: 'max-width:none' });
   input.addEventListener('input', function () { cari = input.value.trim().toLowerCase(); gambar(); });
-  var saring = el('div', { 'class': 'chips', role: 'group', 'aria-label': 'Saring kategori' });
+  var saring = el('div', { 'class': 'chips saring', role: 'group', 'aria-label': 'Saring kategori' });
   function gambar() {
     saring.textContent = '';
     kategori.forEach(function (k) { saring.appendChild(el('button', { 'class': 'chip' + (k === pilih ? ' pick' : ''), type: 'button', 'aria-pressed': k === pilih ? 'true' : 'false', text: k, onclick: function () { pilih = k; JP.bunyi.ketuk(); gambar(); } })); });
@@ -28,7 +28,7 @@
   }
   app.appendChild(el('div', { 'class': 'wrap' }, [
     JP.kepala('kamus'),
-    el('section', { 'class': 'dialog' }, [el('div', { 'class': 'bob' }, JP.nasi(96, 'pikir')), el('div', { 'class': 'stack', style: 'flex:1;gap:6px' }, [
+    el('section', { 'class': 'dialog kepala-kamus' }, [el('div', { 'class': 'bob' }, JP.nasi(96, 'pikir')), el('div', { 'class': 'stack', style: 'flex:1;gap:6px' }, [
       el('p', { 'class': 'kicker', text: 'Kamus Pencernaan' }), el('h1', { text: 'Apa artinya, ya?' }),
       el('p', { 'class': 'lead', text: 'Ada ' + K.length + ' istilah tentang sistem pencernaan. Cari katanya, baca artinya, atau dengarkan.' })
     ])]),

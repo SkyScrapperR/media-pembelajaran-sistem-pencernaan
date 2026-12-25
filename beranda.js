@@ -23,7 +23,7 @@
     ]);
   }
   /* alat tambahan: kamus, simpan untuk dipakai tanpa internet, dan pasang sebagai aplikasi */
-  var tOffline = el('button', { 'class': 'btn', type: 'button', text: 'Simpan untuk tanpa internet', onclick: simpanOffline });
+  var tOffline = el('button', { 'class': 'btn', type: 'button', text: 'Simpan untuk tanpa internet (sekitar 22 MB)', onclick: simpanOffline });
   var tPasang = el('button', { 'class': 'btn', type: 'button', hidden: true, text: 'Pasang sebagai aplikasi' });
   var alat = el('div', { 'class': 'alat' }, [el('a', { 'class': 'btn', href: 'kamus/', text: 'Kamus Pencernaan' }), tOffline, tPasang]);
   if (!('caches' in window) || !('serviceWorker' in navigator)) { tOffline.hidden = true; }
@@ -35,7 +35,7 @@
   function simpanOffline() {
     if (tOffline.disabled) { return; }
     tOffline.disabled = true; JP.bunyi.ketuk();
-    var daftar = ['./', 'belajar/', 'asesmen/', 'kamus/', 'asesmen/cek-bekal.html', 'asesmen/pos.html', 'asesmen/ujian.html', 'asesmen/bonus.html', 'asesmen/guru.html', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'];
+    var daftar = ['./', 'belajar/', 'asesmen/', 'kamus/', 'asesmen/cek-bekal.html', 'asesmen/pos.html', 'asesmen/ujian.html', 'asesmen/bonus.html', 'asesmen/guru.html', 'assets/pustaka/three.min.js'];
     function ambil(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
     var folder = ['audio/', 'audio/asesmen/', 'audio/gadis/', 'audio/asesmen/gadis/'];
     Promise.all(folder.map(function (f) { return ambil(f + 'manifest.json'); })).then(function (m) {
@@ -79,12 +79,13 @@
     ]],
     ['petunjuk', 'Petunjuk', [
       el('h3', { text: 'Cara memakai media ini' }),
-      daftar(['Kerjakan <b>Cek Bekal</b> untuk mengetahui apa yang sudah kamu pahami.', 'Buka <b>Belajar</b>. Putar tubuh 3D, ketuk organnya, lalu ikuti Perjalanan Nasi.', 'Selesaikan enam <b>Pos Pemeriksaan</b> dan kumpulkan bintangnya.', 'Kerjakan <b>Ujian Akhir</b> dan lihat pembahasannya.', 'Mau bersantai? Main di <b>Arena Si Nasi</b>. Arena tidak dinilai.'], 'ol'),
-      el('p', { text: 'Belajar di kelas? Masuk kelas dulu di halaman Asesmen supaya hasilmu terkirim ke guru.' })
+      daftar(['Ketuk <b>Mulai Belajar</b>, lalu pilih belajar di kelas atau sendiri.', 'Baca <b>Tujuan Pembelajaran</b>.', 'Kerjakan <b>Cek Bekal</b> untuk mengetahui apa yang sudah kamu pahami.', 'Buka <b>Belajar</b>. Putar tubuh 3D, ketuk organnya, lalu ikuti Perjalanan Nasi.', 'Selesaikan enam <b>Pos Pemeriksaan</b> dan kumpulkan bintangnya.', 'Kerjakan <b>Ujian Akhir</b> dan lihat pembahasannya.', 'Mau bersantai? Main di <b>Arena Si Nasi</b>. Arena tidak dinilai.'], 'ol'),
+      el('p', { text: 'Langkah berikutnya selalu berwarna kuning di Alur belajarmu. Kalau belajar di kelas, masuk kelas dulu supaya hasilmu terkirim ke guru.' })
     ]],
     ['sumber', 'Sumber dan Pengembang', [
       el('h3', { text: 'Sumber materi' }),
       el('p', { html: 'Ghaniem, A. F., Rasa, A. A., Oktora, A. H., &amp; Yasella, M. (2021). <i>Ilmu Pengetahuan Alam dan Sosial untuk SD Kelas V</i>. Jakarta: Pusat Perbukuan, BSKAP, Kemendikbudristek. Bab 5.' }),
+      el('p', { html: 'Rujukan pemeriksaan: National Institute of Diabetes and Digestive and Kidney Diseases (2017). <i>Your Digestive System &amp; How It Works</i>. niddk.nih.gov.' }),
       el('h3', { text: 'Data siswa' }),
       el('p', { text: 'Tanpa masuk kelas, hasil belajar hanya tersimpan di perangkat ini. Kalau masuk kelas, nama yang diketik, kelas, dan hasil belajar disimpan di server. Guru bisa melihat semuanya, sedangkan teman sekelas hanya melihat nama, bintang, dan tingkat. Web ini tidak meminta alamat, nomor telepon, atau foto. Untuk menghapus data, minta kepada guru.' }),
       el('h3', { text: 'Pengembang' }),
@@ -115,6 +116,9 @@
   var alur = el('section', { 'class': 'alur', 'aria-labelledby': 'judul-alur' }), kelasKu = el('div', { 'class': 'kelas-ku' });
   var muatAwal = true;
   function gambarAlur() {
+    /* centang langkah 1 dan 3 baru dicatat sejak versi ini; siswa yang sudah maju sebelumnya tidak disuruh mengulang */
+    var RILIS = '2026-12-23T01:11', lama = (d.diag && d.diag.waktu < RILIS ? 1 : 0) | (d.ujian && d.ujian.waktu < RILIS ? 3 : 0);
+    if ((d.jejak | lama) !== d.jejak) { d.jejak |= lama; JP.simpan(); }
     var jml = 0, no = JP.posBerikut(); Object.keys(d.pos).forEach(function (k) { if (d.pos[k].bintang > 0) { jml++; } });
     var L = [
       ['Kenali Tujuan', 'Baca apa yang akan kamu pelajari.', '#tentang', d.jejak & 1],
@@ -145,24 +149,36 @@
     var akun = JP.akun.info; kelasKu.textContent = '';
     kelasKu.appendChild(el('span', { text: akun ? akun.nama + ' · Kelas ' + akun.kelas : 'Belajar di kelas?' }));
     if (!akun) { kelasKu.appendChild(el('button', { type: 'button', text: 'Masuk kelas', onclick: function () { JP.akun.buka(); } })); }
+    else { kelasKu.appendChild(el('button', { 'class': 'ganti', type: 'button', text: 'Bukan kamu? Ganti siswa', onclick: function () { if (confirm('Keluar dari akun ' + akun.nama + '? Hasilnya tersimpan di kelas.')) { gantiSiswa(); } } })); }
     tMulai.textContent = d.jejak || d.diag || jml || d.ujian ? 'Lanjut Belajar' : 'Mulai Belajar';
+  }
+  function gantiSiswa(lanjut) { JP.akun.keluar().then(function () { if (!JP.akun.info) { JP.akun.buka(lanjut); } }); }
+  function ingat(k) { try { sessionStorage.setItem(k, '1'); } catch (e) { /* abaikan */ } }
+  function diingat(k) { try { return sessionStorage.getItem(k) === '1'; } catch (e) { return false; } }
+  /* jendela tanya dengan dua pilihan besar */
+  function tanya(judul, ket, pilihan) {
+    var tombol = pilihan.map(function (p, i) { return el('button', { 'class': 'btn' + (i ? '' : ' primary'), type: 'button', text: p[0], onclick: function () { tutup(); p[1](); } }); });
+    var latar = el('div', { 'class': 'akun-latar' }, el('div', { 'class': 'akun-kotak panel stack tanya-kelas', role: 'dialog', 'aria-modal': 'true', 'aria-label': judul }, [JP.nasi(84), el('h2', { text: judul })].concat(tombol, el('p', { 'class': 'small muted', text: ket }))));
+    function tutup() { latar.remove(); removeEventListener('keydown', esc); }
+    function esc(e) { if (e.key === 'Escape') { tutup(); tMulai.focus(); } }
+    JP.bunyi.ketuk(); latar.addEventListener('pointerdown', function (e) { if (e.target === latar) { tutup(); } });
+    addEventListener('keydown', esc); document.body.appendChild(latar); tombol[0].focus();
   }
   /* sebelum mulai: siswa di kelas masuk dulu supaya hasilnya sampai ke guru; ditanya sekali tiap kunjungan */
   function mulaiBelajar() {
-    var sendiri = false; try { sendiri = sessionStorage.getItem('jp-sendiri') === '1'; } catch (e) { /* abaikan */ }
+    var akun = JP.akun.info;
     function masuk() { JP.bunyi.menang(); JP.konfeti(50); keMenu(); }
-    if (JP.akun.info || sendiri) { masuk(); return; }
-    JP.bunyi.ketuk();
-    function tutup() { latar.remove(); removeEventListener('keydown', esc); }
-    function esc(e) { if (e.key === 'Escape') { tutup(); tMulai.focus(); } }
-    var tKelas = el('button', { 'class': 'btn primary', type: 'button', text: 'Di kelas bersama guru', onclick: function () { tutup(); JP.akun.buka(masuk); } });
-    var latar = el('div', { 'class': 'akun-latar' }, el('div', { 'class': 'akun-kotak panel stack tanya-kelas', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Kamu belajar di mana?' }, [
-      JP.nasi(84), el('h2', { text: 'Kamu belajar di mana?' }), tKelas,
-      el('button', { 'class': 'btn', type: 'button', text: 'Sendiri', onclick: function () { try { sessionStorage.setItem('jp-sendiri', '1'); } catch (e) { /* abaikan */ } tutup(); masuk(); } }),
-      el('p', { 'class': 'small muted', text: 'Kalau di kelas, kamu masuk dulu supaya hasilmu sampai ke guru.' })
-    ]));
-    latar.addEventListener('pointerdown', function (e) { if (e.target === latar) { tutup(); } });
-    addEventListener('keydown', esc); document.body.appendChild(latar); tKelas.focus();
+    function sendiri() { ingat('jp-sendiri'); masuk(); }
+    if (akun) {
+      if (diingat('jp-ya')) { masuk(); return; }
+      tanya('Kamu ' + akun.nama + '?', 'Kelas ' + akun.kelas + '. Hasil belajarmu akan masuk ke akun ini.', [['Ya, lanjut', function () { ingat('jp-ya'); masuk(); }], ['Bukan, ganti siswa', function () { gantiSiswa(function () { ingat('jp-ya'); masuk(); }); }]]);
+      return;
+    }
+    if (diingat('jp-sendiri')) { masuk(); return; }
+    tanya('Kamu belajar di mana?', 'Kalau di kelas, kamu masuk dulu supaya hasilmu sampai ke guru.', [['Di kelas bersama guru', function () { JP.akun.buka(function () { ingat('jp-ya'); masuk(); }); }], ['Sendiri', function () {
+      if (!JP.akun.adaHasilTamu()) { sendiri(); return; }
+      tanya('Lanjutkan yang tadi?', 'Kalau mulai baru, hasil belajar tanpa nama di perangkat ini dihapus.', [['Ya, lanjutkan', sendiri], ['Mulai baru', function () { d.riwayat.forEach(function (r) { if (r.nama === 'Tanpa nama') { r.nama = 'Tamu sebelumnya'; } }); JP.gantiPemain(); gambarAlur(); sendiri(); }]]);
+    }]]);
   }
   var tMulai = el('button', { 'class': 'mulai', type: 'button', onclick: mulaiBelajar });
   document.addEventListener('jp-sinkron', gambarAlur);

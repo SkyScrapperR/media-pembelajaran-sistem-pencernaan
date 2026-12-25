@@ -14,6 +14,8 @@
       return r.json().then(function (j) { if (!j.ok) { var e = new Error(j.pesan || 'Gagal'); e.kode = j.kode || 'server'; throw e; } return j; }, function () { var e = new Error('Server sedang bermasalah. Coba lagi sebentar.'); e.kode = 'server'; throw e; });
     });
   }
+  /* hasil yang dibuat tanpa masuk kelas di perangkat ini */
+  function adaHasilTamu() { return !info && !d.nama && !!(d.jejak || d.diag || d.ujian || Object.keys(d.pos).length || Object.keys(d.rekor).length); }
   function progres() { var o = {}; BIDANG.forEach(function (k) { o[k] = d[k]; }); return o; }
   function riwayatKu(nama) { return d.riwayat.filter(function (r) { return r.nama === nama; }).map(function (r) { return { jenis: r.jenis, ringkas: r.ringkas, nilai: r.nilai, waktu: r.waktu }; }); }
   function kotor(v) { try { if (v) { localStorage.setItem(KOTOR, '1'); } else { localStorage.removeItem(KOTOR); } } catch (e) { /* abaikan */ } }
@@ -63,12 +65,16 @@
     function galat() { return el('p', { 'class': 'small akun-galat', role: 'alert', hidden: true }); }
     function tampilGalat(p, e) { p.textContent = e && e.kode ? e.message : 'Tidak ada sambungan internet. Untuk masuk pertama kali perlu internet.'; p.hidden = false; JP.bunyi.salah(); }
     function masukBerhasil(j) {
-      info = { kelas: j.kelas, nama: j.nama, token: j.token }; simpanInfo(); kotor(false); terapkan(j);
+      info = { kelas: j.kelas, nama: j.nama, token: j.token }; simpanInfo(); kotor(false);
+      /* catatan tamu dilepas supaya tidak ikut ke siswa berikutnya */
+      if (bawa) { d.riwayat = d.riwayat.filter(function (r) { return r.nama !== 'Tanpa nama'; }); } else { d.riwayat.forEach(function (r) { if (r.nama === 'Tanpa nama') { r.nama = 'Tamu sebelumnya'; } }); }
+      terapkan(j);
       JP.bunyi.koin(); JP.konfeti(50); JP.toast('Selamat datang, ' + j.nama + ' dari kelas ' + j.kelas + '!', 3200);
       tutup(); kabar(true); if (selesai) { selesai(); }
     }
-    /* progres yang sudah dibuat sebelum masuk ikut dibawa bila belum bernama atau namanya sama */
-    function bawaan() { var boleh = !d.nama || d.nama.toLowerCase() === nama.toLowerCase(); return boleh ? { data: progres(), riwayat: riwayatKu(d.nama || 'Tanpa nama') } : { data: {}, riwayat: [] }; }
+    /* hasil tamu hanya ikut ke akun bila siswa mengaku itu miliknya; hasil dengan nama yang sama selalu ikut */
+    var bawa = false;
+    function bawaan() { var boleh = bawa || (d.nama && d.nama.toLowerCase() === nama.toLowerCase()); return boleh ? { data: progres(), riwayat: riwayatKu(d.nama || 'Tanpa nama') } : { data: {}, riwayat: [] }; }
 
     function langkahNama() {
       var pesan = galat(), tKelas = ['A', 'B', 'C'].map(function (k) {
@@ -82,13 +88,22 @@
           if (!kelas) { pesan.textContent = 'Pilih dulu kelasmu: A, B, atau C.'; pesan.hidden = false; return; }
           if (nama.replace(/[^a-zA-Z0-9]/g, '').length < 2) { pesan.textContent = 'Tulis namamu, minimal 2 huruf.'; pesan.hidden = false; return; }
           lanjut.disabled = true; lanjut.textContent = 'Memeriksa…';
-          kirim({ aksi: 'cek', kelas: kelas, nama: nama }).then(function (j) { if (j.ada) { nama = j.nama; langkahRahasia('lama', j); } else { langkahRahasia('baru', j); } }, function (e) { lanjut.disabled = false; lanjut.textContent = 'Lanjut'; tampilGalat(pesan, e); });
+          kirim({ aksi: 'cek', kelas: kelas, nama: nama }).then(function (j) { if (j.ada) { nama = j.nama; } langkahBawa(j.ada ? 'lama' : 'baru', j); }, function (e) { lanjut.disabled = false; lanjut.textContent = 'Lanjut'; tampilGalat(pesan, e); });
         } }, [
           el('div', { 'class': 'stack', style: 'gap:6px' }, [el('span', { 'class': 'kicker', text: 'Kelasku' }), el('div', { 'class': 'row', role: 'group', 'aria-label': 'Pilih kelas' }, tKelas)]),
           el('label', { 'class': 'stack', style: 'gap:6px' }, [el('span', { 'class': 'kicker', text: 'Namaku' }), input]),
           pesan,
           el('div', { 'class': 'row', style: 'justify-content:space-between' }, [el('button', { 'class': 'btn small', type: 'button', text: 'Nanti saja', onclick: tutup }), lanjut]),
           el('p', { 'class': 'small muted', text: 'Yang disimpan: nama, kelas, dan hasil belajarmu. Gurumu bisa melihat semuanya. Teman sekelas hanya melihat nama, bintang, dan tingkatmu. Cukup pakai nama panggilan, ya.' })
+        ])]);
+    }
+    function langkahBawa(mode, cek) {
+      if (!adaHasilTamu() || cek.terkunci) { langkahRahasia(mode, cek); return; }
+      function pilihBawa(ya) { return function () { bawa = ya; JP.bunyi.ketuk(); langkahRahasia(mode, cek); }; }
+      isi([kepala('Ini hasil belajarmu tadi?', 'Ada hasil belajar di perangkat ini yang belum punya nama. Kalau itu milikmu, hasilnya ikut masuk ke akunmu.'),
+        el('div', { 'class': 'stack tanya-kelas' }, [
+          el('button', { 'class': 'btn primary', type: 'button', text: 'Ya, itu punyaku', 'data-fokus': '', onclick: pilihBawa(true) }),
+          el('button', { 'class': 'btn', type: 'button', text: 'Bukan, itu punya orang lain', onclick: pilihBawa(false) })
         ])]);
     }
     function langkahRahasia(mode, cek) {
@@ -124,15 +139,15 @@
   }
   function keluar() {
     var t = info; if (!t) { return Promise.resolve(); }
-    var beres = function () { info = null; simpanInfo(); kotor(false); JP.gantiPemain(); try { localStorage.removeItem('jp-belajar'); localStorage.removeItem('jp-tujuan'); } catch (x) { /* abaikan */ } kabar(true); };
+    var beres = function () { info = null; simpanInfo(); kotor(false); JP.gantiPemain(); if (window.JP_pandu) { JP_pandu.lupa(); } try { localStorage.removeItem('jp-belajar'); localStorage.removeItem('jp-tujuan'); ['jp-langkah', 'jp-sendiri', 'jp-ya'].forEach(function (k) { sessionStorage.removeItem(k); }); } catch (x) { /* abaikan */ } kabar(true); };
     /* kirim hasil terakhir dulu supaya tidak ada yang tertinggal di perangkat ini */
-    return kirim({ aksi: 'simpan', token: t.token, data: progres(), riwayat: riwayatKu(t.nama) }).then(function () { return kirim({ aksi: 'keluar', token: t.token }); }).then(beres, function (e) {
-      if (e.kode || confirm('Internet sedang putus. Hasil yang belum terkirim akan hilang kalau kamu keluar sekarang. Tetap keluar?')) { beres(); }
+    return kirim({ aksi: 'simpan', token: t.token, data: progres(), riwayat: riwayatKu(t.nama) }).then(function () { return kirim({ aksi: 'keluar', token: t.token }); }).then(beres, function () {
+      if (!adaKotor() || confirm('Hasil terakhirmu belum terkirim karena internet atau server sedang bermasalah. Hasil itu akan hilang kalau kamu keluar sekarang. Tetap keluar?')) { beres(); }
     });
   }
   function papan() { return info ? kirim({ aksi: 'papan', token: info.token }) : Promise.reject(new Error('belum masuk')); }
 
-  JP.akun = { get info() { return info; }, buka: buka, keluar: keluar, sinkron: sinkron, jadwal: jadwal, papan: papan, kirim: kirim, belumTerkirim: adaKotor };
+  JP.akun = { get info() { return info; }, adaHasilTamu: adaHasilTamu, buka: buka, keluar: keluar, sinkron: sinkron, jadwal: jadwal, papan: papan, kirim: kirim, belumTerkirim: adaKotor };
   /* setiap halaman dibuka: ambil hasil dari perangkat lain dan kirim yang tertunda */
   if (info && !JP.embed) { setTimeout(function () { sinkron(); }, 300); }
   if (!info && !JP.embed && /\/asesmen\/(pos|ujian|cek-bekal)\.html/.test(location.pathname)) {

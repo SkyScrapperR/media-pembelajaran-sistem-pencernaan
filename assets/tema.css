@@ -456,3 +456,44 @@ body.w-pos .panel { border-color: rgba(var(--w), 0.35); }
   .fokus .bar::after, .fokus .bar .nav a + a { display: none; } .fokus .bar .brand { flex: 0 0 auto; font-size: 0; } .fokus .bar .nav a { order: 0; flex: 0 0 auto; padding: 0 18px; margin-right: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .alur .kini .tk { animation: none; } }
+.kelas-ku .ganti { padding: 0 8px; background: transparent; color: #d5e6ea; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.sertifikat input.nama-sertifikat { width: min(360px, 100%); max-width: none; border: 0; border-radius: 0; border-bottom: 2px dashed #b98216; background: transparent; color: #b3471f; font-family: var(--font-display); font-size: 28px; font-weight: 700; text-align: center; padding: 6px; } .nama-sertifikat::placeholder { color: #8a6a3a; font-size: 20px; }
+@media print {
+  .sertifikat input.nama-sertifikat { border: 0; outline: 0; font-size: 44px; width: 100%; } .nama-sertifikat::placeholder { color: transparent; }
+  .cetak-sertifikat, .cetak-sertifikat #app, .cetak-sertifikat .wrap { display: block; min-height: 0; padding: 0 !important; margin: 0; width: 100% !important; } .cetak-sertifikat > *:not(#app), .cetak-sertifikat .wrap > *:not(.sertifikat) { display: none !important; } .cetak-sertifikat .sertifikat { min-height: 168mm; margin: 0; break-inside: avoid; justify-content: center; font-size: 20px; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .cetak-sertifikat .sertifikat h2 { font-size: 52px; }
+}
+@media (max-width: 620px) {
+  .fokus.g-memori .kartu-memori { aspect-ratio: 1 / 1.12; } .fokus.g-memori .kisi-memori { gap: 9px; }
+  .fokus.g-piring .dialog { flex-direction: row; } .fokus.g-piring .dialog .tokoh svg { width: 46px; height: auto; } .fokus.g-piring .dialog .ucap { order: 0; font-size: 13.5px; padding: 9px 12px; } .fokus.g-piring .dialog .ucap::after { left: -8px; top: auto; bottom: 14px; margin: 0; border: 8px solid transparent; border-right-color: #fffdf7; border-left: 0; }
+  .fokus.g-piring .meja { flex-wrap: nowrap; } .fokus.g-piring .piring { width: 206px; padding: 16px; gap: 4px; box-shadow: 0 6px 0 rgba(0, 0, 0, .25), inset 0 0 0 5px #d4e0e3; } .fokus.g-piring .slot-piring .small { font-size: 11px; } .fokus.g-piring .slot-piring .bayang { font-size: 20px; } .fokus.g-piring .slot-piring .ikon-besar { font-size: 28px; } .fokus.g-piring .slot-piring.gelas { width: 80px; height: 108px; }
+  .fokus.g-piring .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .fokus.g-piring .chip.makanan { min-height: 42px; padding: 0 10px; font-size: 14px; text-align: left; line-height: 1.15; } .fokus.g-piring .wrap { gap: 10px; }
+}
+.lipat summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--teal); }
+.lipat summary::before { content: "+"; margin-right: 10px; font-size: 1.3em; }
+.lipat[open] summary::before { content: "\2212"; }
+
+/* pemberitahuan kelas dibuat tenang, tidak lagi pita putih */
+.info-kelas { background: rgba(8, 18, 28, .55); color: #c4d3d9; font-weight: 400; font-size: 13.5px; min-height: 36px; padding: 0 6px 0 16px; border-bottom: 1px solid var(--edge); }
+.info-kelas a { color: var(--sun); font-weight: 600; } .info-kelas button { color: #c4d3d9; font-size: 20px; }
+body.w-pos { background: radial-gradient(90% 60% at 50% 0%, rgba(var(--w), 0.13), transparent 75%) fixed, linear-gradient(160deg, #1b3a4b 0%, #182940 45%, #1c1f3c 100%) fixed #182940; }
+body.w0, body.w7 { background: radial-gradient(90% 60% at 50% 0%, rgba(110, 130, 255, 0.2), transparent 75%) fixed, linear-gradient(160deg, #1b3a4b 0%, #182940 45%, #1c1f3c 100%) fixed #182940; }
+.latih { gap: 2px 18px; } .latih a { display: inline-flex; align-items: center; min-height: 36px; font-size: 14px; font-weight: 600; text-decoration: none; } .latih a:hover { text-decoration: underline; }
+.btn.arah { flex: 1 1 0; min-width: 0; min-height: 54px; padding: 0 8px; }
+.barisan .ucap { text-align: center; }
+@media (max-width: 520px) { body.w-pos .panel > .btn.primary { width: 100%; } body.w-pos .panel > .row > .btn:not(.baca):not(.arah) { flex: 1 1 auto; } }
+
+/* permainan muat satu layar di laptop, medali kosong terlihat, kamus ringkas di HP */
+.medali-kecil.kosong { opacity: 1; filter: brightness(1.55); }
+.kartu-game .row { flex-wrap: nowrap; }
+@media (min-width: 760px) {
+  .fokus.g-memori .kartu-memori { aspect-ratio: auto; height: clamp(120px, calc((100vh - 250px) / 3), 215px); }
+  .fokus.g-piring .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .fokus.g-piring .wrap > * { grid-column: 1 / -1; }
+  .fokus.g-piring .wrap > .meja { grid-column: 1; grid-row: span 2; } .fokus.g-piring .wrap > .meja ~ .chips, .fokus.g-piring .wrap > .meja ~ .row { grid-column: 2; }
+  .fokus.g-piring .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .fokus.g-piring .chip.makanan { min-height: 40px; padding: 2px 10px; font-size: 14px; line-height: 1.15; text-align: left; justify-content: flex-start; }
+  .fokus.g-piring .piring { width: 236px; padding: 20px; } .fokus.g-piring .slot-piring.gelas { width: 78px; height: 112px; }
+}
+@media (max-width: 620px) {
+  .saring { flex-wrap: nowrap; overflow-x: auto; margin: 0 -18px; padding: 2px 34px 2px 18px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); } .saring::-webkit-scrollbar { display: none; } .saring .chip { flex: none; }
+  .kepala-kamus.dialog { flex-direction: row; align-items: center; gap: 14px; } .kepala-kamus .bob svg { width: 62px; height: auto; } .kepala-kamus .lead { font-size: 15px; }
+}

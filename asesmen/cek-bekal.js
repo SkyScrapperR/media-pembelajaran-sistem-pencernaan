@@ -22,6 +22,7 @@
     ])]);
   }
   function tanya() {
+    document.body.classList.add('fokus');
     var q = soal[i], urut = JP.acak(q.opsi.map(function (_, k) { return k; })), pilih = null;
     var kotakYakin = el('div', { 'class': 'fb stack pop', hidden: true }, [
       el('b', { text: 'Seberapa yakin kamu dengan jawaban itu?' }),
@@ -49,6 +50,7 @@
     ]);
   }
   function selesai() {
+    document.body.classList.remove('fokus');
     JP.bunyi.menang(); JP.konfeti(60); JP.audio.nasi('diag');
     JP.data.diag = { waktu: new Date().toISOString(), items: hasil }; JP.simpan();
     var hitung = {}; Object.keys(S.KATEGORI).forEach(function (k) { hitung[k] = hasil.filter(function (h) { return h.kat === k; }).length; });

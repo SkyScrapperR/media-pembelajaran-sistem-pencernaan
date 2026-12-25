@@ -153,7 +153,7 @@
           el('button', { 'class': 'btn small', type: 'button', text: 'Hapus', onclick: function () { if (confirm('Hapus ' + x.nama + ' (kelas ' + x.kelas + ') beserta semua hasilnya? Tindakan ini tidak bisa dibatalkan.')) { aksiGuru({ aksi: 'guru-hapus', kelas: x.kelas, slug: x.slug }, x.nama + ' dihapus.'); } } })
         ]);
         return [x.kelas, x.nama + (x.terkunci ? ' (terkunci)' : ''), dg ? dg.items.filter(function (i) { return i.kat === 'paham'; }).length + '/6 paham' : '–', b.bintang + '/18 · ' + b.pos + ' pos', u && ujianPertama(x) !== null ? ujianPertama(x) : '–', u ? u.nilai + (u.terakhir !== u.nilai ? ' (terakhir ' + u.terakhir + ')' : '') : '–', u ? S.predikat(u.nilai) : '–', u ? u.coba : '–', tgl(x.diubah), kelola];
-      })) : el('p', { 'class': 'muted', text: 'Belum ada siswa yang masuk' + (kelasPilih === 'Semua' ? '.' : ' di kelas ' + kelasPilih + '.') + ' Minta siswa membuka Peta Petualangan lalu menekan Masuk kelas.' }),
+      })) : el('p', { 'class': 'muted', text: 'Belum ada siswa yang masuk' + (kelasPilih === 'Semua' ? '.' : ' di kelas ' + kelasPilih + '.') + ' Minta siswa menekan Mulai Belajar, lalu memilih Di kelas bersama guru.' }),
       ujian.length ? el('h3', { text: 'Ketercapaian tujuan pembelajaran (ujian terakhir, ' + ujian.length + ' siswa)' }) : null,
       ujian.length ? batang(tp) : null,
       ujian.length ? el('p', { 'class': 'small muted', text: 'Batang jingga (di bawah 60%) menandai tujuan yang perlu diajarkan ulang; kuning (60 sampai 74%) perlu penguatan.' }) : null,

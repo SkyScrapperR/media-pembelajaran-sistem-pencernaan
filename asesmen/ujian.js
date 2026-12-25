@@ -171,22 +171,24 @@
         JP.medali('A', '', false, '#c98a2b'),
         el('p', { 'class': 'kicker', text: 'Sertifikat Penjelajah Pencernaan' }),
         el('p', { 'class': 'muted', text: 'diberikan kepada' }),
-        el('h2', { text: JP.data.nama || 'Penjelajah' }),
+        JP.data.nama ? el('h2', { text: JP.data.nama }) : el('input', { 'class': 'nama-sertifikat', type: 'text', maxlength: 40, placeholder: 'Tulis namamu di sini', 'aria-label': 'Nama di sertifikat', autocomplete: 'off' }),
         el('p', { text: 'yang telah menuntaskan Ujian Akhir Penjelajah materi sistem pencernaan manusia dengan nilai ' + total + ' (' + S.predikat(total).toLowerCase() + ').' }),
         el('p', { 'class': 'small muted', text: tgl }),
-        el('button', { 'class': 'btn small noprint', type: 'button', text: 'Cetak sertifikat', onclick: function () { window.print(); } })
+        el('button', { 'class': 'btn small noprint', type: 'button', text: 'Cetak sertifikat', onclick: function () { /* hanya sertifikat yang tercetak, bukan soal dan jawabannya */ var hal = el('style', { text: '@page { size: A4 landscape; margin: 12mm; }' }); document.head.appendChild(hal); document.body.classList.add('cetak-sertifikat'); addEventListener('afterprint', function () { document.body.classList.remove('cetak-sertifikat'); hal.remove(); }, { once: true }); window.print(); } })
       ]) : null,
       el('section', { 'class': 'panel stack' }, [
         el('h2', { text: 'Capaian per tujuan pembelajaran' }),
         el('div', { 'class': 'stack' }, perTP.map(function (p, t) {
           var pr = p.maks ? Math.round(p.dapat / p.maks * 100) : 0;
           return el('div', { 'class': 'stack', style: 'gap:4px' }, [el('div', { 'class': 'row small', style: 'justify-content:space-between;flex-wrap:nowrap;align-items:flex-start' }, [el('span', { text: (t + 1) + '. ' + S.TP[t] }), el('b', { style: 'flex:none', text: p.dapat + '/' + p.maks })]),
-            el('div', { 'class': 'meter' }, el('i', { style: 'width:' + pr + '%;background:' + (pr >= S.KKTP ? 'var(--good)' : 'var(--sun)') }))]);
+            el('div', { 'class': 'meter' }, el('i', { style: 'width:' + pr + '%;background:' + (pr >= S.KKTP ? 'var(--good)' : 'var(--sun)') })),
+              pr < S.KKTP ? el('div', { 'class': 'row noprint latih' }, S.POS.filter(function (o) { return o.tp === t + 1; }).map(function (o) { return el('a', { href: 'pos.html?pos=' + o.no, 'aria-label': 'Latih di Pos ' + o.no + ', ' + o.judul, text: 'Latih di Pos ' + o.no + ' →' }); })) : null]);
         }))
       ]),
       el('section', { 'class': 'panel stack' }, [
         el('h2', { text: 'Pembahasan' }),
-        el('ol', { 'class': 'stack', style: 'margin:0;padding:0;list-style:none' }, soal.map(function (s, k) {
+        (function () {
+        var butir = soal.map(function (s, k) {
           var penuh = skor[k] === s.q.skor;
           return el('li', { 'class': 'fb stack ' + (penuh ? 'good' : skor[k] > 0 ? '' : 'bad'), style: 'gap:4px' }, [
             el('div', { 'class': 'row', style: 'justify-content:space-between;flex-wrap:nowrap;align-items:flex-start' }, [el('b', { text: (k + 1) + '. ' + s.q.q }), el('span', { 'class': 'badge ' + (penuh ? 'good' : skor[k] > 0 ? 'sun' : 'bad'), style: 'flex:none', text: skor[k] + '/' + s.q.skor })]),
@@ -194,7 +196,14 @@
             penuh ? null : el('span', { 'class': 'small', text: 'Jawaban benar: ' + teksKunci(s.q) }),
             el('span', { 'class': 'small muted', text: s.q.bahas })
           ]);
-        }))
+        }), betul = butir.filter(function (_, k) { return skor[k] === soal[k].q.skor; }), salah = butir.filter(function (_, k) { return skor[k] !== soal[k].q.skor; });
+        function daftar(x) { return el('ol', { 'class': 'stack', style: 'margin:0;padding:0;list-style:none' }, x); }
+        return el('div', { 'class': 'stack' }, [
+          salah.length ? el('p', { 'class': 'muted', text: salah.length + ' soal yang belum penuh. Baca pembahasannya, ya.' }) : el('p', { 'class': 'muted', text: 'Semua soal benar. Hebat!' }),
+          salah.length ? daftar(salah) : null,
+          betul.length ? el('details', { 'class': 'lipat' }, [el('summary', { text: 'Lihat ' + betul.length + ' soal yang sudah benar' }), daftar(betul)]) : null
+        ]);
+        })()
       ])
     ]);
   }

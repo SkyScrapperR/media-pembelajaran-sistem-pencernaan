@@ -12,7 +12,7 @@
       var tSkor = el('b', { text: '0' }), tKombo = el('b', { text: '0' }), tWaktu = el('b', { text: String(DUR) });
       api.bingkai([el('div', { 'class': 'hud' }, [el('span', {}, ['Skor ', tSkor]), el('span', {}, ['Kombo ', tKombo]), el('span', {}, ['Waktu ', tWaktu])]), wadah,
         el('div', { 'class': 'row', style: 'justify-content:center;gap:12px' }, [el('button', { 'class': 'btn teal tombol-lajur', type: 'button', text: '◀ Kiri', onpointerdown: function (e) { e.preventDefault(); ketuk(0); } }), el('button', { 'class': 'btn teal tombol-lajur', type: 'button', text: 'Kanan ▶', onpointerdown: function (e) { e.preventDefault(); ketuk(1); } })])]);
-      K = api.kanvas(wadah, 1.15);
+      K = api.kanvas(wadah, 1.15, 290);
       var g = K.g, now = -1.8, nada = [], berikut = 0.4, lajurLalu = 1, skor = 0, kombo = 0, kmaks = 0, sempurna = 0, bagus = 0, luput = 0, maju = 0, sampai = 0, remas = [0, 0], gulir = 0, laju = 30, teks = [], bekal = 0, spanduk = null;
       function bpm(t) { return 96 + 44 * Math.min(1, Math.max(0, t) / DUR); }
       function tambahNada() {
@@ -78,13 +78,14 @@
         g.font = Math.round(r * 1.1) + 'px system-ui, "Apple Color Emoji", "Segoe UI Emoji", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(BEKAL[bekal], 0, 2);
         g.restore();
         /* jalur kemajuan */
-        var px = 16, pw = W - 32, py = 14;
+        var px = 16, pw = W - 32, py = 12, tepi = (lajurX(0) - 17) / 2;
+        g.fillStyle = 'rgba(28,13,34,.86)'; g.fillRect(0, 0, W, 46);
         g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(px, py, pw, 10); g.fillStyle = '#ff6a4d'; g.fillRect(px, py, pw * maju / 100, 10);
         g.font = '600 12px Lexend, system-ui, sans-serif'; g.fillStyle = '#fff'; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText('Mulut', px, py + 14); g.textAlign = 'right'; g.fillText('Lambung · ' + sampai + '×', px + pw, py + 14);
         /* petunjuk sisi */
-        g.font = '600 13px Lexend, system-ui, sans-serif'; g.fillStyle = 'rgba(255,255,255,.45)'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText('ketuk kiri', W * 0.25, H - 12); g.fillText('ketuk kanan', W * 0.75, H - 12);
+        g.font = '600 13px Lexend, system-ui, sans-serif'; g.fillStyle = 'rgba(255,255,255,.8)'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText('ketuk', tepi, yh - 2); g.fillText('kiri', tepi, yh + 15); g.fillText('ketuk', W - tepi, yh - 2); g.fillText('kanan', W - tepi, yh + 15);
         /* teks melayang */
-        teks.forEach(function (t) { g.globalAlpha = Math.max(0, 1 - t.u); g.font = '700 ' + Math.round(18 + t.u * 6) + 'px Fredoka, system-ui, sans-serif'; g.fillStyle = t.w; g.textAlign = 'center'; g.fillText(t.s, t.x, t.y - t.u * 30); g.globalAlpha = 1; });
+        teks.forEach(function (t) { g.globalAlpha = Math.max(0, 1 - t.u); g.font = '700 ' + Math.round(18 + t.u * 6) + 'px Fredoka, system-ui, sans-serif'; g.fillStyle = t.w; g.textAlign = 'center'; g.lineWidth = 5; g.lineJoin = 'round'; g.strokeStyle = '#2a1230'; g.strokeText(t.s, t.x, t.y - t.u * 30); g.fillText(t.s, t.x, t.y - t.u * 30); g.globalAlpha = 1; });
         if (spanduk) { g.globalAlpha = Math.max(0, 1 - Math.max(0, spanduk.u - 1)); g.fillStyle = 'rgba(18,38,45,.8)'; g.fillRect(0, H * 0.36, W, 50); g.font = '700 22px Fredoka, system-ui, sans-serif'; g.fillStyle = '#ffc857'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(spanduk.s, W / 2, H * 0.36 + 25); g.globalAlpha = 1; }
         if (now < 0) { g.fillStyle = 'rgba(18,38,45,.55)'; g.fillRect(0, 0, W, H); g.font = '700 54px Fredoka, system-ui, sans-serif'; g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(now < -1.2 ? 'Siap…' : String(Math.ceil(-now / 0.6)), W / 2, H / 2); }
       }

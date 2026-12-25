@@ -1092,7 +1092,9 @@
   var last = performance.now(), clock = 0, v3 = new THREE.Vector3(), shellOp = 1, boneOp = 1;
   function frame(now) {
     requestAnimationFrame(frame);
-    var dtNyata = Math.min(0.5, (now - last) / 1000), dt = Math.min(0.05, dtNyata); last = now; clock += dt;
+    var dtNyata = Math.min(0.5, (now - last) / 1000), dt = Math.min(0.05, dtNyata); last = now;
+    if (!$('posWrap').hidden) { return; }
+    clock += dt;
     var k = 1 - Math.exp(-8 * dt);
 
     if (home && mode === 'explore' && !reduce && !nPts) { gTheta += dt * 0.22; }
@@ -1183,6 +1185,7 @@
           if (!placed.some(function (c) { return tx - jeda < c[0] + c[2] && tx + w + jeda > c[0] && ty - jeda < c[1] + c[3] && ty + h + jeda > c[1]; })) { ketemu = pilihan[q]; x0 = tx; y0 = ty; }
         }
         if (ketemu < 0) { if (id !== sel) { el.style.display = 'none'; return; } } else { g.geser = ketemu; }
+        if (y0 + h > H - 66) { el.style.display = 'none'; return; }
         placed.push([x0, y0, w, h]);
         el.style.display = 'block';
         el.style.transform = 'translate(' + x0.toFixed(1) + 'px,' + y0.toFixed(1) + 'px)';

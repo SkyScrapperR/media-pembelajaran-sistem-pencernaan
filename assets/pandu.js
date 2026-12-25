@@ -32,7 +32,7 @@
   function mulai(id, langkah, opsi) {
     opsi = opsi || {};
     if (aktif) { return false; }
-    if (!opsi.paksa && sudah()[id]) { return false; }
+    if (!opsi.paksa && (sudah()[id] || sudah().lewati)) { return false; }
     langkah = langkah.filter(function (l) { return !l.sel || terlihat(document.querySelector(l.sel)); });
     if (!langkah.length) { return false; }
     var i = 0, blok = document.createElement('div'), sorot = document.createElement('div'), kartu = document.createElement('div');
@@ -64,12 +64,12 @@
       var l = langkah[i], akhir = i === langkah.length - 1;
       kartu.innerHTML = '<div class="pd-atas"><span class="pd-nasi">' + NASI + '</span><div><h3></h3><p></p></div></div><div class="pd-bawah"><span class="pd-titik" aria-hidden="true">' +
         langkah.map(function (_, k) { return '<i class="' + (k === i ? 'on' : '') + '"></i>'; }).join('') + '</span><span class="pd-tb">' +
-        (akhir ? '' : '<button type="button" class="lewati">Lewati</button>') + (i > 0 ? '<button type="button" class="balik">Kembali</button>' : '') +
+        (akhir ? '' : '<button type="button" class="lewati">Lewati semua</button>') + (i > 0 ? '<button type="button" class="balik">Kembali</button>' : '') +
         '<button type="button" class="utama">' + (akhir ? (opsi.akhir || 'Siap!') : 'Lanjut') + '</button></span></div>';
       kartu.querySelector('h3').textContent = l.judul; kartu.querySelector('p').textContent = l.teks;
       kartu.setAttribute('aria-label', 'Panduan langkah ' + (i + 1) + ' dari ' + langkah.length);
       var lw = kartu.querySelector('.lewati'), bl = kartu.querySelector('.balik'), ut = kartu.querySelector('.utama');
-      if (lw) { lw.onclick = function () { tutup(false); }; }
+      if (lw) { lw.onclick = function () { if (!opsi.paksa) { tandai('lewati'); } tutup(false); }; }
       if (bl) { bl.onclick = function () { i--; bunyi('balik'); tampil(); }; }
       ut.onclick = function () { if (akhir) { tutup(true); } else { i++; bunyi('ketuk'); tampil(); } };
       var t = l.sel ? document.querySelector(l.sel) : null;

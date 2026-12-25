@@ -49,7 +49,7 @@
       ]) : el('section', { 'class': 'panel' }, namaForm),
       wadahPapan,
       el('section', { 'class': 'stack' }, [
-        el('h2', { text: 'Peta petualangan' }),
+        el('h2', { text: 'Urutan permainan' }),
         el('ol', { 'class': 'trail' }, simpul.map(function (s, i) {
           return el('li', {}, el('a', { 'class': 'node w' + i + (s.done ? ' done' : '') + (i === berikut ? ' next' : '') + (s.bos ? ' bos' : ''), href: s.href }, [
             el('span', { 'class': 'tk', 'aria-hidden': 'true' }, [JP.tokoh(s.tk, 56, s.mood || (s.done ? 'tawa' : 'senang')), s.done ? el('span', { 'class': 'cek', text: '✓' }) : null]),

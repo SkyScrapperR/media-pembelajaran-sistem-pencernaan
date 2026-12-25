@@ -238,3 +238,9 @@ button:disabled { cursor: default; opacity: .55; }
 .btn.pos.primary { color: #fff; border-color: transparent; }
 .wajib { display: inline-block; margin-left: 4px; padding: 2px 9px; border-radius: 999px; background: #ffc857; color: #1b2a33; font: 600 12px Lexend, system-ui, sans-serif; vertical-align: middle; }
 @media (max-width: 720px) { .homeCard .lead { display: block; font-size: 14px; } }
+/* tombol lapisan tetap terbaca walau organ lewat di belakangnya */
+#exploreTop .btn[aria-pressed="true"] { background: #1d4547; } #exploreTop .btn { background: #16242b; }
+@media (max-width: 720px) { .step { font-size: 10.5px; letter-spacing: -.01em; } }
+
+.steps { background: #101e26; padding: 4px; border-radius: 16px; } .step { background: #1a2d37; }
+#jCard .acts { gap: 6px; } #jCard .acts .btn { padding: 0 11px; font-size: 14.5px; flex: 1 1 auto; } #jCard .acts .btn.pos { flex-basis: 100%; }
