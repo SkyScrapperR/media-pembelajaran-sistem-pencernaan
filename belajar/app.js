@@ -1095,6 +1095,7 @@
     requestAnimationFrame(frame);
     var dtNyata = Math.min(0.5, (now - last) / 1000), dt = Math.min(0.05, dtNyata); last = now;
     if (!$('posWrap').hidden) { return; }
+    if (window.JP_CERMIN && JP_CERMIN.aktif) { JP_CERMIN.gambar(dt); return; }
     clock += dt;
     var k = 1 - Math.exp(-8 * dt);
 
@@ -1244,6 +1245,15 @@
     Array.prototype.forEach.call(document.querySelectorAll('#modes button'), function (b) { b.disabled = false; });
     $('homeNote').textContent = 'Nyalakan suara untuk musik dan efek. Geser layar untuk memutar model.';
   }, 300);
+  /* Cermin Tubuh: berkasnya baru dimuat saat dibuka */
+  window.JP_3D = { scene: scene, renderer: renderer, camera: camera, world: world, organ: ORG, shell: shell, bones: bones, boneMat: boneMat, hias: [floor, pgrid, pring], introGroup: introGroup, sfx: sfx, henti: stopSpeak, resize: resize, pulang: goHome,
+    ucap: function (t) { if (VOICE.auto && AU.on && canDevice()) { speak(t, null, function () { /* selesai */ }); } } };
+  function bukaCermin() {
+    if (window.JP_CERMIN) { JP_CERMIN.buka(); return; }
+    var s = document.createElement('script'); s.src = 'cermin.js'; s.onload = function () { if (window.JP_CERMIN) { JP_CERMIN.buka(); } }; document.body.appendChild(s);
+  }
+  $('cerminBtn').addEventListener('click', function () { sfx('whoosh'); bukaCermin(); });
+  if (location.hash === '#cermin') { bukaCermin(); }
   setTimeout(hideHint, 14000);
   requestAnimationFrame(frame);
 })();

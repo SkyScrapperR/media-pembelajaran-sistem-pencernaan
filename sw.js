@@ -1,11 +1,11 @@
 /* Pekerja layanan Jelajah Pencernaan.
    Saat ada internet selalu mengambil versi terbaru, lalu menyimpannya. Saat internet putus memakai simpanan. */
-var NAMA = 'jelajah-pencernaan-v25';
+var NAMA = 'jelajah-pencernaan-v26';
 var INTI = ['./', 'index.html', 'beranda.js', 'manifest.webmanifest',
   'assets/tema.css', 'assets/inti.js', 'assets/akun.js', 'assets/tokoh.js', 'assets/audio.js', 'assets/soal.js', 'assets/peta.js', 'assets/pandu.js', 'assets/kamus-data.js', 'assets/ikon-192.png', 'assets/pengembang.jpg', 'assets/pustaka/huruf.css', 'assets/pustaka/fredoka-600.woff2', 'assets/pustaka/fredoka-700.woff2', 'assets/pustaka/lexend-400.woff2', 'assets/pustaka/lexend-600.woff2',
   'asesmen/', 'asesmen/hub.js', 'asesmen/cek-bekal.html', 'asesmen/cek-bekal.js', 'asesmen/pos.html', 'asesmen/pos.js', 'asesmen/ujian.html', 'asesmen/ujian.js', 'asesmen/bonus.html', 'asesmen/bonus.js', 'asesmen/arena.html', 'asesmen/arena.js', 'asesmen/arena/lari.js', 'asesmen/arena/peristaltik.js', 'asesmen/arena/pabrik.js', 'asesmen/arena/piring.js', 'asesmen/arena/fakta.js', 'asesmen/arena/memori.js', 'asesmen/guru.html', 'asesmen/guru.js',
   'kamus/', 'kamus/kamus.js',
-  'belajar/', 'belajar/gaya.css', 'belajar/data.js', 'belajar/tubuh.js', 'belajar/app.js', 'belajar/pandu-belajar.js'];
+  'belajar/', 'belajar/gaya.css', 'belajar/data.js', 'belajar/tubuh.js', 'belajar/app.js', 'belajar/cermin.js', 'belajar/pandu-belajar.js'];
 self.addEventListener('install', function (e) {
   self.skipWaiting();
   e.waitUntil(caches.open(NAMA).then(function (c) { return Promise.all(INTI.map(function (u) { return c.add(u).catch(function () { /* lewati yang gagal */ }); })); }));

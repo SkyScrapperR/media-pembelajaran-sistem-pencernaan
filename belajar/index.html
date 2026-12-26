@@ -113,6 +113,7 @@
         <button type="button" data-m="explore" disabled><span class="mi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><span class="mt"><b>2. Jelajah Tubuh</b><span>Ketuk organ untuk mengenal fungsinya</span></span></button>
         <button type="button" data-m="journey" disabled><span class="mi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16c0 4.4-3.6 7-8 7s-8-2.6-8-7z"/><path d="M7 12c.5-2 2-2 3-1 .7-1.7 2.8-1.7 3.6 0 .8-1.3 2.6-1.1 3.4 1"/></svg></span><span class="mt"><b>3. Perjalanan Nasi <em class="wajib">Wajib</em></b><span>Ikuti makanan melewati 6 tahap</span></span></button>
       </div>
+      <div class="modes pintu-cermin"><button type="button" id="cerminBtn"><span class="mi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.500 4H8M16 4h2.500A1.500 1.500 0 0 1 20 5.500V8M20 16v2.500a1.500 1.500 0 0 1-1.500 1.500H16M8 20H5.500A1.500 1.500 0 0 1 4 18.500V16"/><circle cx="12" cy="9.500" r="2.300"/><path d="M7.800 16.500c.5-2.400 2-3.600 4.200-3.600s3.700 1.200 4.200 3.600"/></svg></span><span class="mt"><b>Cermin Tubuh <em class="wajib">Baru</em></b><span>Lihat organ di badanmu</span></span></button></div>
       <div class="hlinks">
         <button type="button" data-tab="tujuan">Tujuan Pembelajaran</button>
         <button type="button" data-tab="petunjuk">Petunjuk</button>
@@ -156,6 +157,7 @@
           <li><b>Organ apa ini?</b> Amati organ yang berputar, lalu pilih satu dari tiga jawaban. Tekan <i>Minta petunjuk</i> bila ragu. Setelah menjawab, tekan <i>Lihat letaknya di tubuh</i>.</li>
           <li><b>Jelajah Tubuh.</b> Geser layar untuk memutar, cubit atau gulir untuk memperbesar. Ketuk organ atau pilih namanya di bagian bawah untuk membaca fungsinya. Tombol <i>Tubuh</i>, <i>Tulang</i>, dan <i>Nama</i> menyembunyikan atau menampilkan bagian tersebut.</li>
           <li><b>Perjalanan Nasi.</b> Tekan <i>Mulai</i>, lalu dengarkan dan amati setiap tahap. Tombol <i>Lanjut</i> aktif setelah animasi dan narasi tahap itu selesai. Diskusikan pertanyaan <i>Pikirkan</i>, lalu coba <i>Pos Pemeriksaan</i> untuk menguji pemahamanmu sebelum lanjut.</li>
+          <li><b>Cermin Tubuh.</b> Izinkan kamera, lalu berdiri sekitar dua langkah dari layar. Tekan <i>Mulai tantangan</i> dan tunjuk letak organmu. Gambar kamera hanya diolah di perangkat ini.</li>
           <li><b>Suara.</b> Tombol speaker menyalakan musik dan efek. Tombol ikon orang berbicara membuka pengaturan narasi. Narasi memakai rekaman suara, jadi terdengar sama di semua peramban.</li>
         </ol>
       </section>
@@ -170,6 +172,7 @@
         <ul class="src">
           <li><b>Model 3D tubuh dan organ:</b> dibuat sendiri dengan kode, tanpa model dari pihak lain.</li>
           <li><b>Mesin 3D:</b> three.js r128 (lisensi MIT), threejs.org.</li>
+          <li><b>Pelacak gerak badan di Cermin Tubuh:</b> MediaPipe Pose Landmarker dari Google (lisensi Apache 2.0), dijalankan di perangkat pengguna.</li>
           <li><b>Huruf:</b> Fredoka dan Lexend dari Google Fonts (SIL Open Font License).</li>
           <li><b>Musik dan efek bunyi:</b> dibuat sendiri dengan Web Audio API.</li>
           <li><b>Narasi:</b> rekaman MP3 yang dibuat dengan ElevenLabs (suara Vey dan Bombolong) dan edge-tts (suara id-ID Gadis Neural); bila rekaman tidak tersedia, memakai suara bawaan peramban melalui Web Speech API.</li>

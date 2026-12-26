@@ -104,7 +104,7 @@
       el('p', { html: 'Ghaniem, A. F., Rasa, A. A., Oktora, A. H., &amp; Yasella, M. (2021). <i>Ilmu Pengetahuan Alam dan Sosial untuk SD Kelas V</i>. Jakarta: Pusat Perbukuan, BSKAP, Kemendikbudristek. Bab 5.' }),
       el('p', { html: 'Rujukan pemeriksaan: National Institute of Diabetes and Digestive and Kidney Diseases (2017). <i>Your Digestive System &amp; How It Works</i>. niddk.nih.gov.' }),
       el('h3', { text: 'Data siswa' }),
-      el('p', { text: 'Tanpa masuk kelas, hasil belajar hanya tersimpan di perangkat ini. Kalau masuk kelas, nama yang diketik, kelas, dan hasil belajar disimpan di server. Guru bisa melihat semuanya, sedangkan teman sekelas hanya melihat nama, bintang, dan tingkat. Web ini tidak meminta alamat, nomor telepon, atau foto. Untuk menghapus data, minta kepada guru.' }),
+      el('p', { text: 'Tanpa masuk kelas, hasil belajar hanya tersimpan di perangkat ini. Kalau masuk kelas, nama yang diketik, kelas, dan hasil belajar disimpan di server. Guru bisa melihat semuanya, sedangkan teman sekelas hanya melihat nama, bintang, dan tingkat. Web ini tidak meminta alamat, nomor telepon, atau foto. Cermin Tubuh memakai kamera, tetapi gambarnya hanya diolah di perangkat ini: tidak direkam, tidak disimpan, dan tidak dikirim. Untuk menghapus data, minta kepada guru.' }),
       el('p', {}, el('a', { href: 'belajar/#sumber', text: 'Sumber lengkap, aset, dan alat yang dipakai' }))
     ]]
   ];
@@ -221,7 +221,7 @@
   [
     el('summary', { text: 'Menu lainnya' }),
     el('div', { 'class': 'isi-lainnya' }, [
-      el('div', { 'class': 'alat' }, [el('a', { 'class': 'btn', href: 'belajar/', text: 'Tubuh 3D' }), el('a', { 'class': 'btn', href: 'asesmen/', text: 'Peta asesmen dan lencana' })]),
+      el('div', { 'class': 'alat' }, [el('a', { 'class': 'btn', href: 'belajar/', text: 'Tubuh 3D' }), el('a', { 'class': 'btn', href: 'belajar/#cermin', text: 'Cermin Tubuh' }), el('a', { 'class': 'btn', href: 'asesmen/', text: 'Peta asesmen dan lencana' })]),
       alat,
       el('h2', { 'class': 'judul-pintu', text: 'Kenalan dengan para penjaga pos' }),
       el('div', { 'class': 'parade' }, JP.TOKOH_POS.concat(['kuman']).map(function (id) { return JP.kartuTokoh(id, 66); }))
