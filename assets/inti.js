@@ -99,16 +99,19 @@
     }
     function ukur() { W = c.width = innerWidth; H = c.height = innerHeight; }
     ukur(); addEventListener('resize', ukur);
+    /* halaman utama: hutan jonjot 3D menggantikan jalur dan jonjot 2D; gelembungnya tetap ada dan bisa dipecahkan */
+    var selam = false;
+    if (beranda) { var sk = el('script', { src: 'assets/selam.js' }); sk.onload = function () { try { selam = window.JP_selam(diam); } catch (e) { selam = false; } if (selam) { butir.length = 16; if (diam) { gambar(0); } } }; document.head.appendChild(sk); }
     var lalu = 0, dtTerakhir = 0;
     function gambar(t) {
       var dt = Math.min(0.05, (t - lalu) / 1000) || 0; lalu = t; dtTerakhir = dt;
       g.clearRect(0, 0, W, H);
-      gumpal.forEach(function (b) {
+      if (!selam) { gumpal.forEach(function (b) {
         b.x += b.vx * dt; b.y += b.vy * dt; if (b.x < -0.1 || b.x > 1.1) { b.vx *= -1; } if (b.y < -0.1 || b.y > 1.1) { b.vy *= -1; }
         var R = b.r * Math.max(W, H), gr = g.createRadialGradient(b.x * W, b.y * H, 0, b.x * W, b.y * H, R);
         gr.addColorStop(0, 'rgba(' + b.c + ',' + b.a + ')'); gr.addColorStop(1, 'rgba(' + b.c + ',0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
-      });
-      if (beranda) { gambarJalur(t / 1000); gambarJonjot(t / 1000); }
+      }); }
+      if (beranda && !selam) { gambarJalur(t / 1000); gambarJonjot(t / 1000); }
       /* di halaman baca gelembung dibuat samar, lebih samar lagi di belakang kolom teks */
       var kolom = Math.min(W, 920) / 2 + 10;
       butir.forEach(function (p) {

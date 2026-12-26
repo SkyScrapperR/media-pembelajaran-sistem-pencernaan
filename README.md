@@ -44,6 +44,12 @@ menunjuk letak lima organ (TP 1). Gambar kamera hanya diolah di perangkat: tidak
 Pelacaknya MediaPipe Pose Landmarker 0.10.21 (lisensi Apache 2.0) di `assets/pustaka/pose/`, sekitar 8 MB dan baru diunduh saat dibuka.
 Versi 1.x sengaja tidak dipakai karena mengirim catatan pemakaian ke Google.
 
+## Latar Hutan Jonjot
+
+`assets/selam.js` menggambar jonjot usus halus 3D di halaman utama langsung dengan WebGL, tanpa gambar dan tanpa video (7 KB).
+Jonjot bergoyang mengikuti kursor dan menyala bergelombang saat latar diketuk. Ketajamannya turun sendiri di perangkat lambat,
+lalu berhenti bergerak bila tetap berat. Perangkat tanpa kartu grafis memakai latar 2D di `assets/inti.js`.
+
 ## Akun siswa dan database kelas
 
 Siswa menekan **Masuk kelas** di Peta Petualangan, memilih kelas A, B, atau C, menulis nama, lalu memilih dua gambar rahasia.
