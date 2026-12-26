@@ -542,3 +542,9 @@ body.w0, body.w7 { background: radial-gradient(90% 60% at 50% 0%, rgba(110, 130,
 @media (max-width: 760px) { .nav-guru { position: static; } .nav-guru button { flex: 1 1 auto; padding: 0 10px; } .nav-guru .cetak { margin-left: 0; } .kelola { flex-wrap: wrap; } }
 @media (max-width: 460px) { .info-kelas .lanjutan { display: none; } }
 @media screen { body:not([class*='w']) { background: linear-gradient(160deg, #1b3a4b 0%, #182940 45%, #1c1f3c 100%) fixed #182940; } }
+
+/* foto dan identitas pengembang */
+.pengembang { display: flex; align-items: center; gap: 20px; margin: 10px 0 22px; }
+.pengembang img { flex: none; width: 152px; height: 152px; border-radius: 50%; object-fit: cover; border: 3px solid #ffc857; }
+.pengembang p { margin: 0 0 4px; } .pengembang .nama { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.2; } .pengembang .ket { margin-top: 8px; font-size: 14.5px; line-height: 1.5; }
+@media (max-width: 620px) { .pengembang { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; } .pengembang > div { display: contents; } .pengembang img { width: 116px; height: 116px; grid-row: span 2; } .pengembang .nama { font-size: 19px; align-self: end; } .pengembang .ket { grid-column: 1 / -1; margin-top: 10px; } }
