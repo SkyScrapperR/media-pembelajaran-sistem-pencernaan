@@ -91,14 +91,20 @@
       daftar(['<b>Cek Bekal:</b> tidak dinilai. Gunanya untuk mengetahui bekal awalmu.', '<b>Pos Pemeriksaan:</b> makin tepat jawabanmu, makin banyak bintangnya, paling banyak 3. Kamu boleh mengulang.', '<b>Ujian Akhir:</b> nilai 0 sampai 100. Nilai ' + JP_SOAL.KKTP + ' ke atas berarti tuntas dan mendapat sertifikat.'])
     ]],
     ['sumber', 'Sumber dan Pengembang', [
+      el('h3', { text: 'Pengembang' }),
+      el('div', { 'class': 'pengembang' }, [
+        el('img', { src: 'assets/pengembang.jpg', width: 132, height: 132, alt: 'Foto I Wayan Bagus Somabawa', loading: 'lazy', decoding: 'async' }),
+        el('div', {}, [
+          el('p', { 'class': 'nama', text: 'I Wayan Bagus Somabawa' }),
+          el('p', { text: 'PGSD, Universitas Pendidikan Ganesha' }),
+          el('p', { 'class': 'ket', text: 'Dibuat untuk mata kuliah Teknologi Baru dalam Pengajaran dan Pembelajaran, dengan bantuan alat AI.' })
+        ])
+      ]),
       el('h3', { text: 'Sumber materi' }),
       el('p', { html: 'Ghaniem, A. F., Rasa, A. A., Oktora, A. H., &amp; Yasella, M. (2021). <i>Ilmu Pengetahuan Alam dan Sosial untuk SD Kelas V</i>. Jakarta: Pusat Perbukuan, BSKAP, Kemendikbudristek. Bab 5.' }),
       el('p', { html: 'Rujukan pemeriksaan: National Institute of Diabetes and Digestive and Kidney Diseases (2017). <i>Your Digestive System &amp; How It Works</i>. niddk.nih.gov.' }),
       el('h3', { text: 'Data siswa' }),
       el('p', { text: 'Tanpa masuk kelas, hasil belajar hanya tersimpan di perangkat ini. Kalau masuk kelas, nama yang diketik, kelas, dan hasil belajar disimpan di server. Guru bisa melihat semuanya, sedangkan teman sekelas hanya melihat nama, bintang, dan tingkat. Web ini tidak meminta alamat, nomor telepon, atau foto. Untuk menghapus data, minta kepada guru.' }),
-      el('h3', { text: 'Pengembang' }),
-      el('p', { text: 'I Wayan Bagus Somabawa, PGSD, Universitas Pendidikan Ganesha.' }),
-      el('p', { text: 'Dibuat untuk mata kuliah Teknologi Baru dalam Pengajaran dan Pembelajaran, dengan bantuan alat AI.' }),
       el('p', {}, el('a', { href: 'belajar/#sumber', text: 'Sumber lengkap, aset, dan alat yang dipakai' }))
     ]]
   ];
