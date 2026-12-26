@@ -548,3 +548,12 @@ body.w0, body.w7 { background: radial-gradient(90% 60% at 50% 0%, rgba(110, 130,
 .pengembang img { flex: none; width: 152px; height: 152px; border-radius: 50%; object-fit: cover; border: 3px solid #ffc857; }
 .pengembang p { margin: 0 0 4px; } .pengembang .nama { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.2; } .pengembang .ket { margin-top: 8px; font-size: 14.5px; line-height: 1.5; }
 @media (max-width: 620px) { .pengembang { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; } .pengembang > div { display: contents; } .pengembang img { width: 116px; height: 116px; grid-row: span 2; } .pengembang .nama { font-size: 19px; align-self: end; } .pengembang .ket { grid-column: 1 / -1; margin-top: 10px; } }
+
+/* menu: Cermin Tubuh dan Arena sejajar */
+.portal.duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.portal.duo .pintu { min-height: 0; gap: 6px; padding: 18px 124px 18px 22px; border: 1.5px solid rgba(168, 150, 255, 0.45); border-radius: 22px; box-shadow: none; background: linear-gradient(120deg, rgba(116, 80, 224, 0.5), rgba(168, 60, 151, 0.35)), #1b2140; }
+.portal.duo .pintu.d { border-color: rgba(130, 190, 255, 0.5); background: linear-gradient(120deg, rgba(52, 104, 214, 0.55), rgba(40, 150, 160, 0.4)), #16264a; }
+.portal.duo h2 { font-size: 25px; } .portal.duo p { max-width: none; margin: 0 0 6px; } .portal.duo .tokoh { right: 18px; bottom: 16px; }
+@media (max-width: 760px) { .portal.duo { grid-template-columns: 1fr; gap: 12px; } .portal.duo .pintu { padding: 14px 100px 16px 18px; } .portal.duo .tokoh svg { width: 74px; height: auto; } }
+.perkembangan .batang .jalur i.awal { background: #8fa8d8; } .perkembangan p { margin: 0; } .tumbuh:empty { display: none; }
+@media (max-width: 480px) { .perkembangan .batang .brs { grid-template-columns: 1fr 44px; gap: 4px 10px; } .perkembangan .batang .brs > span:first-child { grid-column: 1 / -1; } }

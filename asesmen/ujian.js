@@ -134,6 +134,18 @@
     if (q.tipe === 'urut') { return q.urutan.join(', '); }
     return q.kunci;
   }
+  /* perbandingan jawaban benar di Cek Bekal dengan nilai ujian yang baru selesai */
+  function perkembangan(total) {
+    var dg = JP.data.diag; if (!dg || !dg.items || !dg.items.length) { return null; }
+    var awalan = Math.round(dg.items.filter(function (x) { return x.benar; }).length / dg.items.length * 100), beda = total - awalan;
+    function brs(t, n, k) { return el('div', { 'class': 'brs' }, [el('span', { text: t }), el('div', { 'class': 'jalur' }, el('i', { 'class': k, style: 'width:' + n + '%' })), el('span', { text: String(n) })]); }
+    return el('section', { 'class': 'panel stack perkembangan' }, [
+      el('h2', { text: 'Perkembanganmu' }),
+      el('div', { 'class': 'batang' }, [brs('Cek Bekal, sebelum belajar', awalan, 'awal'), brs('Ujian Akhir, sesudah belajar', total, null)]),
+      el('p', { text: beda > 0 ? 'Naik ' + beda + ' angka sejak Cek Bekal. Usahamu kelihatan!' : 'Soal ujian memang lebih banyak dan lebih menantang. Pelajari lagi bagian yang lemah di bawah, lalu coba lagi.' }),
+      el('p', { 'class': 'small muted', text: 'Angka Cek Bekal dihitung dari persentase jawabanmu yang benar.' })
+    ]);
+  }
   function nilai() {
     hapusDraf(); document.body.classList.remove('fokus');
     var skor = soal.map(function (_, k) { return skorSoal(k); }), total = skor.reduce(function (a, b) { return a + b; }, 0);
@@ -176,6 +188,7 @@
         el('p', { 'class': 'small muted', text: tgl }),
         el('button', { 'class': 'btn small noprint', type: 'button', text: 'Cetak sertifikat', onclick: function () { /* hanya sertifikat yang tercetak, bukan soal dan jawabannya */ var hal = el('style', { text: '@page { size: A4 landscape; margin: 12mm; }' }); document.head.appendChild(hal); document.body.classList.add('cetak-sertifikat'); addEventListener('afterprint', function () { document.body.classList.remove('cetak-sertifikat'); hal.remove(); }, { once: true }); window.print(); } })
       ]) : null,
+      perkembangan(total),
       el('section', { 'class': 'panel stack' }, [
         el('h2', { text: 'Capaian per tujuan pembelajaran' }),
         el('div', { 'class': 'stack' }, perTP.map(function (p, t) {

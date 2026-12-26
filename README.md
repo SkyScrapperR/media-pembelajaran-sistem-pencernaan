@@ -9,6 +9,7 @@ untuk IPAS kelas V SD (Fase C). Dibuat untuk mata kuliah Teknologi Baru dalam Pe
 |---|---|
 | `/` | Beranda dan alur penjelajahan |
 | `/belajar/` | Media 3D: Organ apa ini?, Jelajah Tubuh, Perjalanan Nasi dengan narasi suara |
+| `/belajar/#cermin` | Cermin Tubuh: organ 3D muncul di badan siswa lewat kamera, lalu siswa menunjuk letaknya |
 | `/asesmen/` | Pusat asesmen dan kemajuan pemain |
 | `/asesmen/cek-bekal.html` | Asesmen diagnostik: 6 soal dengan tingkat keyakinan |
 | `/asesmen/pos.html?pos=1..6` | Asesmen formatif: 6 permainan dengan umpan balik langsung |
@@ -36,6 +37,13 @@ perunggu, perak, dan emas, yang ikut tersimpan di database kelas. Berkas permain
 | Memori Organ | `asesmen/arena/memori.js` | Organ dan fungsinya (TP 2) |
 | Basmi Kuman | `asesmen/bonus.js` | Asam lambung dan kebersihan (TP 5) |
 
+## Cermin Tubuh
+
+`belajar/cermin.js` memakai kamera dan pelacak gerak badan untuk menaruh organ 3D di badan siswa, lalu memberi tantangan
+menunjuk letak lima organ (TP 1). Gambar kamera hanya diolah di perangkat: tidak direkam, tidak disimpan, dan tidak dikirim.
+Pelacaknya MediaPipe Pose Landmarker 0.10.21 (lisensi Apache 2.0) di `assets/pustaka/pose/`, sekitar 8 MB dan baru diunduh saat dibuka.
+Versi 1.x sengaja tidak dipakai karena mengirim catatan pemakaian ke Google.
+
 ## Akun siswa dan database kelas
 
 Siswa menekan **Masuk kelas** di Peta Petualangan, memilih kelas A, B, atau C, menulis nama, lalu memilih dua gambar rahasia.
@@ -44,7 +52,7 @@ Progres disimpan di perangkat dan dikirim ke server (`api/jp.js`, satu berkas JS
 Tanpa internet permainan tetap berjalan, dan hasilnya dikirim saat internet kembali.
 
 Halaman guru memeriksa kata sandi di server (variabel lingkungan `GURU_SANDI`), lalu menampilkan dasbor kelas:
-daftar siswa, ketercapaian tiap tujuan pembelajaran, lima butir ujian tersulit, peta miskonsepsi, dan unduhan CSV.
+daftar siswa, perkembangan dari Cek Bekal ke ujian pertama (N-gain), ketercapaian tiap tujuan pembelajaran, lima butir ujian tersulit, peta miskonsepsi, dan unduhan CSV.
 Guru dapat mengatur ulang gambar rahasia siswa, menghapus siswa, atau menghapus data satu kelas.
 Yang disimpan hanya nama yang diketik siswa, kelas, dan hasil asesmennya.
 
@@ -76,7 +84,8 @@ jadi situs tidak bergantung pada situs lain.
 
 ## Menjalankan
 
-Situs ini HTML, CSS, dan JavaScript biasa tanpa proses build. Jalankan server statis di folder ini, misalnya:
+Situs ini HTML, CSS, dan JavaScript biasa. Di Vercel, `build.js` hanya menyalin berkas situs ke `public/`,
+dan setiap pembaruan di cabang `main` langsung tayang. Di laptop, jalankan server statis di folder ini, misalnya:
 
 ```
 python -m http.server 8000

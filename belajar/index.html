@@ -148,7 +148,7 @@
           <li><b>Membedakan</b> pencernaan mekanik dan pencernaan kimiawi beserta contohnya.</li>
           <li><b>Menjelaskan</b> cara menjaga kesehatan organ pencernaan dalam kebiasaan sehari-hari.</li>
         </ol>
-        <p class="smeta">Kegiatan di media yang mendukung tujuan: Organ apa ini? (tujuan 1), Jelajah Tubuh (tujuan 1, 2, 4, 5), Perjalanan Nasi (tujuan 3, 4, 5). Pemahaman diuji di Pos Pemeriksaan dan halaman Asesmen.</p>
+        <p class="smeta">Kegiatan di media yang mendukung tujuan: Organ apa ini? (tujuan 1), Jelajah Tubuh (tujuan 1, 2, 4, 5), Perjalanan Nasi (tujuan 3, 4, 5), Cermin Tubuh (tujuan 1). Pemahaman diuji di Pos Pemeriksaan dan halaman Asesmen.</p>
       </section>
 
       <section class="spane" data-pane="petunjuk" hidden>
@@ -180,7 +180,7 @@
         </ul>
         <h3>Pengembang</h3>
         <ul class="src">
-          <li>Dikembangkan oleh Bagus untuk mata kuliah Teknologi Baru dalam Pengajaran dan Pembelajaran.</li>
+          <li>Dikembangkan oleh I Wayan Bagus Somabawa (PGSD, Universitas Pendidikan Ganesha) untuk mata kuliah Teknologi Baru dalam Pengajaran dan Pembelajaran.</li>
           <li>Proses pengembangan dibantu Hermes Agent dengan model Claude Opus 5.5 (Anthropic) sebagai orchestrator, DeepSeek V4.1 Flash, dan Astra 6.2.</li>
         </ul>
       </section>
@@ -226,7 +226,7 @@
 (function () {
   var m = document.getElementById('muat'), b = document.querySelector('[data-m="journey"]');
   function tutup() { if (!m) { return; } m.classList.add('hilang'); setTimeout(function () { if (m) { m.remove(); m = null; } }, 600); }
-  if (!b || !b.disabled) { tutup(); return; }
+  if (!b || !b.disabled || !document.getElementById('nogl').hidden) { tutup(); return; } /* tanpa 3D: pesannya langsung terlihat */
   new MutationObserver(function () { if (!b.disabled) { tutup(); } }).observe(b, { attributes: true });
   setTimeout(tutup, 25000);
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('../sw.js'); } catch (e) { /* abaikan */ } }

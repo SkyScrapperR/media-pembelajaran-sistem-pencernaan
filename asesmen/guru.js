@@ -113,6 +113,23 @@
   }
   function keluarGuru() { TOKEN = null; try { sessionStorage.removeItem('jp-guru-token'); } catch (e) { /* abaikan */ } gerbang(); }
   function ujianPertama(x) { var r = (x.riwayat || []).filter(function (y) { return y.jenis === 'Sumatif' && y.nilai !== null; }); return r.length && x.riwayat.length < 200 ? r[0].nilai : null; }
+  /* perkembangan: persentase benar di Cek Bekal dibandingkan ujian pertama sesudahnya */
+  function tumbuh(x) {
+    var dg = x.data.diag; if (!dg || !dg.items || !dg.items.length) { return null; }
+    var r = (x.riwayat || []).filter(function (y) { return y.jenis === 'Sumatif' && y.nilai !== null && String(y.waktu) >= String(dg.waktu); })[0]; if (!r) { return null; }
+    var a = persen(dg.items.filter(function (i) { return i.benar; }).length, dg.items.length);
+    return { awal: a, akhir: r.nilai, beda: r.nilai - a, gain: a < 100 ? (r.nilai - a) / (100 - a) : null };
+  }
+  function angkaId(n) { return n.toFixed(2).replace('.', ','); }
+  function bagianTumbuh(daftar) {
+    var t = daftar.map(tumbuh).filter(Boolean); if (!t.length) { return []; }
+    function rata(k) { var v = t.map(function (y) { return y[k]; }).filter(function (n) { return n !== null; }); return v.length ? v.reduce(function (p, q) { return p + q; }, 0) / v.length : null; }
+    var g = rata('gain'), kat = g === null ? '' : g >= 0.7 ? 'tinggi' : g >= 0.3 ? 'sedang' : 'rendah';
+    function kotak(b, s) { return el('div', { 'class': 'stat' }, [el('b', { text: b }), el('span', { text: s })]); }
+    return [el('h3', { text: 'Perkembangan belajar (' + t.length + ' siswa yang mengerjakan Cek Bekal lalu ujian)' }),
+      el('div', { 'class': 'statbar' }, [kotak(Math.round(rata('awal')) + '%', 'Rata-rata benar di Cek Bekal'), kotak(String(Math.round(rata('akhir'))), 'Rata-rata ujian pertama'), kotak(t.filter(function (y) { return y.beda > 0; }).length + '/' + t.length, 'Siswa yang naik'), kotak(g === null ? '–' : angkaId(g), 'Rata-rata N-gain' + (kat ? ' (' + kat + ')' : ''))]),
+      el('p', { 'class': 'small muted', text: 'N-gain = (ujian pertama dikurangi Cek Bekal) dibagi (100 dikurangi Cek Bekal). Tinggi mulai 0,7; sedang 0,3 sampai di bawah 0,7; rendah di bawah 0,3. Soal Cek Bekal dan ujian tidak sama persis, jadi pakai angka ini sebagai gambaran perkembangan. Di tabel siswa, angka dalam kurung pada kolom Ujian pertama adalah selisihnya dengan Cek Bekal.' })];
+  }
   function dasbor() {
     var daftar = SISWA.filter(function (x) { return kelasPilih === 'Semua' || x.kelas === kelasPilih; }).sort(function (a, b) { return a.kelas === b.kelas ? a.nama.localeCompare(b.nama, 'id') : (a.kelas < b.kelas ? -1 : 1); });
     var ujian = daftar.filter(function (x) { return x.data.ujian; }), tuntas = ujian.filter(function (x) { return x.data.ujian.nilai >= S.KKTP; });
@@ -130,10 +147,11 @@
       return [k + 1, q.q, q.mis, hit.paham, hit.ragu, hit.belum, hit.mis, siapa.join(', ') || '–'];
     });
     function csv() {
-      var kepala = ['Kelas', 'Nama', 'Cek Bekal: sudah paham (dari 6)', 'Cek Bekal: miskonsepsi'].concat(S.POS.map(function (p) { return 'Pos ' + p.no + ' (bintang)'; })).concat(['Jumlah bintang', 'Nilai ujian pertama', 'Nilai ujian terbaik', 'Nilai ujian terakhir', 'Predikat', 'Percobaan ujian']).concat(S.TP.map(function (_, t) { return 'TP ' + (t + 1) + ' (%)'; })).concat(['Terakhir aktif']);
+      var kepala = ['Kelas', 'Nama', 'Cek Bekal: sudah paham (dari 6)', 'Cek Bekal: miskonsepsi', 'Cek Bekal: jawaban benar (%)', 'Selisih ujian pertama dengan Cek Bekal', 'N-gain'].concat(S.POS.map(function (p) { return 'Pos ' + p.no + ' (bintang)'; })).concat(['Jumlah bintang', 'Nilai ujian pertama', 'Nilai ujian terbaik', 'Nilai ujian terakhir', 'Predikat', 'Percobaan ujian']).concat(S.TP.map(function (_, t) { return 'TP ' + (t + 1) + ' (%)'; })).concat(['Terakhir aktif']);
       var baris = [kepala].concat(daftar.map(function (x) {
         var b = bintangSiswa(x), u = x.data.ujian, dg = x.data.diag, hit = function (k) { return dg ? dg.items.filter(function (i) { return i.kat === k; }).length : ''; };
-        return [x.kelas, x.nama, hit('paham'), hit('mis')].concat(S.POS.map(function (p) { var r = x.data.pos[p.no]; return r ? r.bintang : ''; })).concat([b.bintang, u && ujianPertama(x) !== null ? ujianPertama(x) : '', u ? u.nilai : '', u ? u.terakhir : '', u ? S.predikat(u.nilai) : '', u ? u.coba : '']).concat(S.TP.map(function (_, t) { var r = u && (u.perTP || [])[t]; return r ? persen(r.dapat, r.maks) : ''; })).concat([x.diubah]);
+        var tb = tumbuh(x);
+        return [x.kelas, x.nama, hit('paham'), hit('mis'), dg && dg.items.length ? persen(dg.items.filter(function (i) { return i.benar; }).length, dg.items.length) : '', tb ? tb.beda : '', tb && tb.gain !== null ? angkaId(tb.gain) : ''].concat(S.POS.map(function (p) { var r = x.data.pos[p.no]; return r ? r.bintang : ''; })).concat([b.bintang, u && ujianPertama(x) !== null ? ujianPertama(x) : '', u ? u.nilai : '', u ? u.terakhir : '', u ? S.predikat(u.nilai) : '', u ? u.coba : '']).concat(S.TP.map(function (_, t) { var r = u && (u.perTP || [])[t]; return r ? persen(r.dapat, r.maks) : ''; })).concat([x.diubah]);
       }));
       var teks = baris.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
       var a = el('a', { href: URL.createObjectURL(new Blob(['﻿' + teks], { type: 'text/csv' })), download: 'rekap-kelas-' + kelasPilih.toLowerCase() + '.csv' });
@@ -158,8 +176,9 @@
           el('button', { 'class': 'btn small', type: 'button', text: x.terkunci ? 'Buka kunci' : 'Atur ulang gambar', title: 'Siswa memilih dua gambar rahasia baru saat masuk berikutnya', onclick: function () { if (confirm('Atur ulang gambar rahasia ' + x.nama + ' (kelas ' + x.kelas + ')? Saat masuk berikutnya ia memilih dua gambar baru. Nilainya tidak berubah.')) { aksiGuru({ aksi: 'guru-reset', kelas: x.kelas, slug: x.slug }, 'Gambar rahasia ' + x.nama + ' diatur ulang.'); } } }),
           el('button', { 'class': 'btn small', type: 'button', text: 'Hapus', onclick: function () { if (confirm('Hapus ' + x.nama + ' (kelas ' + x.kelas + ') beserta semua hasilnya? Tindakan ini tidak bisa dibatalkan.')) { aksiGuru({ aksi: 'guru-hapus', kelas: x.kelas, slug: x.slug }, x.nama + ' dihapus.'); } } })
         ]);
-        return [x.kelas, x.nama + (x.terkunci ? ' (terkunci)' : ''), dg ? dg.items.filter(function (i) { return i.kat === 'paham'; }).length + '/6 paham' : '–', b.bintang + '/18 · ' + b.pos + ' pos', u && ujianPertama(x) !== null ? ujianPertama(x) : '–', u ? u.nilai + (u.terakhir !== u.nilai ? ' (terakhir ' + u.terakhir + ')' : '') : '–', u ? S.predikat(u.nilai) : '–', u ? u.coba : '–', tgl(x.diubah), kelola];
+        return [x.kelas, x.nama + (x.terkunci ? ' (terkunci)' : ''), dg ? dg.items.filter(function (i) { return i.kat === 'paham'; }).length + '/6 paham' : '–', b.bintang + '/18 · ' + b.pos + ' pos', u && ujianPertama(x) !== null ? ujianPertama(x) + (tumbuh(x) ? ' (' + (tumbuh(x).beda > 0 ? '+' : '') + tumbuh(x).beda + ')' : '') : '–', u ? u.nilai + (u.terakhir !== u.nilai ? ' (terakhir ' + u.terakhir + ')' : '') : '–', u ? S.predikat(u.nilai) : '–', u ? u.coba : '–', tgl(x.diubah), kelola];
       })) : el('p', { 'class': 'muted', text: 'Belum ada siswa yang masuk' + (kelasPilih === 'Semua' ? '.' : ' di kelas ' + kelasPilih + '.') + ' Minta siswa menekan Mulai Belajar, lalu memilih Di kelas bersama guru.' }),
+      el('div', { 'class': 'stack tumbuh' }, bagianTumbuh(daftar)),
       ujian.length ? el('h3', { text: 'Ketercapaian tujuan pembelajaran (ujian terakhir, ' + ujian.length + ' siswa)' }) : null,
       ujian.length ? batang(tp) : null,
       ujian.length ? el('p', { 'class': 'small muted', text: 'Batang jingga (di bawah 60%) menandai tujuan yang perlu diajarkan ulang; kuning (60 sampai 74%) perlu penguatan.' }) : null,

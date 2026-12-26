@@ -22,6 +22,10 @@
       el('span', { 'class': 'tag', text: tag }), el('h2', { text: judul }), el('p', { text: teks }), el('span', { 'class': 'maju', text: ajak + ' →' }), tk
     ]);
   }
+  /* gambar kecil untuk Cermin Tubuh: badan di dalam bingkai kamera */
+  function gambarCermin() {
+    return el('span', { 'class': 'tokoh', 'aria-hidden': 'true', html: '<svg viewBox="0 0 100 100" width="96" height="96" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#ffc857" stroke-width="5"><path d="M8 26V14a6 6 0 0 1 6-6h12M74 8h12a6 6 0 0 1 6 6v12M92 74v12a6 6 0 0 1-6 6H74M26 92H14a6 6 0 0 1-6-6V74"/></g><g fill="#5b8fd6"><circle cx="50" cy="27" r="11"/><path d="M27 86V56c0-9 7-15 16-15h14c9 0 16 6 16 15v30z"/></g><path d="M50 32v17" stroke="#f0a050" stroke-width="4"/><path d="M53 48c8-2 10 6 7 12-3 5-9 5-13 2" stroke="#f2618b" stroke-width="7"/><path d="M40 70h20M40 76h20M42 82h16" stroke="#ffc0ae" stroke-width="4"/></svg>' });
+  }
   /* alat tambahan: kamus, simpan untuk dipakai tanpa internet, dan pasang sebagai aplikasi */
   var tOffline = el('button', { 'class': 'btn', type: 'button', text: 'Simpan untuk tanpa internet (sekitar 22 MB)', onclick: simpanOffline });
   var tPasang = el('button', { 'class': 'btn', type: 'button', hidden: true, text: 'Pasang sebagai aplikasi' });
@@ -85,7 +89,7 @@
     ]],
     ['petunjuk', 'Petunjuk', [
       el('h3', { text: 'Cara memakai media ini' }),
-      daftar(['Ketuk <b>Mulai Belajar</b>, lalu pilih belajar di kelas atau sendiri.', 'Baca <b>Tujuan Pembelajaran</b>.', 'Kerjakan <b>Cek Bekal</b> untuk mengetahui apa yang sudah kamu pahami.', 'Buka <b>Belajar</b>. Putar tubuh 3D, ketuk organnya, lalu ikuti Perjalanan Nasi.', 'Selesaikan enam <b>Pos Pemeriksaan</b> dan kumpulkan bintangnya.', 'Kerjakan <b>Ujian Akhir</b> dan lihat pembahasannya.', 'Mau bersantai? Main di <b>Arena Si Nasi</b>. Arena tidak dinilai.'], 'ol'),
+      daftar(['Ketuk <b>Mulai Belajar</b>, lalu pilih belajar di kelas atau sendiri.', 'Baca <b>Tujuan Pembelajaran</b>.', 'Kerjakan <b>Cek Bekal</b> untuk mengetahui apa yang sudah kamu pahami.', 'Buka <b>Belajar</b>. Putar tubuh 3D, ketuk organnya, lalu ikuti Perjalanan Nasi.', 'Coba <b>Cermin Tubuh</b> untuk melihat organ di badanmu lewat kamera. Bagian ini boleh dilewati.', 'Selesaikan enam <b>Pos Pemeriksaan</b> dan kumpulkan bintangnya.', 'Kerjakan <b>Ujian Akhir</b> dan lihat pembahasannya.', 'Mau bersantai? Main di <b>Arena Si Nasi</b>. Arena tidak dinilai.'], 'ol'),
       el('p', { text: 'Langkah berikutnya selalu berwarna kuning di Alur belajarmu. Kalau belajar di kelas, masuk kelas dulu supaya hasilmu terkirim ke guru.' }),
       el('h3', { text: 'Cara penilaian' }),
       daftar(['<b>Cek Bekal:</b> tidak dinilai. Gunanya untuk mengetahui bekal awalmu.', '<b>Pos Pemeriksaan:</b> makin tepat jawabanmu, makin banyak bintangnya, paling banyak 3. Kamu boleh mengulang.', '<b>Ujian Akhir:</b> nilai 0 sampai 100. Nilai ' + JP_SOAL.KKTP + ' ke atas berarti tuntas dan mendapat sertifikat.'])
@@ -221,7 +225,7 @@
   [
     el('summary', { text: 'Menu lainnya' }),
     el('div', { 'class': 'isi-lainnya' }, [
-      el('div', { 'class': 'alat' }, [el('a', { 'class': 'btn', href: 'belajar/', text: 'Tubuh 3D' }), el('a', { 'class': 'btn', href: 'belajar/#cermin', text: 'Cermin Tubuh' }), el('a', { 'class': 'btn', href: 'asesmen/', text: 'Peta asesmen dan lencana' })]),
+      el('div', { 'class': 'alat' }, [el('a', { 'class': 'btn', href: 'belajar/', text: 'Tubuh 3D' }), el('a', { 'class': 'btn', href: 'asesmen/', text: 'Peta asesmen dan lencana' })]),
       alat,
       el('h2', { 'class': 'judul-pintu', text: 'Kenalan dengan para penjaga pos' }),
       el('div', { 'class': 'parade' }, JP.TOKOH_POS.concat(['kuman']).map(function (id) { return JP.kartuTokoh(id, 66); }))
@@ -258,8 +262,9 @@
     el('a', { 'class': 'kembali', href: '#', text: '← Halaman depan', onclick: function (e) { e.preventDefault(); JP.bunyi.ketuk(); history.pushState(null, '', location.pathname); tampil(); } }),
     kelasKu, alur,
     el('div', { 'class': 'info-muka info-menu', role: 'group', 'aria-label': 'Tentang media' }, TENTANG.map(tombolInfo)),
-    el('div', { 'class': 'portal satu' }, [
-      pintu('c', 'asesmen/arena.html', 'Bonus · 7 permainan', 'Arena Si Nasi', 'Untuk bermain setelah belajar. Di sini tidak ada nilai. Kumpulkan medali emas!', 'Main sekarang', JP.tokoh('kero', 84, 'tawa'))
+    el('div', { 'class': 'portal duo' }, [
+      pintu('d', 'belajar/#cermin', 'Baru · pakai kamera', 'Cermin Tubuh', 'Lihat organ pencernaan di badanmu sendiri, lalu tunjuk letaknya.', 'Buka cermin', gambarCermin()),
+      pintu('c', 'asesmen/arena.html', 'Bonus · 7 permainan', 'Arena Si Nasi', 'Bermain setelah belajar. Tidak ada nilai, kumpulkan medalinya!', 'Main sekarang', JP.tokoh('kero', 84, 'tawa'))
     ]),
     lainnya,
     el('footer', { 'class': 'stack small', style: 'gap:4px;color:#b9cdd2;margin-top:auto' }, [
