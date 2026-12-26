@@ -16,7 +16,7 @@
     var n = tombolNasi.firstChild; n.classList.remove('lompat'); void n.offsetWidth; n.classList.add('lompat'); JP.bunyi.pop();
     var t = JP.audio.nasi('halo'); if (t) { ketik(t, !d.vokal); } else { ketik(JP_SOAL.NASI.halo[Math.floor(Math.random() * 4)], true); }
   } }, JP.nasi(180, 'tawa'));
-  var sapa = d.nama ? 'Halo lagi, ' + d.nama + '! Kamu sudah Tingkat ' + pk.tingkat + '. Lanjut, yuk!' : 'Halo! Aku Si Nasi. Ikut aku, yuk!';
+  var sapa = d.nama ? 'Halo lagi, ' + d.nama + '! Kamu sudah Tingkat\u00a0' + pk.tingkat + '. Lanjut, yuk!' : 'Halo! Aku Si Nasi. Ikut aku, yuk!';
   function pintu(kelas, href, tag, judul, teks, ajak, tk) {
     return el('a', { 'class': 'pintu ' + kelas, href: href }, [
       el('span', { 'class': 'tag', text: tag }), el('h2', { text: judul }), el('p', { text: teks }), el('span', { 'class': 'maju', text: ajak + ' →' }), tk
@@ -250,7 +250,7 @@
     ]),
     el('div', { 'class': 'aksi-muka' }, [
       tMulai,
-      el('div', { 'class': 'info-muka' }, [['tujuan', 'Tujuan Pembelajaran'], ['petunjuk', 'Petunjuk']].map(tombolInfo))
+      el('div', { 'class': 'info-muka' }, [['tujuan', 'Tujuan Pembelajaran'], ['petunjuk', 'Petunjuk'], ['sumber', 'Sumber dan Pengembang']].map(tombolInfo))
     ]),
     /* Si Nasi dan para penjaga pos berdiri bersama di panggung */
     el('div', { 'class': 'panggung' }, [
