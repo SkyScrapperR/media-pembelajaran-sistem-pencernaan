@@ -1,7 +1,7 @@
 # Jelajah Pencernaan
 
 Media pembelajaran digital interaktif dan aplikasi asesmen digital tentang sistem pencernaan manusia
-untuk IPAS kelas V SD (Fase C). Dibuat untuk mata kuliah Teknologi Baru dalam Pengajaran dan Pembelajaran.
+untuk IPAS kelas V SD (Fase C). Digunakan pada mata kuliah Pembelajaran Berdiferensiasi.
 
 ## Isi situs
 

@@ -101,7 +101,7 @@
         el('div', {}, [
           el('p', { 'class': 'nama', text: 'I Wayan Bagus Somabawa' }),
           el('p', { text: 'PGSD, Universitas Pendidikan Ganesha' }),
-          el('p', { 'class': 'ket', text: 'Dibuat untuk mata kuliah Teknologi Baru dalam Pengajaran dan Pembelajaran, dengan bantuan alat AI.' })
+          el('p', { 'class': 'ket', text: 'Digunakan pada mata kuliah Pembelajaran Berdiferensiasi, dengan bantuan alat AI.' })
         ])
       ]),
       el('h3', { text: 'Sumber materi' }),
